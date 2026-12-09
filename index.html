@@ -1,6 +1,57 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Новогодний адвент eLeansy</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+    background: #0a1a2f;
+  }
+
+  /* ФОНЫ (файлы в корне репозитория) */
+  .bg-desktop, .bg-mobile {
+    position: fixed;
+    inset: 0;
+    background-color: #1a3a5f;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -2;
+    pointer-events: none;
+  }
+  .bg-desktop { display: block; }
+  .bg-mobile  { display: none; }
+  @media (max-width: 768px) {
+    .bg-desktop { display: none; }
+    .bg-mobile  { display: block; background-position: center top; }
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10,26,47,0.3) 0%, rgba(10,26,47,0.05) 50%, rgba(10,26,47,0.35) 100%);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* СНЕЖИНКИ */
+  .snow-container { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  .snowflake {
+    position: absolute; top: -50px; color: #fff;
+    animation: fall linear infinite;
+    text-shadow<!DOCTYPE html>
+<html lang="ru">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Новогодний адвент eLeansy</title>
