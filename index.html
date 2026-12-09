@@ -23,7 +23,7 @@ color: #fff;
 font-family: 'Montserrat', sans-serif;
 }
 
-/* ФОН-ДОМИК */
+/* ФОН-ДОМИК (.jpg) */
 .bg-layer {
 position: fixed;
 inset: 0;
@@ -54,7 +54,7 @@ rgba(7, 18, 36, 0.55) 100%
 pointer-events: none;
 }
 
-/* СНЕЖИНКИ — СТРОГО БЕЗ ПЕРЕХВАТА КЛИКОВ */
+/* СНЕЖИНКИ */
 .snow-layer {
 position: fixed;
 inset: 0;
@@ -140,10 +140,10 @@ z-index: 20;
 position: relative;
 width: 100%;
 height: 100%;
-background: rgba(255, 215, 0, 0.14);
-border-radius: 8px;
+background: transparent;
 border: none;
 outline: none;
+box-shadow: none;
 padding: 0;
 cursor: pointer;
 display: flex;
@@ -169,10 +169,6 @@ pointer-events: none;
 user-select: none;
 }
 
-.win-slot.has-img {
-background: transparent;
-}
-
 .win-label {
 position: absolute;
 left: 50%;
@@ -188,39 +184,22 @@ pointer-events: none;
 user-select: none;
 }
 
-/* Когда окошко открыто в нужный день — цифра исчезает */
+/* На открытом окошке цифра скрывается */
 .win-slot.is-opened .win-label {
 display: none;
-}
-
-/* Подсветка доступного окошка сегодняшнего дня */
-.win-slot.is-active {
-filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.95));
-animation: activePulse 2s ease-in-out infinite;
-}
-
-@keyframes activePulse {
-0%, 100% { transform: scale(1); }
-50% { transform: scale(1.06); }
 }
 
 .win-slot.is-opened {
 filter: drop-shadow(0 0 12px rgba(255, 226, 125, 0.95));
 }
 
-.win-slot.is-closed,
-.win-slot.is-past {
-filter: none;
-}
-
-/* ПЕРСОНАЖИ */
+/* ПЕРСОНАЖИ (.png) */
 .hero-btn {
 position: fixed;
 z-index: 25;
-background: rgba(16, 36, 68, 0.45);
-border: 1px solid rgba(160, 215, 255, 0.25);
-border-radius: 16px;
-padding: 4px;
+background: transparent;
+border: none;
+padding: 0;
 cursor: pointer;
 outline: none;
 display: flex;
@@ -229,10 +208,8 @@ justify-content: center;
 transition: transform 0.2s ease, filter 0.2s ease;
 }
 
-.hero-btn.has-img {
-background: transparent;
-border: none;
-padding: 0;
+.hero-btn:hover {
+transform: translateY(-2px);
 }
 
 .hero-btn img {
@@ -245,31 +222,16 @@ user-select: none;
 filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.75));
 }
 
-.hero-fallback {
-font-family: 'Caveat', cursive;
-font-weight: 700;
-font-size: 1.2rem;
-color: #fff;
-padding: 8px 12px;
-pointer-events: none;
-}
-
-.hero-btn.has-img .hero-fallback {
-display: none;
-}
-
 .hero-left {
 left: 3%;
 bottom: 8px;
 height: clamp(190px, 42vh, 390px);
-min-width: 84px;
 }
 
 .hero-right {
 right: 17%;
 bottom: 112px;
 height: clamp(120px, 25vh, 230px);
-min-width: 74px;
 }
 
 /* ОБЛАЧКО РЕПЛИК */
@@ -460,7 +422,7 @@ word-break: break-all;
 <body>
 
 <div class="bg-layer">
-<img id="bgImage" alt="Зимний домик" />
+<img id="bgImage" src="domik_desktop.jpg" alt="Зимний домик" />
 </div>
 
 <div class="snow-layer" id="snowLayer"></div>
@@ -473,13 +435,11 @@ word-break: break-all;
 <div class="windows-grid" id="windowsGrid"></div>
 
 <button type="button" class="hero-btn hero-left" id="leftHeroBtn" aria-label="eLeansy">
-<img id="leftHeroImg" alt="eLeansy" />
-<span class="hero-fallback">eLeansy</span>
+<img src="eLeansy.png" alt="eLeansy" />
 </button>
 
 <button type="button" class="hero-btn hero-right" id="rightHeroBtn" aria-label="Паймон">
-<img id="rightHeroImg" alt="Паймон" />
-<span class="hero-fallback">Паймон</span>
+<img src="paimon.png" alt="Паймон" />
 </button>
 
 <div class="bubble" id="speechBubble"></div>
@@ -538,14 +498,14 @@ const ELEANSY_LINES = [
 "Плед поплотнее, чай погорячее — и никакой мороз не страшен!",
 "Спасибо, что заглядываешь в домик — без вас было бы не так живо!",
 "Пусть 2027 год принесёт много улыбок, добрых встреч и удачи!",
-"Кликни на окошко нужного дня — посмотрим, что там внутри!",
+"Кликни на любое окошко — посмотрим, как всё устроено!",
 "Обожаю этот предновогодний вайб перед праздниками!",
 "Поверни телефон или зайди с ПК — домик готов!"
  ];
 
 const PAIMON_LINES = [
 "Эй! Паймон тут главный гид по подаркам — не проходи мимо!",
-"Хм-хм... А в сегодняшнем окошке точно нет вкусного пирожка?",
+"Хм-хм... А в этом окошке точно нет вкусного пирожка?",
 "Паймон говорит: хорошее настроение — почти как полная смола!",
 "Ой, смотри, как снег падает! Только не застуди нос!",
 "Паймон уже посчитала все билеты — не зевай!",
@@ -556,80 +516,19 @@ const PAIMON_LINES = [
 "Ура-ура! Каждый день — новый сюрприз от Паймон и eLeansy!"
  ];
 
-// Перебирает .png и .jpg (и варианты регистра) для заданного имени файла без расширения
-function loadImageSmart(imgEl, baseName, onDone) {
-const candidates = [
-baseName + ".png",
-baseName + ".jpg",
-baseName.toLowerCase() + ".png",
-baseName.toLowerCase() + ".jpg"
- ];
-let idx = 0;
-
-function tryNext() {
-if (idx >= candidates.length) {
-if (onDone) onDone(false);
-return;
-}
-const candidate = candidates[idx++];
-const tester = new Image();
-tester.onload = function () {
-imgEl.src = candidate;
-if (onDone) onDone(true);
-};
-tester.onerror = tryNext;
-tester.src = candidate;
-}
-
-tryNext();
-}
-
-function getActiveDecDay() {
-const d = new Date();
-if (d.getMonth() === 11 && d.getDate() >= 11 && d.getDate() <= 30) {
-return d.getDate();
-}
-return 11;
-}
-
-const activeDay = getActiveDecDay();
-const openedToday = new Set();
-
+const openedSet = new Set();
 const windowsGrid = document.getElementById("windowsGrid");
 const bgImage = document.getElementById("bgImage");
-const leftHeroBtn = document.getElementById("leftHeroBtn");
-const rightHeroBtn = document.getElementById("rightHeroBtn");
-const leftHeroImg = document.getElementById("leftHeroImg");
-const rightHeroImg = document.getElementById("rightHeroImg");
 const speechBubble = document.getElementById("speechBubble");
 const modalBg = document.getElementById("modalBg");
 const modalContent = document.getElementById("modalContent");
 
-let cachedClosedSrc = null;
-let cachedOpenSrc = null;
-
-function resolveWindowAssets(cb) {
-let doneCount = 0;
-function checkFinish() {
-doneCount++;
-if (doneCount === 2 && cb) cb();
-}
-const probeClosed = new Image();
-loadImageSmart(probeClosed, "window_closed", function (ok) {
-if (ok) cachedClosedSrc = probeClosed.src;
-checkFinish();
-});
-const probeOpen = new Image();
-loadImageSmart(probeOpen, "window_open", function (ok) {
-if (ok) cachedOpenSrc = probeOpen.src;
-checkFinish();
-});
-}
-
 function updateBg() {
 const portrait = window.matchMedia("(max-width: 680px) and (orientation: portrait)").matches;
-const base = portrait ? "domik_mobile" : "domik_desktop";
-loadImageSmart(bgImage, base);
+const nextSrc = portrait ? "domik_mobile.jpg" : "domik_desktop.jpg";
+if (bgImage.getAttribute("src") !== nextSrc) {
+bgImage.setAttribute("src", nextSrc);
+}
 }
 
 function showModal(html) {
@@ -655,33 +554,16 @@ speechBubble.classList.remove("visible");
 function renderGrid() {
 windowsGrid.innerHTML = "";
 DAYS_DATA.forEach(function (entry) {
+const isOpen = openedSet.has(entry.day);
 const btn = document.createElement("button");
 btn.type = "button";
-btn.className = "win-slot";
+btn.className = "win-slot" + (isOpen ? " is-opened" : "");
 btn.setAttribute("aria-label", entry.day + " декабря");
 
-const isToday = entry.day === activeDay;
-const isPassed = entry.day < activeDay;
-const isOpen = isToday && openedToday.has(entry.day);
-
-if (isOpen) {
-btn.classList.add("is-opened");
-} else if (isToday) {
-btn.classList.add("is-active");
-} else if (isPassed) {
-btn.classList.add("is-past");
-} else {
-btn.classList.add("is-closed");
-}
-
-const targetSrc = isOpen ? cachedOpenSrc : cachedClosedSrc;
-if (targetSrc) {
 const img = document.createElement("img");
-img.src = targetSrc;
+img.src = isOpen ? "window_open.png" : "window_closed.png";
 img.alt = "";
 btn.appendChild(img);
-btn.classList.add("has-img");
-}
 
 const label = document.createElement("span");
 label.className = "win-label";
@@ -691,24 +573,7 @@ btn.appendChild(label);
 btn.addEventListener("click", function (e) {
 e.preventDefault();
 e.stopPropagation();
-
-if (entry.day > activeDay) {
-showBubble("Окошко " + entry.day + " декабря откроется в свой день!", e.clientX, e.clientY);
-return;
-}
-
-if (isPassed) {
-showModal(
-"<h2>" + entry.day + " ДЕКАБРЯ</h2>" +
-"<p>Этот день уже прошёл, окошко снова закрыто. Пропущенные дни можно открыть с помощью «Матрёшек» (17 и 26 декабря).</p>" +
-"<button type="button" class="modal-cta" id="innerOkBtn">Понятно</button>"
-);
-const innerOk = document.getElementById("innerOkBtn");
-if (innerOk) innerOk.addEventListener("click", hideModal);
-return;
-}
-
-openedToday.add(entry.day);
+openedSet.add(entry.day);
 renderGrid();
 showModal(
 "<h2>" + entry.day + " ДЕКАБРЯ · " + entry.title + "</h2>" +
@@ -723,18 +588,18 @@ windowsGrid.appendChild(btn);
 });
 }
 
-leftHeroBtn.addEventListener("click", function (e) {
+document.getElementById("leftHeroBtn").addEventListener("click", function (e) {
 e.preventDefault();
 e.stopPropagation();
-const rect = leftHeroBtn.getBoundingClientRect();
+const rect = e.currentTarget.getBoundingClientRect();
 const line = ELEANSY_LINES[Math.floor(Math.random() * ELEANSY_LINES.length)];
 showBubble(line, rect.left + rect.width * 0.5, rect.top + 10);
 });
 
-rightHeroBtn.addEventListener("click", function (e) {
+document.getElementById("rightHeroBtn").addEventListener("click", function (e) {
 e.preventDefault();
 e.stopPropagation();
-const rect = rightHeroBtn.getBoundingClientRect();
+const rect = e.currentTarget.getBoundingClientRect();
 const line = PAIMON_LINES[Math.floor(Math.random() * PAIMON_LINES.length)];
 showBubble(line, rect.left + rect.width * 0.5, rect.top + 10);
 });
@@ -791,14 +656,6 @@ f.style.animationDelay = (Math.random() * 7) + "s";
 snowLayer.appendChild(f);
 }
 
-loadImageSmart(leftHeroImg, "eLeansy", function (ok) {
-if (ok) leftHeroBtn.classList.add("has-img");
-});
-
-loadImageSmart(rightHeroImg, "paimon", function (ok) {
-if (ok) rightHeroBtn.classList.add("has-img");
-});
-
 window.addEventListener("resize", updateBg);
 
 if (window.Telegram && window.Telegram.WebApp) {
@@ -807,7 +664,6 @@ window.Telegram.WebApp.expand();
 }
 
 updateBg();
-resolveWindowAssets(renderGrid);
 renderGrid();
 </script>
 </body>
