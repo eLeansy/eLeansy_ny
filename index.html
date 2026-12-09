@@ -1,4 +1,1352 @@
+
+Ничего не выбрано 
+
+Перейти к содержимому
+Gmail используется с программой чтения с экрана
+Разрешите уведомления Gmail на рабочем столе.   ОК  Нет, спасибо
+1 из 5
+(без темы)
+Спам
+Кристиан Стюарт <musicwars0013@gmail.com>
+	
+Прикрепленные файлы14:39 (0 минут назад)
+	
+	
+кому: мне
+Почему это письмо попало в папку "Спам"?
+
+Ранее фильтры распознавали аналогичные письма как спам.
+Не спам
+Похоже, что язык письма: английский
+ Один прикрепленный файл
+  •  Проверено на вирусы системой Gmail
+Нов.txt
+
 <!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Новогодний адвент с eLeansy</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root {
+--bg-night: #0d1b33;
+--panel-bg: rgba(12, 22, 42, 0.86);
+--border-soft: rgba(255, 255, 255, 0.16);
+--accent-gold: #ffd466;
+--accent-ice: #8be2ff;
+--text-main: #f5f8ff;
+--text-muted: #b8c7e4;
+}
+
+* {
+box-sizing: border-box;
+-webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+margin: 0;
+padding: 0;
+width: 100%;
+min-height: 100dvh;
+background: var(--bg-night);
+color: var(--text-main);
+font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+overflow-x: hidden;
+}
+
+.app {
+min-height: 100dvh;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+/* Отступ сверху, чтобы заголовок не прилипал к верху и шапке Telegram */
+padding: max(22px, env(safe-area-inset-top) + 12px) 14px max(16px, env(safe-area-inset-bottom) + 10px);
+gap: 12px;
+background: radial-gradient(circle at top, #1a335c 0%, #0b1528 75%);
+}
+
+.header {
+text-align: center;
+max-width: 760px;
+margin: 0 auto;
+z-index: 5;
+}
+
+.header h1 {
+margin: 0 0 6px;
+font-size: clamp(20px, 4.2vw, 34px);
+line-height: 1.15;
+letter-spacing: 0.02em;
+color: #fff;
+text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+.header h1 span {
+color: var(--accent-gold);
+}
+
+.header p {
+margin: 0;
+font-size: clamp(13px, 2.5vw, 16px);
+color: var(--text-muted);
+}
+
+/* Тестовая панель дат (для проверки любого дня 11-30 декабря) */
+.dev-bar {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: center;
+gap: 8px;
+margin: 0 auto;
+padding: 6px 12px;
+border-radius: 999px;
+background: rgba(10, 18, 34, 0.72);
+border: 1px solid var(--border-soft);
+font-size: 12px;
+color: var(--text-muted);
+z-index: 5;
+}
+
+.dev-bar select, .dev-bar button {
+background: rgba(255, 255, 255, 0.1);
+color: #fff;
+border: 1px solid rgba(255, 255, 255, 0.2);
+border-radius: 999px;
+padding: 3px 10px;
+font-size: 12px;
+cursor: pointer;
+}
+
+/* Основная сцена: домик + 20 окошек внутри единого контейнера */
+.stage-wrapper {
+position: relative;
+width: 100%;
+max-width: 1120px;
+margin: 0 auto;
+display: flex;
+align-items: center;
+justify-content: center;
+flex: 1;
+}
+
+.cottage-box {
+position: relative;
+width: 100%;
+/* По умолчанию 16:9 для широких экранов */
+aspect-ratio: 16 / 9;
+max-height: 70dvh;
+border-radius: 18px;
+overflow: hidden;
+box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+.cottage-bg {
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+user-select: none;
+-webkit-user-drag: none;
+}
+
+/* Сетка 20 окошек привязана к стене домика /
+.windows-layer {
+position: absolute;
+/ Координаты на 16:9 стене домика — при необходимости подстрой под свой арт */
+left: 26.5%;
+top: 37%;
+width: 34.5%;
+height: 36%;
+display: grid;
+grid-template-columns: repeat(5, 1fr);
+grid-template-rows: repeat(4, 1fr);
+gap: 4%;
+z-index: 3;
+}
+
+.win-btn {
+position: relative;
+padding: 0;
+border: none;
+outline: none;
+background: transparent;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: transform 0.18s ease, filter 0.2s ease;
+}
+
+.win-btn:focus,
+.win-btn:focus-visible {
+outline: none;
+box-shadow: none;
+}
+
+.win-btn img {
+width: 100%;
+height: 100%;
+object-fit: contain;
+display: block;
+pointer-events: none;
+user-select: none;
+}
+
+.win-num {
+position: relative;
+z-index: 2;
+font-weight: 800;
+font-size: clamp(11px, 1.5vw, 19px);
+color: #fff8e2;
+text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9), 0 0 2px #000;
+pointer-events: none;
+}
+
+/* Активный день сегодня — мягкая подсветка без жёсткой рамки */
+.win-btn.is-today {
+filter: drop-shadow(0 0 10px rgba(255, 214, 102, 0.95));
+animation: pulseToday 2s infinite ease-in-out;
+}
+
+@keyframes pulseToday {
+0%, 100% { transform: scale(1); }
+50% { transform: scale(1.06); }
+}
+
+/* Открытое окно в текущий сеанс */
+.win-btn.is-open {
+filter: drop-shadow(0 0 12px rgba(255, 224, 130, 0.9));
+}
+
+/* Прошедший или закрытый день — без подсветки */
+.win-btn.is-closed,
+.win-btn.is-past {
+filter: brightness(0.95);
+}
+
+/* Нижний блок с персонажами и репликой */
+.bottom-bar {
+display: grid;
+grid-template-columns: auto 1fr auto;
+align-items: end;
+gap: 12px;
+max-width: 1120px;
+width: 100%;
+margin: 0 auto;
+z-index: 4;
+}
+
+.char-btn {
+background: transparent;
+border: none;
+padding: 0;
+cursor: pointer;
+display: flex;
+flex-direction: column;
+align-items: center;
+transition: transform 0.2s ease;
+}
+
+.char-btn:hover {
+transform: translateY(-3px);
+}
+
+.char-btn img {
+height: clamp(92px, 16vh, 155px);
+width: auto;
+object-fit: contain;
+display: block;
+filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+}
+
+.char-tag {
+margin-top: 2px;
+font-size: 11px;
+padding: 2px 8px;
+border-radius: 999px;
+background: var(--panel-bg);
+border: 1px solid var(--border-soft);
+color: var(--accent-ice);
+}
+
+.dialogue-box {
+background: var(--panel-bg);
+border: 1px solid var(--border-soft);
+border-radius: 16px;
+padding: 12px 16px;
+backdrop-filter: blur(8px);
+min-height: 76px;
+display: flex;
+flex-direction: column;
+justify-content: center;
+}
+
+.dialogue-author {
+font-size: 12px;
+font-weight: 700;
+color: var(--accent-gold);
+margin-bottom: 4px;
+}
+
+.dialogue-text {
+font-size: clamp(13px, 2.2vw, 15px);
+line-height: 1.4;
+color: var(--text-main);
+}
+
+/* Мобильный портретный режим (9:16) */
+@media (max-width: 680px) and (orientation: portrait) {
+.cottage-box {
+aspect-ratio: 9 / 16;
+max-height: 56dvh;
+width: auto;
+max-width: 100%;
+}
+
+/* На вертикальном домике стена ближе к центру по вертикали */
+.windows-layer {
+left: 24%;
+top: 41.5%;
+width: 35.5%;
+height: 16.5%;
+grid-template-columns: repeat(5, 1fr);
+grid-template-rows: repeat(4, 1fr);
+gap: 3%;
+}
+
+.win-num {
+font-size: clamp(9px, 2.5vw, 13px);
+}
+
+.bottom-bar {
+grid-template-columns: 1fr 1fr;
+grid-template-areas:
+"bubble bubble"
+"left right";
+align-items: center;
+}
+
+.dialogue-box {
+grid-area: bubble;
+}
+
+.char-left {
+grid-area: left;
+justify-self: center;
+}
+
+.char-right {
+grid-area: right;
+justify-self: center;
+}
+
+.char-btn img {
+height: clamp(86px, 14vh, 120px);
+}
+}
+
+/* Модальное окно дня */
+.modal-backdrop {
+position: fixed;
+inset: 0;
+background: rgba(4, 9, 20, 0.72);
+backdrop-filter: blur(5px);
+display: none;
+align-items: center;
+justify-content: center;
+padding: 16px;
+z-index: 50;
+}
+
+.modal-backdrop.is-open {
+display: flex;
+}
+
+.modal-card {
+width: 100%;
+max-width: 460px;
+background: #12213d;
+border: 1px solid rgba(255, 255, 255, 0.2);
+border-radius: 20px;
+padding: 20px;
+box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+.modal-top {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 10px;
+}
+
+.modal-day {
+font-size: 13px;
+font-weight: 700;
+color: var(--accent-gold);
+}
+
+.modal-close {
+background: rgba(255, 255, 255, 0.1);
+border: none;
+color: #fff;
+width: 32px;
+height: 32px;
+border-radius: 50%;
+font-size: 18px;
+cursor: pointer;
+}
+
+.modal-title {
+margin: 0 0 10px;
+font-size: 20px;
+}
+
+.modal-body {
+font-size: 15px;
+line-height: 1.5;
+color: var(--text-muted);
+margin-bottom: 16px;
+}
+
+.modal-ticket {
+display: inline-block;
+padding: 6px 12px;
+border-radius: 10px;
+background: rgba(255, 212, 102, 0.16);
+border: 1px solid rgba(255, 212, 102, 0.45);
+color: var(--accent-gold);
+font-size: 13px;
+font-weight: 600;
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="header">
+<h1>НОВОГОДНИЙ АДВЕНТ <span>ELEANSY</span></h1>
+<p>С теплом из Снежной — открывай окошко в нужный день и собирай настроение к 2027 году</p>
+</header>
+
+<div class="dev-bar">
+<span>День теста (дек):</span>
+<select id="simDaySelect"></select>
+<button type="button" id="resetSessionBtn">Сбросить открытые</button>
+</div>
+
+<main class="stage-wrapper">
+<div class="cottage-box" id="cottageBox">
+<img id="cottageBg" class="cottage-bg" src="1000152691.jpg" alt="Зимний домик" />
+<div class="windows-layer" id="windowsLayer"></div>
+</div>
+</main>
+
+<footer class="bottom-bar">
+<button type="button" class="char-btn char-left" id="btnEleansy" aria-label="Поговорить с eLeansy">
+<img src="1000152058.png" alt="eLeansy" />
+<span class="char-tag">eLeansy · нажми</span>
+</button>
+
+<div class="dialogue-box" id="dialogueBox">
+<div class="dialogue-author" id="dialogueAuthor">eLeansy</div>
+<div class="dialogue-text" id="dialogueText">Нажми на меня или на Паймон — у нас припасено много новогодних фраз!</div>
+</div>
+
+<button type="button" class="char-btn char-right" id="btnPaimon" aria-label="Поговорить с Паймон">
+<img src="1000152065.png" alt="Паймон" />
+<span class="char-tag">Паймон · нажми</span>
+</button>
+</footer>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+<div class="modal-card">
+<div class="modal-top">
+<span class="modal-day" id="modalDay">11 декабря</span>
+<button type="button" class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+</div>
+<h2 class="modal-title" id="modalTitle">Заголовок</h2>
+<div class="modal-body" id="modalBody">Описание</div>
+<div id="modalTicketWrap"></div>
+</div>
+</div>
+
+<script>
+const ASSETS = {
+bgDesktop: "1000152691.jpg",
+bgMobile: "1000152690.jpg",
+winClosed: "1000152699.png",
+winOpen: "1000152698.png"
+};
+
+// Финальное расписание на 11–30 декабря
+const DAYS = [
+{ day: 11, title: "«Правда или действие»", desc: "Бодрый старт адвента: выбери формат и поделись настроением в ТГ.", ticket: null },
+{ day: 12, title: "Тест «С кем бы ты подружился в Тейвате»", desc: "Узнай, кто из персонажей Тейвата стал бы твоим главным напарником этой зимой.", ticket: null },
+{ day: 13, title: "Стикер-пак", desc: "Забирай праздничный стикерпак и первый билет к финалу!", ticket: "Билет №1 получен!" },
+{ day: 14, title: "Рецепт от eLeansy", desc: "Тёплое домашнее блюдо в стиле Тейвата для уютного зимнего вечера.", ticket: null },
+{ day: 15, title: "Мем-машина Тейвата", desc: "Введи слово или крутани генератор — получи смешной мем с персонажем.", ticket: null },
+{ day: 16, title: "Новогодние обои", desc: "Быстрый подарок на день обновы: красивые зимние обои на телефон.", ticket: null },
+{ day: 17, title: "«Матрёшка» №1", desc: "Секретный ключ восстановления пропущенного окошка.", ticket: null },
+{ day: 18, title: "«Новогодний комплимент от Паймон»", desc: "Мгновенная порция тепла и бодрости от Паймон посреди обновы.", ticket: null },
+{ day: 19, title: "«Совет подарка»", desc: "Быстрая подсказка, что подарить близким или себе на Новый год.", ticket: null },
+{ day: 20, title: "«Собери праздничный стол для Паймон»", desc: "Подбери угощения так, чтобы Паймон осталась в восторге!", ticket: "Билет №2 получен!" },
+{ day: 21, title: "Влияние на контент", desc: "Выбери идею для будущего Shorts или поста в Telegram.", ticket: null },
+{ day: 22, title: "Рецепт чая/какао", desc: "Согревающий напиток с пряностями и зимним уютом.", ticket: null },
+{ day: 23, title: "«Хвасталка: мой лучший персонаж»", desc: "Покажи своего любимого героя и добавь его в Альбом славы.", ticket: null },
+{ day: 24, title: "Открытка с редактированием", desc: "Напиши свой текст на праздничной открытке и отправь друзьям.", ticket: null },
+{ day: 25, title: "«Две половинки одного тоста»", desc: "Напиши свою половинку тоста и посмотри, что сложится в паре!", ticket: null },
+{ day: 26, title: "«Матрёшка» №2", desc: "Второй ключ восстановления пропущенного дня перед финалом.", ticket: null },
+{ day: 27, title: "«Тайный Санта по-тейватски»", desc: "Оставь тёплое анонимное пожелание участнику комьюнити.", ticket: null },
+{ day: 28, title: "«Письмо себе в 2027»", desc: "Напиши пару строк себе в будущий год.", ticket: null },
+{ day: 29, title: "«Ёлка комьюнити eLeansy»", desc: "Повесь новогоднюю игрушку с подписью на общую ёлку.", ticket: null },
+{ day: 30, title: "Закрытое видео + письмо-благодарность", desc: "Финальный подарок года, тёплое спасибо и третий билет!", ticket: "Билет №3 получен!" }
+ ];
+
+const QUOTES_ELEANSY = [
+"С наступающим! Пусть в крутках всегда падает то, что ждёшь, а настроение будет тёплым даже в мороз.",
+"Я спрятала за окошками кусочек зимнего уюта — открывай по одному в свой день!",
+"Если пропустила пару дней — не переживай, для этого в адвенте есть Матрёшки.",
+"Обожаю этот предновогодний вайб, когда можно выдохнуть и собрать всё самое ламповое.",
+"Не забудь заглянуть в 13, 20 и 30 декабря — там ждут особые билеты к финалу.",
+"Главное правило зимы: плед поплотнее, чай погорячее, а тильт — мимо.",
+"Спасибо, что заглядываешь в домик — без вас этот адвент был бы совсем не таким живым.",
+"Поверни телефон или открой на ПК — я постаралась, чтобы домик везде выглядел уютно.",
+"Иногда самый лучший подарок — просто зайти, улыбнуться и пойти дальше по своим делам.",
+"Паймон опять проверяет, не оставили ли в домике что-нибудь сладкое...",
+"Пусть 2027 год принесёт много поводов для радости, крутых моментов и спокойных вечеров.",
+"Кликни на нужное окошко сегодняшнего дня — посмотрим, что там внутри!"
+ ];
+
+const QUOTES_PAIMON = [
+"Эй! Паймон тут главный гид по зимним подаркам — не проходи мимо!",
+"Хм-хм... А если открыть окошко сегодня, там точно не спрятан пирожок?",
+"Паймон говорит: хорошее настроение — это почти как полная смола перед фармом!",
+"Ой, смотри, как красиво снег падает! Только не застуди нос!",
+"Паймон уже посчитала все билеты — держи ухо востро и не зевай!",
+"Если долго нажимать на меня, Паймон начнёт требовать добавку!",
+"Снежная выглядит сурово, но внутри этого домика очень даже тепло!",
+"Паймон проверила все окошки — вроде ни одно не улетело в Бездну!",
+"Настоящий путешественник всегда заглядывает в адвент перед праздниками!",
+"А ты уже придумал, что загадаешь под бой курантов? Паймон уже записала!",
+"Не забывай про еду в игре и про перерывы на отдых в реальной жизни!",
+"Ура-ура! Каждый новый день — новый сюрприз от Паймон и eLeansy!"
+ ];
+
+// По умолчанию активен день 11 (или выбранный в селекторе для теста)
+let currentSimDay = 11;
+let openedInSession = new Set();
+
+const selectEl = document.getElementById("simDaySelect");
+const windowsLayer = document.getElementById("windowsLayer");
+const cottageBg = document.getElementById("cottageBg");
+const dialogueAuthor = document.getElementById("dialogueAuthor");
+const dialogueText = document.getElementById("dialogueText");
+const modalBackdrop = document.getElementById("modalBackdrop");
+
+DAYS.forEach((item) => {
+const opt = document.createElement("option");
+opt.value = item.day;
+opt.textContent = ${item.day} декабря`;
+selectEl.appendChild(opt);
+});
+selectEl.value = currentSimDay;
+
+function updateBackgroundByOrientation() {
+const isPortraitMobile = window.matchMedia("(max-width: 680px) and (orientation: portrait)").matches;
+const targetSrc = isPortraitMobile ? ASSETS.bgMobile : ASSETS.bgDesktop;
+if (cottageBg.getAttribute("src") !== targetSrc) {
+cottageBg.setAttribute("src", targetSrc);
+}
+}
+
+function renderWindows() {
+windowsLayer.innerHTML = "";
+DAYS.forEach((item) => {
+const btn = document.createElement("button");
+btn.type = "button";
+btn.className = "win-btn";
+btn.setAttribute("aria-label", День${item.day}: ${item.title});
+
+const isToday = item.day === currentSimDay;
+const isOpenNow = openedInSession.has(item.day);
+
+// По умолчанию все окна закрыты; открывается только при клике; после прохождения дня снова закрыто
+if (isOpenNow && isToday) {
+btn.classList.add("is-open");
+} else if (isToday) {
+btn.classList.add("is-today");
+} else {
+btn.classList.add("is-closed");
+}
+
+const img = document.createElement("img");
+img.src = (isOpenNow && isToday) ? ASSETS.winOpen : ASSETS.winClosed;
+img.alt = "";
+
+const num = document.createElement("span");
+num.className = "win-num";
+num.textContent = item.day;
+
+btn.appendChild(img);
+btn.appendChild(num);
+
+btn.addEventListener("click", () => handleWindowClick(item));
+windowsLayer.appendChild(btn);
+});
+}
+
+function handleWindowClick(item) {
+if (item.day !== currentSimDay) {
+openModal(
+``${item.day} декабря, "Окошко закрыто", item.day &gt; currentSimDay ?Этот день ещё не наступил. Возвращайся ${item.day} декабря!
+: Этот день уже прошёл — окошко снова закрыто. Для пропущенных дней в адвенте предусмотрены «Матрёшки» (17 и 26 декабря).,
+null
+);
+return;
+}
+
+openedInSession.add(item.day);
+renderWindows();
+openModal(``${item.day} декабря`, item.title, item.desc, item.ticket);
+}
+
+function openModal(dayLabel, title, body, ticket) {
+document.getElementById("modalDay").textContent = dayLabel;
+document.getElementById("modalTitle").textContent = title;
+document.getElementById("modalBody").textContent = body;
+const ticketWrap = document.getElementById("modalTicketWrap");
+ticketWrap.innerHTML = ticket ? <div class="modal-ticket"&gt;${ticket}&lt;/div> : "";
+modalBackdrop.classList.add("is-open");
+}
+
+function closeModal() {
+modalBackdrop.classList.remove("is-open");
+}
+
+function pickQuote(author, list) {
+const prev = dialogueText.textContent;
+let next = list[Math.floor(Math.random() * list.length)];
+if (list.length > 1 && next === prev) {
+next = list[(list.indexOf(next) + 1) % list.length];
+}
+dialogueAuthor.textContent = author;
+dialogueText.textContent = next;
+}
+
+selectEl.addEventListener("change", (e) => {
+currentSimDay = Number(e.target.value);
+// При переходе на новый день предыдущие открытые окна в сессии сбрасываются
+openedInSession = new Set();
+renderWindows();
+});
+
+document.getElementById("resetSessionBtn").addEventListener("click", () => {
+openedInSession.clear();
+renderWindows();
+});
+
+document.getElementById("btnEleansy").addEventListener("click", () => {
+pickQuote("eLeansy", QUOTES_ELEANSY);
+});
+
+document.getElementById("btnPaimon").addEventListener("click", () => {
+pickQuote("Паймон", QUOTES_PAIMON);
+});
+
+document.getElementById("modalClose").addEventListener("click", closeModal);
+modalBackdrop.addEventListener("click", (e) => {
+if (e.target === modalBackdrop) closeModal();
+});
+
+window.addEventListener("resize", updateBackgroundByOrientation);
+
+if (window.Telegram && window.Telegram.WebApp) {
+window.Telegram.WebApp.ready();
+window.Telegram.WebApp.expand();
+}
+
+updateBackgroundByOrientation();
+renderWindows();
+</script>
+</body>
+</html>
+
+Отображается файл "Нов.txt"
+Ничего не выбрано 
+
+Перейти к содержимому
+Gmail используется с программой чтения с экрана
+Разрешите уведомления Gmail на рабочем столе.   ОК  Нет, спасибо
+1 из 7
+(без темы)
+Входящие
+Кристиан Стюарт
+	
+Прикрепленные файлы14:44 (0 минут назад)
+	
+	
+кому: мне
+Похоже, что язык письма: английский
+ Один прикрепленный файл
+  •  Проверено на вирусы системой Gmail
+Нов.txt
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Новогодний адвент с eLeansy</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root {
+--bg-night: #0d1b33;
+--panel-bg: rgba(12, 22, 42, 0.86);
+--border-soft: rgba(255, 255, 255, 0.16);
+--accent-gold: #ffd466;
+--accent-ice: #8be2ff;
+--text-main: #f5f8ff;
+--text-muted: #b8c7e4;
+}
+
+* {
+box-sizing: border-box;
+-webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+margin: 0;
+padding: 0;
+width: 100%;
+min-height: 100dvh;
+background: var(--bg-night);
+color: var(--text-main);
+font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+overflow-x: hidden;
+}
+
+.app {
+min-height: 100dvh;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+/* Отступ сверху, чтобы заголовок не прилипал к верху и шапке Telegram */
+padding: max(22px, env(safe-area-inset-top) + 12px) 14px max(16px, env(safe-area-inset-bottom) + 10px);
+gap: 12px;
+background: radial-gradient(circle at top, #1a335c 0%, #0b1528 75%);
+}
+
+.header {
+text-align: center;
+max-width: 760px;
+margin: 0 auto;
+z-index: 5;
+}
+
+.header h1 {
+margin: 0 0 6px;
+font-size: clamp(20px, 4.2vw, 34px);
+line-height: 1.15;
+letter-spacing: 0.02em;
+color: #fff;
+text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+.header h1 span {
+color: var(--accent-gold);
+}
+
+.header p {
+margin: 0;
+font-size: clamp(13px, 2.5vw, 16px);
+color: var(--text-muted);
+}
+
+/* Тестовая панель дат (для проверки любого дня 11-30 декабря) */
+.dev-bar {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: center;
+gap: 8px;
+margin: 0 auto;
+padding: 6px 12px;
+border-radius: 999px;
+background: rgba(10, 18, 34, 0.72);
+border: 1px solid var(--border-soft);
+font-size: 12px;
+color: var(--text-muted);
+z-index: 5;
+}
+
+.dev-bar select, .dev-bar button {
+background: rgba(255, 255, 255, 0.1);
+color: #fff;
+border: 1px solid rgba(255, 255, 255, 0.2);
+border-radius: 999px;
+padding: 3px 10px;
+font-size: 12px;
+cursor: pointer;
+}
+
+/* Основная сцена: домик + 20 окошек внутри единого контейнера */
+.stage-wrapper {
+position: relative;
+width: 100%;
+max-width: 1120px;
+margin: 0 auto;
+display: flex;
+align-items: center;
+justify-content: center;
+flex: 1;
+}
+
+.cottage-box {
+position: relative;
+width: 100%;
+/* По умолчанию 16:9 для широких экранов */
+aspect-ratio: 16 / 9;
+max-height: 70dvh;
+border-radius: 18px;
+overflow: hidden;
+box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+.cottage-bg {
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+user-select: none;
+-webkit-user-drag: none;
+}
+
+/* Сетка 20 окошек привязана к стене домика /
+.windows-layer {
+position: absolute;
+/ Координаты на 16:9 стене домика — при необходимости подстрой под свой арт */
+left: 26.5%;
+top: 37%;
+width: 34.5%;
+height: 36%;
+display: grid;
+grid-template-columns: repeat(5, 1fr);
+grid-template-rows: repeat(4, 1fr);
+gap: 4%;
+z-index: 3;
+}
+
+.win-btn {
+position: relative;
+padding: 0;
+border: none;
+outline: none;
+background: transparent;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: transform 0.18s ease, filter 0.2s ease;
+}
+
+.win-btn:focus,
+.win-btn:focus-visible {
+outline: none;
+box-shadow: none;
+}
+
+.win-btn img {
+width: 100%;
+height: 100%;
+object-fit: contain;
+display: block;
+pointer-events: none;
+user-select: none;
+}
+
+.win-num {
+position: relative;
+z-index: 2;
+font-weight: 800;
+font-size: clamp(11px, 1.5vw, 19px);
+color: #fff8e2;
+text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9), 0 0 2px #000;
+pointer-events: none;
+}
+
+/* Активный день сегодня — мягкая подсветка без жёсткой рамки */
+.win-btn.is-today {
+filter: drop-shadow(0 0 10px rgba(255, 214, 102, 0.95));
+animation: pulseToday 2s infinite ease-in-out;
+}
+
+@keyframes pulseToday {
+0%, 100% { transform: scale(1); }
+50% { transform: scale(1.06); }
+}
+
+/* Открытое окно в текущий сеанс */
+.win-btn.is-open {
+filter: drop-shadow(0 0 12px rgba(255, 224, 130, 0.9));
+}
+
+/* Прошедший или закрытый день — без подсветки */
+.win-btn.is-closed,
+.win-btn.is-past {
+filter: brightness(0.95);
+}
+
+/* Нижний блок с персонажами и репликой */
+.bottom-bar {
+display: grid;
+grid-template-columns: auto 1fr auto;
+align-items: end;
+gap: 12px;
+max-width: 1120px;
+width: 100%;
+margin: 0 auto;
+z-index: 4;
+}
+
+.char-btn {
+background: transparent;
+border: none;
+padding: 0;
+cursor: pointer;
+display: flex;
+flex-direction: column;
+align-items: center;
+transition: transform 0.2s ease;
+}
+
+.char-btn:hover {
+transform: translateY(-3px);
+}
+
+.char-btn img {
+height: clamp(92px, 16vh, 155px);
+width: auto;
+object-fit: contain;
+display: block;
+filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+}
+
+.char-tag {
+margin-top: 2px;
+font-size: 11px;
+padding: 2px 8px;
+border-radius: 999px;
+background: var(--panel-bg);
+border: 1px solid var(--border-soft);
+color: var(--accent-ice);
+}
+
+.dialogue-box {
+background: var(--panel-bg);
+border: 1px solid var(--border-soft);
+border-radius: 16px;
+padding: 12px 16px;
+backdrop-filter: blur(8px);
+min-height: 76px;
+display: flex;
+flex-direction: column;
+justify-content: center;
+}
+
+.dialogue-author {
+font-size: 12px;
+font-weight: 700;
+color: var(--accent-gold);
+margin-bottom: 4px;
+}
+
+.dialogue-text {
+font-size: clamp(13px, 2.2vw, 15px);
+line-height: 1.4;
+color: var(--text-main);
+}
+
+/* Мобильный портретный режим (9:16) */
+@media (max-width: 680px) and (orientation: portrait) {
+.cottage-box {
+aspect-ratio: 9 / 16;
+max-height: 56dvh;
+width: auto;
+max-width: 100%;
+}
+
+/* На вертикальном домике стена ближе к центру по вертикали */
+.windows-layer {
+left: 24%;
+top: 41.5%;
+width: 35.5%;
+height: 16.5%;
+grid-template-columns: repeat(5, 1fr);
+grid-template-rows: repeat(4, 1fr);
+gap: 3%;
+}
+
+.win-num {
+font-size: clamp(9px, 2.5vw, 13px);
+}
+
+.bottom-bar {
+grid-template-columns: 1fr 1fr;
+grid-template-areas:
+"bubble bubble"
+"left right";
+align-items: center;
+}
+
+.dialogue-box {
+grid-area: bubble;
+}
+
+.char-left {
+grid-area: left;
+justify-self: center;
+}
+
+.char-right {
+grid-area: right;
+justify-self: center;
+}
+
+.char-btn img {
+height: clamp(86px, 14vh, 120px);
+}
+}
+
+/* Модальное окно дня */
+.modal-backdrop {
+position: fixed;
+inset: 0;
+background: rgba(4, 9, 20, 0.72);
+backdrop-filter: blur(5px);
+display: none;
+align-items: center;
+justify-content: center;
+padding: 16px;
+z-index: 50;
+}
+
+.modal-backdrop.is-open {
+display: flex;
+}
+
+.modal-card {
+width: 100%;
+max-width: 460px;
+background: #12213d;
+border: 1px solid rgba(255, 255, 255, 0.2);
+border-radius: 20px;
+padding: 20px;
+box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+.modal-top {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 10px;
+}
+
+.modal-day {
+font-size: 13px;
+font-weight: 700;
+color: var(--accent-gold);
+}
+
+.modal-close {
+background: rgba(255, 255, 255, 0.1);
+border: none;
+color: #fff;
+width: 32px;
+height: 32px;
+border-radius: 50%;
+font-size: 18px;
+cursor: pointer;
+}
+
+.modal-title {
+margin: 0 0 10px;
+font-size: 20px;
+}
+
+.modal-body {
+font-size: 15px;
+line-height: 1.5;
+color: var(--text-muted);
+margin-bottom: 16px;
+}
+
+.modal-ticket {
+display: inline-block;
+padding: 6px 12px;
+border-radius: 10px;
+background: rgba(255, 212, 102, 0.16);
+border: 1px solid rgba(255, 212, 102, 0.45);
+color: var(--accent-gold);
+font-size: 13px;
+font-weight: 600;
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="header">
+<h1>НОВОГОДНИЙ АДВЕНТ <span>ELEANSY</span></h1>
+<p>С теплом из Снежной — открывай окошко в нужный день и собирай настроение к 2027 году</p>
+</header>
+
+<div class="dev-bar">
+<span>День теста (дек):</span>
+<select id="simDaySelect"></select>
+<button type="button" id="resetSessionBtn">Сбросить открытые</button>
+</div>
+
+<main class="stage-wrapper">
+<div class="cottage-box" id="cottageBox">
+<img id="cottageBg" class="cottage-bg" src="1000152691.jpg" alt="Зимний домик" />
+<div class="windows-layer" id="windowsLayer"></div>
+</div>
+</main>
+
+<footer class="bottom-bar">
+<button type="button" class="char-btn char-left" id="btnEleansy" aria-label="Поговорить с eLeansy">
+<img src="1000152058.png" alt="eLeansy" />
+<span class="char-tag">eLeansy · нажми</span>
+</button>
+
+<div class="dialogue-box" id="dialogueBox">
+<div class="dialogue-author" id="dialogueAuthor">eLeansy</div>
+<div class="dialogue-text" id="dialogueText">Нажми на меня или на Паймон — у нас припасено много новогодних фраз!</div>
+</div>
+
+<button type="button" class="char-btn char-right" id="btnPaimon" aria-label="Поговорить с Паймон">
+<img src="1000152065.png" alt="Паймон" />
+<span class="char-tag">Паймон · нажми</span>
+</button>
+</footer>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+<div class="modal-card">
+<div class="modal-top">
+<span class="modal-day" id="modalDay">11 декабря</span>
+<button type="button" class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+</div>
+<h2 class="modal-title" id="modalTitle">Заголовок</h2>
+<div class="modal-body" id="modalBody">Описание</div>
+<div id="modalTicketWrap"></div>
+</div>
+</div>
+
+<script>
+const ASSETS = {
+bgDesktop: "1000152691.jpg",
+bgMobile: "1000152690.jpg",
+winClosed: "1000152699.png",
+winOpen: "1000152698.png"
+};
+
+// Финальное расписание на 11–30 декабря
+const DAYS = [
+{ day: 11, title: "«Правда или действие»", desc: "Бодрый старт адвента: выбери формат и поделись настроением в ТГ.", ticket: null },
+{ day: 12, title: "Тест «С кем бы ты подружился в Тейвате»", desc: "Узнай, кто из персонажей Тейвата стал бы твоим главным напарником этой зимой.", ticket: null },
+{ day: 13, title: "Стикер-пак", desc: "Забирай праздничный стикерпак и первый билет к финалу!", ticket: "Билет №1 получен!" },
+{ day: 14, title: "Рецепт от eLeansy", desc: "Тёплое домашнее блюдо в стиле Тейвата для уютного зимнего вечера.", ticket: null },
+{ day: 15, title: "Мем-машина Тейвата", desc: "Введи слово или крутани генератор — получи смешной мем с персонажем.", ticket: null },
+{ day: 16, title: "Новогодние обои", desc: "Быстрый подарок на день обновы: красивые зимние обои на телефон.", ticket: null },
+{ day: 17, title: "«Матрёшка» №1", desc: "Секретный ключ восстановления пропущенного окошка.", ticket: null },
+{ day: 18, title: "«Новогодний комплимент от Паймон»", desc: "Мгновенная порция тепла и бодрости от Паймон посреди обновы.", ticket: null },
+{ day: 19, title: "«Совет подарка»", desc: "Быстрая подсказка, что подарить близким или себе на Новый год.", ticket: null },
+{ day: 20, title: "«Собери праздничный стол для Паймон»", desc: "Подбери угощения так, чтобы Паймон осталась в восторге!", ticket: "Билет №2 получен!" },
+{ day: 21, title: "Влияние на контент", desc: "Выбери идею для будущего Shorts или поста в Telegram.", ticket: null },
+{ day: 22, title: "Рецепт чая/какао", desc: "Согревающий напиток с пряностями и зимним уютом.", ticket: null },
+{ day: 23, title: "«Хвасталка: мой лучший персонаж»", desc: "Покажи своего любимого героя и добавь его в Альбом славы.", ticket: null },
+{ day: 24, title: "Открытка с редактированием", desc: "Напиши свой текст на праздничной открытке и отправь друзьям.", ticket: null },
+{ day: 25, title: "«Две половинки одного тоста»", desc: "Напиши свою половинку тоста и посмотри, что сложится в паре!", ticket: null },
+{ day: 26, title: "«Матрёшка» №2", desc: "Второй ключ восстановления пропущенного дня перед финалом.", ticket: null },
+{ day: 27, title: "«Тайный Санта по-тейватски»", desc: "Оставь тёплое анонимное пожелание участнику комьюнити.", ticket: null },
+{ day: 28, title: "«Письмо себе в 2027»", desc: "Напиши пару строк себе в будущий год.", ticket: null },
+{ day: 29, title: "«Ёлка комьюнити eLeansy»", desc: "Повесь новогоднюю игрушку с подписью на общую ёлку.", ticket: null },
+{ day: 30, title: "Закрытое видео + письмо-благодарность", desc: "Финальный подарок года, тёплое спасибо и третий билет!", ticket: "Билет №3 получен!" }
+ ];
+
+const QUOTES_ELEANSY = [
+"С наступающим! Пусть в крутках всегда падает то, что ждёшь, а настроение будет тёплым даже в мороз.",
+"Я спрятала за окошками кусочек зимнего уюта — открывай по одному в свой день!",
+"Если пропустила пару дней — не переживай, для этого в адвенте есть Матрёшки.",
+"Обожаю этот предновогодний вайб, когда можно выдохнуть и собрать всё самое ламповое.",
+"Не забудь заглянуть в 13, 20 и 30 декабря — там ждут особые билеты к финалу.",
+"Главное правило зимы: плед поплотнее, чай погорячее, а тильт — мимо.",
+"Спасибо, что заглядываешь в домик — без вас этот адвент был бы совсем не таким живым.",
+"Поверни телефон или открой на ПК — я постаралась, чтобы домик везде выглядел уютно.",
+"Иногда самый лучший подарок — просто зайти, улыбнуться и пойти дальше по своим делам.",
+"Паймон опять проверяет, не оставили ли в домике что-нибудь сладкое...",
+"Пусть 2027 год принесёт много поводов для радости, крутых моментов и спокойных вечеров.",
+"Кликни на нужное окошко сегодняшнего дня — посмотрим, что там внутри!"
+ ];
+
+const QUOTES_PAIMON = [
+"Эй! Паймон тут главный гид по зимним подаркам — не проходи мимо!",
+"Хм-хм... А если открыть окошко сегодня, там точно не спрятан пирожок?",
+"Паймон говорит: хорошее настроение — это почти как полная смола перед фармом!",
+"Ой, смотри, как красиво снег падает! Только не застуди нос!",
+"Паймон уже посчитала все билеты — держи ухо востро и не зевай!",
+"Если долго нажимать на меня, Паймон начнёт требовать добавку!",
+"Снежная выглядит сурово, но внутри этого домика очень даже тепло!",
+"Паймон проверила все окошки — вроде ни одно не улетело в Бездну!",
+"Настоящий путешественник всегда заглядывает в адвент перед праздниками!",
+"А ты уже придумал, что загадаешь под бой курантов? Паймон уже записала!",
+"Не забывай про еду в игре и про перерывы на отдых в реальной жизни!",
+"Ура-ура! Каждый новый день — новый сюрприз от Паймон и eLeansy!"
+ ];
+
+// По умолчанию активен день 11 (или выбранный в селекторе для теста)
+let currentSimDay = 11;
+let openedInSession = new Set();
+
+const selectEl = document.getElementById("simDaySelect");
+const windowsLayer = document.getElementById("windowsLayer");
+const cottageBg = document.getElementById("cottageBg");
+const dialogueAuthor = document.getElementById("dialogueAuthor");
+const dialogueText = document.getElementById("dialogueText");
+const modalBackdrop = document.getElementById("modalBackdrop");
+
+DAYS.forEach((item) => {
+const opt = document.createElement("option");
+opt.value = item.day;
+opt.textContent = ${item.day} декабря`;
+selectEl.appendChild(opt);
+});
+selectEl.value = currentSimDay;
+
+function updateBackgroundByOrientation() {
+const isPortraitMobile = window.matchMedia("(max-width: 680px) and (orientation: portrait)").matches;
+const targetSrc = isPortraitMobile ? ASSETS.bgMobile : ASSETS.bgDesktop;
+if (cottageBg.getAttribute("src") !== targetSrc) {
+cottageBg.setAttribute("src", targetSrc);
+}
+}
+
+function renderWindows() {
+windowsLayer.innerHTML = "";
+DAYS.forEach((item) => {
+const btn = document.createElement("button");
+btn.type = "button";
+btn.className = "win-btn";
+btn.setAttribute("aria-label", День${item.day}: ${item.title});
+
+const isToday = item.day === currentSimDay;
+const isOpenNow = openedInSession.has(item.day);
+
+// По умолчанию все окна закрыты; открывается только при клике; после прохождения дня снова закрыто
+if (isOpenNow && isToday) {
+btn.classList.add("is-open");
+} else if (isToday) {
+btn.classList.add("is-today");
+} else {
+btn.classList.add("is-closed");
+}
+
+const img = document.createElement("img");
+img.src = (isOpenNow && isToday) ? ASSETS.winOpen : ASSETS.winClosed;
+img.alt = "";
+
+const num = document.createElement("span");
+num.className = "win-num";
+num.textContent = item.day;
+
+btn.appendChild(img);
+btn.appendChild(num);
+
+btn.addEventListener("click", () => handleWindowClick(item));
+windowsLayer.appendChild(btn);
+});
+}
+
+function handleWindowClick(item) {
+if (item.day !== currentSimDay) {
+openModal(
+``${item.day} декабря, "Окошко закрыто", item.day &gt; currentSimDay ?Этот день ещё не наступил. Возвращайся ${item.day} декабря!
+: Этот день уже прошёл — окошко снова закрыто. Для пропущенных дней в адвенте предусмотрены «Матрёшки» (17 и 26 декабря).,
+null
+);
+return;
+}
+
+openedInSession.add(item.day);
+renderWindows();
+openModal(``${item.day} декабря`, item.title, item.desc, item.ticket);
+}
+
+function openModal(dayLabel, title, body, ticket) {
+document.getElementById("modalDay").textContent = dayLabel;
+document.getElementById("modalTitle").textContent = title;
+document.getElementById("modalBody").textContent = body;
+const ticketWrap = document.getElementById("modalTicketWrap");
+ticketWrap.innerHTML = ticket ? <div class="modal-ticket"&gt;${ticket}&lt;/div> : "";
+modalBackdrop.classList.add("is-open");
+}
+
+function closeModal() {
+modalBackdrop.classList.remove("is-open");
+}
+
+function pickQuote(author, list) {
+const prev = dialogueText.textContent;
+let next = list[Math.floor(Math.random() * list.length)];
+if (list.length > 1 && next === prev) {
+next = list[(list.indexOf(next) + 1) % list.length];
+}
+dialogueAuthor.textContent = author;
+dialogueText.textContent = next;
+}
+
+selectEl.addEventListener("change", (e) => {
+currentSimDay = Number(e.target.value);
+// При переходе на новый день предыдущие открытые окна в сессии сбрасываются
+openedInSession = new Set();
+renderWindows();
+});
+
+document.getElementById("resetSessionBtn").addEventListener("click", () => {
+openedInSession.clear();
+renderWindows();
+});
+
+document.getElementById("btnEleansy").addEventListener("click", () => {
+pickQuote("eLeansy", QUOTES_ELEANSY);
+});
+
+document.getElementById("btnPaimon").addEventListener("click", () => {
+pickQuote("Паймон", QUOTES_PAIMON);
+});
+
+document.getElementById("modalClose").addEventListener("click", closeModal);
+modalBackdrop.addEventListener("click", (e) => {
+if (e.target === modalBackdrop) closeModal();
+});
+
+window.addEventListener("resize", updateBackgroundByOrientation);
+
+if (window.Telegram && window.Telegram.WebApp) {
+window.Telegram.WebApp.ready();
+window.Telegram.WebApp.expand();
+}
+
+updateBackgroundByOrientation();
+renderWindows();
+</script>
+</body>
+</html>
+
+Отображается файл "Нов.txt" <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
