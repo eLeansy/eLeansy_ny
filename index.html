@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>Новогодний адвент Тейвата — от eLeansy</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet" />
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 * {
@@ -23,12 +23,12 @@ color: #fff;
 font-family: 'Montserrat', sans-serif;
 }
 
-/* СНЕЖИНКИ */
+/* СНЕЖИНКИ — НЕ МЕШАЮТ КЛИКАМ ПО КНОПКАМ */
 .snow-container {
 position: fixed;
 inset: 0;
 pointer-events: none;
-z-index: 25;
+z-index: 5;
 overflow: hidden;
 }
 
@@ -37,36 +37,25 @@ position: fixed;
 top: -30px;
 color: #fff;
 user-select: none;
-pointer-events: auto;
-cursor: pointer;
+pointer-events: none;
 text-shadow: 0 0 8px rgba(180, 225, 255, 0.9);
 animation: fall linear infinite;
 }
 
-.snowflake.burst {
-animation: burst 0.35s ease-out forwards;
-pointer-events: none;
-}
-
 @keyframes fall {
 0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-15% { opacity: 0.9; }
-85% { opacity: 0.9; }
+15% { opacity: 0.85; }
+85% { opacity: 0.85; }
 100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
-}
-
-@keyframes burst {
-0% { transform: scale(1); opacity: 1; }
-100% { transform: scale(2.8); opacity: 0; }
 }
 
 /* ЗАГОЛОВОК */
 .top-header {
 position: fixed;
-top: max(28px, env(safe-area-inset-top) + 18px);
+top: max(24px, env(safe-area-inset-top) + 14px);
 left: 50%;
 transform: translateX(-50%);
-z-index: 15;
+z-index: 20;
 text-align: center;
 width: 92%;
 max-width: 780px;
@@ -75,7 +64,7 @@ pointer-events: none;
 
 .top-header h1 {
 font-family: 'Bebas Neue', Impact, sans-serif;
-font-size: clamp(2rem, 4.4vw, 3.6rem);
+font-size: clamp(1.9rem, 4.4vw, 3.5rem);
 letter-spacing: 2px;
 line-height: 1.02;
 color: #fff;
@@ -96,13 +85,13 @@ text-shadow:
 .top-header .subtitle {
 font-family: 'Caveat', cursive;
 font-weight: 700;
-font-size: clamp(1.25rem, 2.4vw, 1.95rem);
+font-size: clamp(1.2rem, 2.3vw, 1.9rem);
 color: #e4f4ff;
-margin-top: 6px;
+margin-top: 5px;
 text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 14px rgba(120, 200, 255, 0.75);
 }
 
-/* СЦЕНА С ДОМИКОМ И ОКОШКАМИ */
+/* СЦЕНА С ДОМИКОМ */
 .scene-wrap {
 position: fixed;
 inset: 0;
@@ -132,16 +121,16 @@ position: absolute;
 inset: 0;
 background: linear-gradient(
 180deg,
-rgba(7, 18, 36, 0.45) 0%,
-rgba(7, 18, 36, 0.03) 30%,
-rgba(7, 18, 36, 0.06) 76%,
-rgba(7, 18, 36, 0.55) 100%
+rgba(7, 18, 36, 0.42) 0%,
+rgba(7, 18, 36, 0.02) 30%,
+rgba(7, 18, 36, 0.05) 76%,
+rgba(7, 18, 36, 0.52) 100%
 );
 pointer-events: none;
 z-index: 2;
 }
 
-/* СЕТКА 20 ОКОШЕК В ПРОЦЕНТАХ ОТ СЦЕНЫ */
+/* СЕТКА 20 ОКОШЕК (11–30 ДЕКАБРЯ) */
 .windows-grid {
 position: absolute;
 left: 30.2%;
@@ -152,7 +141,7 @@ display: grid;
 grid-template-columns: repeat(5, 1fr);
 grid-template-rows: repeat(4, 1fr);
 gap: 3.5%;
-z-index: 6;
+z-index: 15;
 }
 
 .win-btn {
@@ -186,20 +175,33 @@ pointer-events: none;
 user-select: none;
 }
 
+/* ЦИФРА ПО ЦЕНТРУ ЗАКРЫТОГО ОКОШКА */
 .win-num {
 position: absolute;
+left: 50%;
+top: 52%;
+transform: translate(-50%, -50%);
 z-index: 3;
 font-family: 'Montserrat', sans-serif;
 font-weight: 800;
-font-size: clamp(9px, 1.2vw, 15px);
-color: #fff6d6;
-text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95), 0 0 2px #000;
+font-size: clamp(9px, 1.15vw, 15px);
+line-height: 1;
+color: #fff7dc;
+text-shadow:
+0 1px 3px rgba(0, 0, 0, 0.95),
+0 0 6px rgba(0, 0, 0, 0.85);
 pointer-events: none;
+user-select: none;
 }
 
-/* Активный день сегодня — мягкая подсветка */
+/* На открытом окне цифра скрывается */
+.win-btn.is-open .win-num {
+display: none;
+}
+
+/* Подсветка нужного дня */
 .win-btn.is-today {
-filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.9));
+filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.92));
 animation: glowPulse 2s ease-in-out infinite;
 }
 
@@ -208,12 +210,10 @@ animation: glowPulse 2s ease-in-out infinite;
 50% { transform: scale(1.05); }
 }
 
-/* Открыто сегодня */
 .win-btn.is-open {
-filter: drop-shadow(0 0 12px rgba(255, 224, 120, 0.95));
+filter: drop-shadow(0 0 13px rgba(255, 224, 120, 0.95));
 }
 
-/* По умолчанию и после прохождения дня — закрыто без подсветки */
 .win-btn.is-closed,
 .win-btn.is-passed {
 filter: none;
@@ -222,12 +222,13 @@ filter: none;
 /* ПЕРСОНАЖИ */
 .char-box {
 position: fixed;
-z-index: 12;
+z-index: 22;
 cursor: pointer;
 user-select: none;
 background: transparent;
 border: none;
 outline: none;
+padding: 0;
 }
 
 .char-box img {
@@ -235,6 +236,7 @@ display: block;
 height: 100%;
 width: auto;
 object-fit: contain;
+pointer-events: none;
 filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.75));
 transition: transform 0.2s ease, filter 0.2s ease;
 }
@@ -307,19 +309,19 @@ animation: steamL 4.4s infinite ease-out 1.5s;
 /* РЕПЛИКА ПЕРСОНАЖЕЙ */
 .speech-bubble {
 position: fixed;
-max-width: 280px;
+max-width: 290px;
 background: #fff;
 color: #132c4e;
 font-family: 'Caveat', cursive;
 font-weight: 700;
-font-size: 1.25rem;
+font-size: 1.28rem;
 line-height: 1.2;
 padding: 10px 16px;
 border-radius: 18px;
 border: 2px solid #ffd700;
 box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
 pointer-events: none;
-z-index: 30;
+z-index: 40;
 opacity: 0;
 transform: translate(-50%, -110%) scale(0.75);
 transition: all 0.22s ease;
@@ -340,7 +342,7 @@ display: flex;
 gap: 14px;
 align-items: center;
 padding: 8px 14px;
-background: rgba(10, 26, 47, 0.78);
+background: rgba(10, 26, 47, 0.82);
 backdrop-filter: blur(10px);
 border-radius: 50px;
 border: 1px solid rgba(150, 200, 255, 0.28);
@@ -411,7 +413,7 @@ gap: 2.8%;
 }
 
 .win-num {
-font-size: clamp(8px, 2.2vw, 12px);
+font-size: clamp(8px, 2.1vw, 12px);
 }
 
 .char-left {
@@ -560,26 +562,17 @@ word-break: break-all;
 </div>
 
 <script>
-// Подбирает расширение (.png или .jpg), если файл существует
-function attachSmartSrc(imgEl, baseName, preferredExt) {
-const first = ${baseName}.${preferredExt};
-const second = ${baseName}.${preferredExt === 'png' ? 'jpg' : 'png'};
-imgEl.onerror = function () {
-if (imgEl.dataset.fallbackTried) {
-imgEl.style.display = 'none';
-return;
-}
-imgEl.dataset.fallbackTried = '1';
-imgEl.src = second;
+(function () {
+const FILES = {
+bgDesktop: "domik_desktop.jpg",
+bgMobile: "domik_mobile.jpg",
+winClosed: "window_closed.png",
+winOpen: "window_open.png",
+eLeansy: "eLeansy.png",
+paimon: "paimon.png"
 };
-imgEl.src = first;
-}
 
-function getWindowSrc(isOpen) {
-return isOpen ? 'window_open.png' : 'window_closed.png';
-}
-
-// Финальное расписание по дням декабря (11–30)
+// Финальное расписание на 11–30 декабря
 const SCHEDULE = [
 { day: 11, text: "«Правда или действие» — бодрый старт адвента, выбирай формат и делись настроением!" },
 { day: 12, text: "Тест «С кем бы ты подружился в Тейвате» — узнай своего зимнего напарника." },
@@ -629,29 +622,32 @@ const QUOTES_PAIMON = [
 "Ура-ура! Каждый новый день — новый подарок от Паймон и eLeansy!"
  ];
 
-function getCurrentDecemberDay() {
+function getTargetDay() {
 const now = new Date();
-if (now.getMonth() === 11) {
+if (now.getMonth() === 11 && now.getDate() >= 11 && now.getDate() <= 30) {
 return now.getDate();
 }
+// До 11 декабря для проверки открываем 11 число, чтобы можно было протестировать открытие и смену окна
 return 11;
 }
 
-const activeDay = getCurrentDecemberDay();
+const activeDay = getTargetDay();
 const openedTodaySet = new Set();
 
 const windowsGrid = document.getElementById("windowsGrid");
 const bgImg = document.getElementById("bgImg");
 const modalBackdrop = document.getElementById("modalBackdrop");
 const modalBody = document.getElementById("modalBody");
+const speechBubble = document.getElementById("speechBubble");
+
+document.getElementById("eLeansyImg").src = FILES.eLeansy;
+document.getElementById("paimonImg").src = FILES.paimon;
 
 function syncBackground() {
 const isPortraitMobile = window.matchMedia("(max-width: 680px) and (orientation: portrait)").matches;
-const base = isPortraitMobile ? "domik_mobile" : "domik_desktop";
-if (bgImg.dataset.baseName !== base) {
-bgImg.dataset.baseName = base;
-bgImg.dataset.fallbackTried = "";
-attachSmartSrc(bgImg, base, "jpg");
+const nextSrc = isPortraitMobile ? FILES.bgMobile : FILES.bgDesktop;
+if (bgImg.getAttribute("src") !== nextSrc) {
+bgImg.setAttribute("src", nextSrc);
 }
 }
 
@@ -660,18 +656,29 @@ modalBody.innerHTML = html;
 modalBackdrop.classList.add("show");
 }
 
-function closeModal() {
+window.closeModal = function () {
 modalBackdrop.classList.remove("show");
+};
+
+function showSpeech(text, x, y) {
+speechBubble.textContent = text;
+speechBubble.style.left = Math.min(Math.max(x, 125), window.innerWidth - 125) + "px";
+speechBubble.style.top = Math.max(y, 95) + "px";
+speechBubble.classList.add("show");
+clearTimeout(window._spTimer);
+window._spTimer = setTimeout(function () {
+speechBubble.classList.remove("show");
+}, 2800);
 }
 
 function renderWindows() {
 windowsGrid.innerHTML = "";
 
-SCHEDULE.forEach((item) => {
+SCHEDULE.forEach(function (item) {
 const btn = document.createElement("button");
 btn.type = "button";
 btn.className = "win-btn";
-btn.setAttribute("aria-label", ${item.day} декабря`);
+btn.setAttribute("aria-label", item.day + " декабря");
 
 const isToday = item.day === activeDay;
 const isPassed = item.day < activeDay;
@@ -688,33 +695,29 @@ btn.classList.add("is-closed");
 }
 
 const img = document.createElement("img");
-img.src = getWindowSrc(isOpenNow);
+img.src = isOpenNow ? FILES.winOpen : FILES.winClosed;
 img.alt = "";
-img.onerror = function () {
-if (!img.dataset.altTried) {
-img.dataset.altTried = "1";
-img.src = isOpenNow ? "window_open.jpg" : "window_closed.jpg";
-}
-};
 
 const num = document.createElement("span");
 num.className = "win-num";
-num.textContent = item.day;
+num.textContent = String(item.day);
 
 btn.appendChild(img);
 btn.appendChild(num);
 
-btn.addEventListener("click", (e) => {
+btn.addEventListener("click", function (e) {
 e.stopPropagation();
 
 if (item.day > activeDay) {
-showSpeech(Окошко${item.day} декабря откроется в свой день!`, e.clientX, e.clientY);
+showSpeech("Окошко " + item.day + " декабря откроется в свой день!", e.clientX, e.clientY);
 return;
 }
 
 if (isPassed) {
 openModal(
-<h2&gt;${item.day} ДЕКАБРЯ</h2>+<p>Этот день уже прошёл, поэтому окошко снова закрыто. Для пропущенных дней в адвенте есть «Матрёшки» (17 и 26 декабря).</p>+<button class="gold-btn" type="button" onclick="closeModal()">Понятно</button>`
+"<h2>" + item.day + " ДЕКАБРЯ</h2>" +
+"<p>Этот день уже прошёл, поэтому окошко снова закрыто. Для пропущенных дней в адвенте есть «Матрёшки» (17 и 26 декабря).</p>" +
+"<button class="gold-btn" type="button" onclick="closeModal()">Понятно</button>"
 );
 return;
 }
@@ -722,8 +725,9 @@ return;
 openedTodaySet.add(item.day);
 renderWindows();
 openModal(
-<h2&gt;${item.day} ДЕКАБРЯ</h2>+<p>${item.text}&lt;/p> +
-<button class="gold-btn" type="button" onclick="closeModal()"&gt;Забрать подарок&lt;/button>
+"<h2>" + item.day + " ДЕКАБРЯ</h2>" +
+"<p>" + item.text + "</p>" +
+"<button class="gold-btn" type="button" onclick="closeModal()">Забрать подарок</button>"
 );
 });
 
@@ -731,42 +735,35 @@ windowsGrid.appendChild(btn);
 });
 }
 
-function showSpeech(text, x, y) {
-const b = document.getElementById("speechBubble");
-b.textContent = text;
-b.style.left = Math.min(Math.max(x, 120), window.innerWidth - 120) + "px";
-b.style.top = Math.max(y, 95) + "px";
-b.classList.add("show");
-clearTimeout(window._spTimer);
-window._spTimer = setTimeout(() => b.classList.remove("show"), 2600);
-}
-
-document.getElementById("userChar").addEventListener("click", (e) => {
+document.getElementById("userChar").addEventListener("click", function (e) {
 e.stopPropagation();
 const r = e.currentTarget.getBoundingClientRect();
 const phrase = QUOTES_ELEANSY[Math.floor(Math.random() * QUOTES_ELEANSY.length)];
-showSpeech(phrase, r.left + r.width * 0.5, r.top + 12);
+showSpeech(phrase, r.left + r.width * 0.5, r.top + 10);
 });
 
-document.getElementById("paimonChar").addEventListener("click", (e) => {
+document.getElementById("paimonChar").addEventListener("click", function (e) {
 e.stopPropagation();
 const r = e.currentTarget.getBoundingClientRect();
 const phrase = QUOTES_PAIMON[Math.floor(Math.random() * QUOTES_PAIMON.length)];
-showSpeech(phrase, r.left + r.width * 0.5, r.top + 12);
+showSpeech(phrase, r.left + r.width * 0.5, r.top + 10);
 });
 
-document.getElementById("shareBtn").addEventListener("click", () => {
+document.getElementById("shareBtn").addEventListener("click", function () {
 const pageUrl = window.location.href;
 const msg = "Новогодний адвент Тейвата от eLeansy! Открывай окошки каждый день и забирай подарки ❄️✨";
 openModal(
-<h2&gt;ПОДЕЛИТЬСЯ АДВЕНТОМ&lt;/h2> +
-<p&gt;Отправь ссылку друзьям или в чат:&lt;/p> +
-<div class="share-preview-box"&gt;&lt;b&gt;${msg}</b><br><span style="font-size:0.78rem;opacity:0.85;">latex
-{pageUrl}&lt;/span&gt;&lt;/div>` + `<button class="gold-btn" type="button" id="doCopyBtn"&gt;Скопировать ссылку&lt;/button>` + `<div id="copyStatus" style="margin-top:8px;font-size:0.85rem;color:#4ade80;"&gt;&lt;/div>` ); document.getElementById("doCopyBtn").addEventListener("click", () =&gt; { const textToCopy = `
+"<h2>ПОДЕЛИТЬСЯ АДВЕНТОМ</h2>" +
+"<p>Отправь ссылку друзьям или в чат:</p>" +
+"<div class="share-preview-box"><b>" + msg + "</b><br><span style="font-size:0.78rem;opacity:0.85;">" + pageUrl + "</span></div>" +
+"<button class="gold-btn" type="button" id="doCopyBtn">Скопировать ссылку</button>" +
+"<div id="copyStatus" style="margin-top:8px;font-size:0.85rem;color:#4ade80;"></div>"
+);
 
-{msg} ${pageUrl}`;
+document.getElementById("doCopyBtn").addEventListener("click", function () {
+const textToCopy = msg + " " + pageUrl;
 if (navigator.clipboard && navigator.clipboard.writeText) {
-navigator.clipboard.writeText(textToCopy).catch(() => {});
+navigator.clipboard.writeText(textToCopy).catch(function () {});
 }
 const temp = document.createElement("textarea");
 temp.value = textToCopy;
@@ -778,18 +775,18 @@ document.getElementById("copyStatus").textContent = "✓ Ссылка скопи
 });
 });
 
-document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
-modalBackdrop.addEventListener("click", (e) => {
-if (e.target === modalBackdrop) closeModal();
+document.getElementById("modalCloseBtn").addEventListener("click", window.closeModal);
+modalBackdrop.addEventListener("click", function (e) {
+if (e.target === modalBackdrop) window.closeModal();
 });
 
-document.addEventListener("keydown", (e) => {
-if (e.key === "Escape") closeModal();
+document.addEventListener("keydown", function (e) {
+if (e.key === "Escape") window.closeModal();
 });
 
 const snowBox = document.getElementById("snowContainer");
 const glyphs = ["❄", "❅", "❆"];
-for (let i = 0; i < 36; i++) {
+for (let i = 0; i < 32; i++) {
 const s = document.createElement("div");
 s.className = "snowflake";
 s.textContent = glyphs[i % glyphs.length];
@@ -797,11 +794,6 @@ s.style.left = (Math.random() * 100) + "vw";
 s.style.fontSize = (Math.random() * 14 + 11) + "px";
 s.style.animationDuration = (Math.random() * 7 + 7) + "s";
 s.style.animationDelay = (Math.random() * 7) + "s";
-s.addEventListener("click", (e) => {
-e.stopPropagation();
-s.classList.add("burst");
-setTimeout(() => s.remove(), 350);
-});
 snowBox.appendChild(s);
 }
 
@@ -812,10 +804,9 @@ window.Telegram.WebApp.ready();
 window.Telegram.WebApp.expand();
 }
 
-attachSmartSrc(document.getElementById("eLeansyImg"), "eLeansy", "png");
-attachSmartSrc(document.getElementById("paimonImg"), "paimon", "png");
 syncBackground();
 renderWindows();
+})();
 </script>
 </body>
 </html>
