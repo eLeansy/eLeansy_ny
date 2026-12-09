@@ -10,18 +10,15 @@
 
   html, body {
     width: 100%;
-    min-height: 100vh;
+    height: 100%;
+    overflow: hidden;                 /* на десктопе ничего не скроллится */
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: #fff;
-    overflow-x: hidden;
     background: #0a1a2f;
   }
 
   /* ============================================================
-     ФОНЫ
-     Положи файл bg.jpg в корень репозитория — он подставится
-     автоматически. Для мобилки — bg_mobile.jpg (если нужен другой).
-     Пока картинок нет — виден тёмно-синий градиент.
+     ФОН (картинка подставится, если положишь bg.jpg в корень)
      ============================================================ */
   .bg {
     position: fixed;
@@ -49,7 +46,6 @@
       url('bg_mobile.jpg');
     display: none;
   }
-  /* затемнение для читаемости текста */
   .bg::after {
     content: '';
     position: absolute;
@@ -60,6 +56,14 @@
   @media (max-width: 768px) {
     .bg-desktop { display: none; }
     .bg-mobile { display: block; }
+  }
+
+  /* ============================================================
+     БАЗОВАЯ FLEX-КОЛОНКА: шапка → окошки → подвал
+     ============================================================ */
+  body {
+    display: flex;
+    flex-direction: column;
   }
 
   /* ===== СНЕЖИНКИ ===== */
@@ -84,67 +88,62 @@
     100% { transform: scale(3) rotate(180deg); opacity: 0; }
   }
 
-  /* ===== ЗАГОЛОВОК (ещё крупнее) ===== */
+  /* ============================================================
+     ШАПКА — flex-ребёнок, масштабируется по vh и vw
+     ============================================================ */
   .site-header {
-    position: fixed;
-    top: 5vh;
-    left: 0; right: 0;
+    flex-shrink: 0;
     text-align: center;
     z-index: 5;
-    padding: 0 20px;
+    padding: 2.5vh 20px 1vh;
     pointer-events: none;
   }
   .site-header h1 {
     font-family: 'Bebas Neue', Impact, sans-serif;
-    font-size: clamp(2.2rem, 5vw, 5.2rem);
+    font-size: clamp(1.7rem, min(4.5vw, 6.2vh), 4.6rem);
     line-height: 1;
-    letter-spacing: 3px;
+    letter-spacing: 2px;
     white-space: nowrap;
     text-shadow:
-      0 0 30px rgba(100,200,255,0.95),
-      3px 4px 0 #1a3a5f,
-      0 8px 22px rgba(0,0,0,1);
+      0 0 28px rgba(100,200,255,0.95),
+      2px 3px 0 #1a3a5f,
+      0 6px 18px rgba(0,0,0,1);
   }
   .site-header h1 .accent { color: #ffd700; }
   .site-header .subtitle {
     font-family: 'Caveat', cursive;
     font-weight: 700;
-    font-size: clamp(1.7rem, 3vw, 2.8rem);
+    font-size: clamp(1.1rem, min(2.8vw, 3.6vh), 2.4rem);
     line-height: 1.1;
     color: #e0f0ff;
-    margin-top: 14px;
+    margin-top: 1vh;
     white-space: nowrap;
     text-shadow:
-      0 0 22px rgba(100,200,255,0.85),
-      0 3px 12px rgba(0,0,0,0.95);
+      0 0 20px rgba(100,200,255,0.85),
+      0 3px 10px rgba(0,0,0,0.95);
   }
   @media (max-width: 640px) {
     .site-header h1, .site-header .subtitle { white-space: normal; }
   }
 
-  /* ===== ПЕРСОНАЖИ (выше сетки, всегда кликабельны) ===== */
+  /* ============================================================
+     ПЕРСОНАЖИ — по-прежнему fixed, сбоку
+     ============================================================ */
   .char-slot {
     position: fixed;
     bottom: 0;
-    z-index: 7;                /* ← выше окошек, чтобы клик всегда срабатывал */
+    z-index: 7;
     transform: translateX(-50%);
-    pointer-events: none;      /* отключаем у обёртки */
+    pointer-events: none;
   }
   .char-slot.left  { left: 16.67%; }
   .char-slot.right { left: 83.33%; bottom: 16vh; }
 
-  .character {
-    cursor: pointer;
-    transition: filter 0.3s ease;
-    pointer-events: auto;      /* ← кликабельна только картинка */
-  }
-  .character img {
-    display: block;
-    width: auto;
-    pointer-events: none;      /* но не сама img — чтобы клик ловил .character */
-  }
-  .char-slot.left  .character img { height: 68vh; }
-  .char-slot.right .character img { height: 38vh; }
+  .character { cursor: pointer; transition: filter 0.3s ease; pointer-events: auto; }
+  .character img { display: block; width: auto; pointer-events: none; }
+
+  .char-slot.left  .character img { height: min(68vh, 68vw); }
+  .char-slot.right .character img { height: min(38vh, 38vw); }
 
   .char-slot.left  .character { animation: breathe 4s ease-in-out infinite; transform-origin: center bottom; }
   .char-slot.right .character { animation: floatY 3s ease-in-out infinite; transform-origin: center bottom; }
@@ -161,26 +160,17 @@
     50%      { transform: translateY(-10px); }
   }
 
-  @media (max-width: 768px) {
-    .char-slot.left  .character img { height: 30vh; }
-    .char-slot.right { bottom: 8vh; }
-    .char-slot.right .character img { height: 16vh; }
-  }
-
-  /* ===== СЕТКА ОКОШЕК (без плашки, крупнее) ===== */
+  /* ============================================================
+     СЕТКА ОКОШЕК — центр, ограничена и по ширине, и по высоте
+     ============================================================ */
   .windows-grid {
-    position: fixed;
-    left: 50%; top: 57%;
-    transform: translate(-50%, -50%);
-    width: min(760px, 76vw);
+    margin: auto;                                     /* центрируем в оставшемся месте */
+    width: min(760px, 72vw, 75vh);                    /* ← ключевая строка */
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 14px;
-    z-index: 3;                /* ← ниже персонажей (у них 7) */
-    padding: 0;                /* ← убрали внутренний отступ */
-    background: transparent;   /* ← убрали плашку */
-    backdrop-filter: none;
-    box-shadow: none;
+    gap: clamp(6px, 1.4vh, 14px);
+    z-index: 3;
+    container-type: inline-size;
   }
   .window {
     position: relative;
@@ -201,11 +191,11 @@
     transition: filter 0.25s ease, opacity 0.25s ease;
   }
 
-  /* Цифры — крупные, с двойным контуром */
+  /* Цифры — масштабируются по размеру САМОЙ сетки (cqw) */
   .window .num {
     position: absolute;
     font-family: 'Bebas Neue', Impact, sans-serif;
-    font-size: clamp(2rem, 3.6vw, 3.2rem);
+    font-size: clamp(1.4rem, 11cqw, 3.5rem);
     color: #ffeb3b;
     -webkit-text-stroke: 1.5px #0a1a2f;
     paint-order: stroke fill;
@@ -227,7 +217,6 @@
     filter: drop-shadow(0 0 20px rgba(255,215,0,0.9));
     z-index: 4;
   }
-
   .window.opened .num { display: none; }
   .window.opened img { filter: drop-shadow(0 0 20px rgba(255,215,0,0.9)); }
 
@@ -239,12 +228,13 @@
   .window.missed img { opacity: 0.35; filter: grayscale(0.7) drop-shadow(0 4px 8px rgba(0,0,0,0.35)); }
   .window.missed .num { color: #8a9ab8; -webkit-text-stroke: 1.2px #0a1a2f; opacity: 0.7; }
 
-  /* ===== НИЖНЯЯ ПАНЕЛЬ (не трогаем) ===== */
+  /* ============================================================
+     НИЖНЯЯ ПАНЕЛЬ — flex-ребёнок, центрируется через align-self
+     ============================================================ */
   .bottom-bar {
-    position: fixed;
-    bottom: 14px;
-    left: 50%;
-    transform: translateX(-50%);
+    flex-shrink: 0;
+    align-self: center;
+    margin: 1vh 0 1.5vh;
     display: flex;
     gap: 14px;
     align-items: center;
@@ -252,9 +242,11 @@
     padding: 8px 14px;
     background: rgba(10,26,47,0.55);
     backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-radius: 50px;
     border: 1px solid rgba(150,200,255,0.2);
     box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+    width: fit-content;
   }
   .share-btn {
     background: linear-gradient(135deg, #4a90d9, #2a5a8f);
@@ -357,7 +349,6 @@
     border-top: 1px solid rgba(150,200,255,0.2);
     font-size: 0.82rem; color: #7a9bc0; font-style: italic; text-align: center;
   }
-
   .share-modal-content { max-width: 420px; }
   .share-url-row { display: flex; gap: 8px; margin-bottom: 12px; margin-top: 10px; }
   .share-url-row input {
@@ -377,22 +368,31 @@
   .copy-btn:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(255,215,0,0.8); }
   .copy-btn.copied { background: linear-gradient(135deg, #4dff88, #2a8f4a); color: #0a1a2f; }
 
+  /* ============================================================
+     МОБИЛЬНАЯ ВЕРСИЯ — снова обычный поток со скроллом
+     ============================================================ */
   @media (max-width: 768px) {
-    .site-header { position: relative; top: auto; padding-top: 24px; }
+    html, body { height: auto; overflow: visible; overflow-x: hidden; }
+    body { display: block; }
+
+    .site-header { padding-top: 24px; }
+
     .windows-grid {
-      position: relative; left: auto; top: auto;
-      transform: none;
-      width: 92vw; max-width: 480px;
+      width: 92vw;
+      max-width: 480px;
       margin: 24px auto 40vh;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
     }
+
     .bottom-bar { display: none; }
+
+    .char-slot.left  .character img { height: min(30vh, 40vw); }
+    .char-slot.right { bottom: 8vh; }
+    .char-slot.right .character img { height: min(16vh, 22vw); }
+
     .thought-bubble { font-size: 0.95rem; padding: 10px 16px; max-width: 200px; }
-    .window .num { font-size: 1.6rem; }
-  }
-  @media (max-width: 450px) {
-    .window .num { font-size: 1.4rem; -webkit-text-stroke: 1px #0a1a2f; }
+    .window .num { -webkit-text-stroke: 1px #0a1a2f; }
   }
 </style>
 </head>
@@ -437,7 +437,6 @@
 
   <div class="thought-bubble" id="thoughtBubble"></div>
 
-  <!-- МОДАЛКА ДНЯ -->
   <div class="modal" id="modal">
     <div class="modal-content">
       <button class="modal-close" id="modalClose">×</button>
@@ -448,7 +447,6 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА ПОДЕЛИТЬСЯ -->
   <div class="modal" id="shareModal">
     <div class="modal-content share-modal-content">
       <button class="modal-close" id="shareModalClose">×</button>
@@ -462,15 +460,9 @@
   </div>
 
   <script>
-    // =========================================================
-    //  НАСТРОЙКИ
-    // =========================================================
-    const TEST_MODE = true;                                     // true = все окошки доступны
-    const START_DATE = new Date(2025, 11, 11);                  // 11 декабря 2025
+    const TEST_MODE = true;
+    const START_DATE = new Date(2025, 11, 11);
 
-    // =========================================================
-    //  ДАННЫЕ ДНЕЙ (правишь placeholder — меняется контент)
-    // =========================================================
     const DAYS = [
       { dayNum: 11, date: '11 декабря', title: 'Правда или действие',        placeholder: 'Бодрый старт — живой движ и шаринг в ТГ.' },
       { dayNum: 12, date: '12 декабря', title: 'Тест «С кем бы ты подружился в Тейвате»', placeholder: 'Легко заходит и сразу тянет кинуть результат в чат.' },
@@ -494,9 +486,6 @@
       { dayNum: 30, date: '30 декабря', title: 'Закрытое видео + письмо-благодарность + Билет №3', placeholder: 'Финал.' },
     ];
 
-    // =========================================================
-    //  ДАТЫ / СОСТОЯНИЕ ОКОШЕК
-    // =========================================================
     function getTodayStr() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -517,9 +506,6 @@
       return 'available';
     }
 
-    // =========================================================
-    //  ОТКРЫТО СЕГОДНЯ
-    // =========================================================
     const memoryOpened = {};
     function getOpenedMap() {
       if (TEST_MODE) return memoryOpened;
@@ -547,16 +533,10 @@
       location.reload();
     };
 
-    // =========================================================
-    //  ПЕРСОНАЖИ (несколько вариантов имени файла)
-    // =========================================================
     function tryLoadImg(imgEl, variants, label) {
       let i = 0;
       function next() {
-        if (i >= variants.length) {
-          console.warn('❌ Не загружен:', label, '| Пробовал:', variants.join(', '));
-          return;
-        }
+        if (i >= variants.length) { console.warn('❌ Не загружен:', label, '| Пробовал:', variants.join(', ')); return; }
         imgEl.src = variants[i];
       }
       imgEl.onerror = () => { i++; next(); };
@@ -570,9 +550,6 @@
       ['paimon.png', 'Paimon.png', 'paimon.PNG'],
       'персонаж Паймон');
 
-    // =========================================================
-    //  СНЕЖИНКИ
-    // =========================================================
     (function initSnow() {
       const container = document.getElementById('snowContainer');
       const symbols = ['❄', '❅', '❆', '✻', '✼'];
@@ -595,9 +572,6 @@
       }
     })();
 
-    // =========================================================
-    //  ГЕНЕРАЦИЯ ОКОШЕК
-    // =========================================================
     const windowsGrid = document.getElementById('windowsGrid');
 
     DAYS.forEach((day, index) => {
@@ -660,9 +634,6 @@
 
     document.querySelectorAll('.window').forEach((cell, index) => renderWindow(cell, index));
 
-    // =========================================================
-    //  МОДАЛКА ДНЯ
-    // =========================================================
     function openModal(index) {
       const day = DAYS[index];
       document.getElementById('modalDay').textContent = day.date;
@@ -678,9 +649,6 @@
     document.getElementById('shareModal').addEventListener('click', (e) => { if (e.target.id === 'shareModal') closeModal('shareModal'); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); } });
 
-    // =========================================================
-    //  ПЕРСОНАЖИ — КЛИКИ
-    // =========================================================
     (function initCharacters() {
       const charLeft  = document.getElementById('charLeft');
       const charRight = document.getElementById('charRight');
@@ -702,9 +670,6 @@
       bind(charRight, rightPhrases);
     })();
 
-    // =========================================================
-    //  ОБЛАЧКО
-    // =========================================================
     const thoughtBubble = document.getElementById('thoughtBubble');
     let bubbleTimer;
     function showThoughtBubble(text, anchorEl) {
@@ -719,9 +684,6 @@
       bubbleTimer = setTimeout(() => thoughtBubble.classList.remove('show'), 2200);
     }
 
-    // =========================================================
-    //  КНОПКА «ПОДЕЛИТЬСЯ» (простая и надёжная)
-    // =========================================================
     const shareBtn = document.getElementById('shareBtn');
     const shareModal = document.getElementById('shareModal');
     const shareUrlInput = document.getElementById('shareUrlInput');
@@ -735,12 +697,9 @@
     copyUrlBtn.addEventListener('click', async () => {
       const url = shareUrlInput.value;
       let ok = false;
-
-      // 1) современный API
       if (navigator.clipboard && navigator.clipboard.writeText) {
         try { await navigator.clipboard.writeText(url); ok = true; } catch {}
       }
-      // 2) фолбэк
       if (!ok) {
         try {
           shareUrlInput.select();
@@ -748,8 +707,6 @@
           ok = document.execCommand('copy');
         } catch {}
       }
-
-      // визуальный фидбек
       copyUrlBtn.textContent = ok ? '✓ Скопировано' : 'Ошибка';
       copyUrlBtn.classList.add('copied');
       setTimeout(() => {
