@@ -1,2366 +1,295 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head><!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Новогодний адвент Тейвата — от eLeansy</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet" />
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<style>
-* {
-margin: 0;
-padding: 0;
-box-sizing: border-box;
--webkit-tap-highlight-color: transparent;
-}
-
-html, body {
-width: 100%;
-height: 100%;
-overflow: hidden;
-background: #09172b;
-color: #fff;
-font-family: 'Montserrat', sans-serif;
-}
-
-/* ФОН-ДОМИК */
-.bg-layer {
-position: fixed;
-inset: 0;
-z-index: 1;
-pointer-events: none;
-}
-
-.bg-layer img {
-width: 100%;
-height: 100%;
-object-fit: cover;
-object-position: center;
-display: block;
-user-select: none;
-}
-
-.bg-layer::after {
-content: '';
-position: fixed;
-inset: 0;
-background: linear-gradient(
-180deg,
-rgba(7, 18, 36, 0.45) 0%,
-rgba(7, 18, 36, 0.04) 35%,
-rgba(7, 18, 36, 0.08) 75%,
-rgba(7, 18, 36, 0.55) 100%
-);
-pointer-events: none;
-}
-
-/* СНЕЖИНКИ */
-.snow-layer {
-position: fixed;
-inset: 0;
-z-index: 2;
-pointer-events: none;
-overflow: hidden;
-}
-
-.flake {
-position: fixed;
-top: -24px;
-color: #fff;
-pointer-events: none;
-user-select: none;
-text-shadow: 0 0 8px rgba(180, 225, 255, 0.85);
-animation: flakeFall linear infinite;
-}
-
-@keyframes flakeFall {
-0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-15% { opacity: 0.85; }
-85% { opacity: 0.85; }
-100% { transform: translateY(106vh) rotate(360deg); opacity: 0; }
-}
-
-/* ЗАГОЛОВОК */
-.header {
-position: fixed;
-top: max(22px, env(safe-area-inset-top) + 12px);
-left: 50%;
-transform: translateX(-50%);
-width: 92%;
-max-width: 780px;
-text-align: center;
-z-index: 10;
-pointer-events: none;
-}
-
-.header h1 {
-font-family: 'Bebas Neue', Impact, sans-serif;
-font-size: clamp(1.9rem, 4.4vw, 3.5rem);
-letter-spacing: 2px;
-line-height: 1.02;
-color: #fff;
-text-shadow:
-0 0 22px rgba(110, 205, 255, 0.95),
-2px 3px 0 #102a4c,
-0 6px 16px rgba(0, 0, 0, 0.95);
-}
-
-.header h1 .gold {
-color: #ffd700;
-text-shadow:
-0 0 24px rgba(255, 215, 0, 0.95),
-2px 3px 0 #7c5808,
-0 6px 16px rgba(0, 0, 0, 0.95);
-}
-
-.header .sub {
-font-family: 'Caveat', cursive;
-font-weight: 700;
-font-size: clamp(1.2rem, 2.3vw, 1.9rem);
-color: #e4f4ff;
-margin-top: 4px;
-text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 14px rgba(120, 200, 255, 0.75);
-}
-
-/* КНОПКА И ПАНЕЛЬ РЕГУЛИРОВКИ ОКОШЕК */
-.tune-toggle {
-position: fixed;
-top: max(18px, env(safe-area-inset-top) + 10px);
-right: 14px;
-z-index: 60;
-background: rgba(12, 26, 48, 0.88);
-color: #ffd700;
-border: 1px solid rgba(255, 215, 0, 0.6);
-border-radius: 999px;
-padding: 6px 12px;
-font-size: 0.78rem;
-font-weight: 700;
-cursor: pointer;
-}
-
-.tune-panel {
-position: fixed;
-top: 56px;
-right: 14px;
-width: 264px;
-max-height: 75vh;
-overflow-y: auto;
-background: rgba(9, 20, 38, 0.96);
-border: 1px solid rgba(255, 215, 0, 0.7);
-border-radius: 14px;
-padding: 12px;
-z-index: 65;
-display: none;
-font-size: 0.76rem;
-box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
-}
-
-.tune-panel.open {
-display: block;
-}
-
-.tune-row {
-margin-bottom: 8px;
-}
-
-.tune-row label {
-display: flex;
-justify-content: space-between;
-color: #dcebff;
-margin-bottom: 2px;
-}
-
-.tune-row input[type="range"] {
-width: 100%;
-accent-color: #ffd700;
-cursor: pointer;
-}
-
-.tune-actions {
-display: flex;
-gap: 6px;
-margin-top: 8px;
-}
-
-.tune-actions button {
-flex: 1;
-padding: 6px 8px;
-border-radius: 8px;
-border: none;
-font-size: 0.74rem;
-font-weight: 700;
-cursor: pointer;
-}
-
-.tune-copy {
-background: #ffd700;
-color: #161000;
-}
-
-.tune-reset {
-background: rgba(255, 255, 255, 0.16);
-color: #fff;
-}
-
-/* СЛОЙ ОКОШЕК */
-.windows-layer {
-position: fixed;
-inset: 0;
-z-index: 18;
-pointer-events: none;
-}
-
-.win-btn {
-position: fixed;
-pointer-events: auto;
-background: transparent;
-border: none;
-outline: none;
-box-shadow: none;
-padding: 0;
-cursor: pointer;
-display: flex;
-align-items: center;
-justify-content: center;
-transition: transform 0.18s ease, filter 0.18s ease;
-}
-
-.win-btn:hover {
-transform: scale(1.06);
-}
-
-.win-btn:focus,
-.win-btn:focus-visible,
-.win-btn:active {
-outline: none;
-border: none;
-box-shadow: none;
-}
-
-.win-btn img {
-width: 100%;
-height: 100%;
-object-fit: contain;
-display: block;
-pointer-events: none;
-user-select: none;
-}
-
-.win-num {
-position: absolute;
-left: 50%;
-top: 53%;
-transform: translate(-50%, -50%);
-font-family: 'Montserrat', sans-serif;
-font-weight: 800;
-font-size: clamp(10px, 1.15vw, 15px);
-line-height: 1;
-color: #fff8dc;
-text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98), 0 0 6px #000;
-pointer-events: none;
-user-select: none;
-}
-
-.win-btn.is-opened .win-num {
-display: none;
-}
-
-.win-btn.is-opened {
-filter: drop-shadow(0 0 12px rgba(255, 226, 125, 0.95));
-}
-
-/* ПЕРСОНАЖИ */
-.hero-btn {
-position: fixed;
-z-index: 24;
-background: transparent;
-border: none;
-padding: 0;
-cursor: pointer;
-outline: none;
-display: flex;
-align-items: center;
-justify-content: center;
-transition: transform 0.2s ease, filter 0.2s ease;
-}
-
-.hero-btn:hover {
-transform: translateY(-3px);
-}
-
-.hero-btn img {
-height: 100%;
-width: auto;
-object-fit: contain;
-display: block;
-pointer-events: none;
-user-select: none;
-filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.75));
-}
-
-.hero-left {
-left: 3%;
-bottom: 8px;
-height: clamp(190px, 42vh, 390px);
-}
-
-.hero-right {
-right: 17%;
-bottom: 112px;
-height: clamp(120px, 25vh, 230px);
-}
-
-/* ОБЛАЧКО РЕПЛИК */
-.bubble {
-position: fixed;
-max-width: 290px;
-background: #fff;
-color: #132c4e;
-font-family: 'Caveat', cursive;
-font-weight: 700;
-font-size: 1.3rem;
-line-height: 1.2;
-padding: 10px 16px;
-border-radius: 18px;
-border: 2px solid #ffd700;
-box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-pointer-events: none;
-z-index: 40;
-opacity: 0;
-transform: translate(-50%, -115%) scale(0.8);
-transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.bubble.visible {
-opacity: 1;
-transform: translate(-50%, -120%) scale(1);
-}
-
-/* НИЖНЯЯ ПАНЕЛЬ */
-.dock {
-position: fixed;
-bottom: max(14px, env(safe-area-inset-bottom) + 8px);
-left: 50%;
-transform: translateX(-50%);
-display: flex;
-gap: 12px;
-align-items: center;
-padding: 8px 14px;
-background: rgba(10, 26, 47, 0.85);
-backdrop-filter: blur(10px);
-border-radius: 50px;
-border: 1px solid rgba(150, 200, 255, 0.3);
-box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-z-index: 50;
-}
-
-.dock-share {
-background: linear-gradient(135deg, #4a90d9, #2a5a8f);
-color: #fff;
-border: none;
-padding: 10px 20px;
-font-size: 0.9rem;
-font-weight: 600;
-border-radius: 30px;
-cursor: pointer;
-white-space: nowrap;
-}
-
-.dock-links {
-display: flex;
-gap: 8px;
-align-items: center;
-}
-
-.dock-links a {
-display: inline-flex;
-align-items: center;
-justify-content: center;
-width: 36px;
-height: 36px;
-border-radius: 50%;
-background: rgba(255, 255, 255, 0.12);
-text-decoration: none;
-}
-
-.dock-links svg {
-width: 19px;
-height: 19px;
-fill: #bfe3ff;
-}
-
-/* ПОРТРЕТНЫЙ ТЕЛЕФОН */
-@media (max-width: 680px) and (orientation: portrait) {
-.win-num {
-font-size: clamp(9px, 2.2vw, 13px);
-}
-
-.hero-left {
-left: 3%;
-bottom: 72px;
-height: clamp(130px, 20vh, 175px);
-}
-
-.hero-right {
-right: 4%;
-bottom: 82px;
-height: clamp(100px, 15vh, 138px);
-}
-}
-
-/* МОДАЛЬНОЕ ОКНО */
-.modal-bg {
-position: fixed;
-inset: 0;
-background: rgba(4, 12, 24, 0.85);
-backdrop-filter: blur(6px);
-z-index: 100;
-display: none;
-align-items: center;
-justify-content: center;
-padding: 16px;
-}
-
-.modal-bg.open {
-display: flex;
-}
-
-.modal-box {
-position: relative;
-width: 100%;
-max-width: 480px;
-max-height: 86vh;
-overflow-y: auto;
-background: linear-gradient(180deg, #17325e 0%, #09172e 100%);
-border: 2px solid #ffd700;
-border-radius: 18px;
-padding: 24px 20px;
-text-align: center;
-color: #eef7ff;
-box-shadow: 0 0 40px rgba(255, 215, 0, 0.25);
-}
-
-.modal-x {
-position: absolute;
-top: 8px;
-right: 14px;
-background: none;
-border: none;
-color: #ffd700;
-font-size: 1.9rem;
-cursor: pointer;
-line-height: 1;
-}
-
-.modal-box h2 {
-font-family: 'Bebas Neue', sans-serif;
-font-size: 1.7rem;
-letter-spacing: 1.5px;
-color: #ffd700;
-margin-bottom: 8px;
-}
-
-.modal-box p {
-font-size: 0.9rem;
-line-height: 1.48;
-margin-bottom: 12px;
-color: #dcebff;
-}
-
-.badge-ticket {
-display: inline-block;
-background: rgba(255, 215, 0, 0.18);
-border: 1px solid #ffd700;
-color: #ffd700;
-font-weight: 700;
-font-size: 0.8rem;
-padding: 4px 12px;
-border-radius: 999px;
-margin-bottom: 12px;
-}
-
-.mini-box {
-background: rgba(255, 255, 255, 0.07);
-border: 1px solid rgba(160, 215, 255, 0.25);
-border-radius: 12px;
-padding: 12px;
-margin-bottom: 12px;
-text-align: left;
-}
-
-.mini-box input,
-.mini-box textarea,
-.mini-box select {
-width: 100%;
-margin-top: 6px;
-margin-bottom: 8px;
-padding: 8px 10px;
-border-radius: 10px;
-border: 1px solid rgba(255, 215, 0, 0.45);
-background: rgba(7, 17, 34, 0.85);
-color: #fff;
-font-family: inherit;
-font-size: 0.86rem;
-}
-
-.choice-grid {
-display: flex;
-flex-wrap: wrap;
-gap: 8px;
-justify-content: center;
-margin-bottom: 10px;
-}
-
-.choice-pill {
-background: rgba(255, 255, 255, 0.12);
-border: 1px solid rgba(160, 215, 255, 0.35);
-color: #fff;
-padding: 7px 12px;
-border-radius: 20px;
-font-size: 0.82rem;
-cursor: pointer;
-}
-
-.choice-pill.picked {
-background: rgba(255, 215, 0, 0.25);
-border-color: #ffd700;
-color: #ffd700;
-font-weight: 700;
-}
-
-.modal-cta {
-background: linear-gradient(135deg, #ffd700, #e09f00);
-color: #161000;
-font-weight: 700;
-font-size: 0.88rem;
-padding: 9px 18px;
-border: none;
-border-radius: 25px;
-cursor: pointer;
-margin: 4px;
-}
-
-.share-box {
-background: rgba(255, 255, 255, 0.08);
-border: 1px dashed rgba(255, 215, 0, 0.7);
-border-radius: 12px;
-padding: 10px;
-margin-bottom: 12px;
-font-size: 0.85rem;
-color: #fff3c4;
-word-break: break-all;
-}
-</style>
-</head>
-<body>
-
-<div class="bg-layer">
-<img id="bgImage" src="domik_desktop.jpg" alt="Зимний домик" />
-</div>
-
-<div class="snow-layer" id="snowLayer"></div>
-
-<header class="header">
-<h1>НОВОГОДНИЙ АДВЕНТ <span class="gold">eLeansy</span></h1>
-<div class="sub">С теплом из Снежной — открывай по одному окошку каждый день!</div>
-</header>
-
-<button type="button" class="tune-toggle" id="tuneToggleBtn">⚙ Окошки</button>
-<div class="tune-panel" id="tunePanel">
-<div style="font-weight:700;color:#ffd700;margin-bottom:8px;">Настройка сетки (11–30 дек)</div>
-<div class="tune-row">
-<label><span>Лево (vw)</span><span id="valLeft"></span></label>
-<input type="range" id="rngLeft" min="5" max="75" step="0.5" />
-</div>
-<div class="tune-row">
-<label><span>Верх (vh)</span><span id="valTop"></span></label>
-<input type="range" id="rngTop" min="10" max="80" step="0.5" />
-</div>
-<div class="tune-row">
-<label><span>Шаг по X (vw)</span><span id="valStepX"></span></label>
-<input type="range" id="rngStepX" min="3" max="15" step="0.2" />
-</div>
-<div class="tune-row">
-<label><span>Шаг по Y (vh)</span><span id="valStepY"></span></label>
-<input type="range" id="rngStepY" min="3" max="16" step="0.2" />
-</div>
-<div class="tune-row">
-<label><span>Ширина окна (vw)</span><span id="valW"></span></label>
-<input type="range" id="rngW" min="2.5" max="13" step="0.2" />
-</div>
-<div class="tune-row">
-<label><span>Высота окна (vh)</span><span id="valH"></span></label>
-<input type="range" id="rngH" min="3" max="15" step="0.2" />
-</div>
-<div class="tune-actions">
-<button type="button" class="tune-copy" id="tuneCopyBtn">Скопировать</button>
-<button type="button" class="tune-reset" id="tuneResetBtn">Сброс</button>
-</div>
-<div id="tuneStatus" style="margin-top:6px;color:#4ade80;min-height:16px;"></div>
-</div>
-
-<div class="windows-layer" id="windowsLayer"></div>
-
-<button type="button" class="hero-btn hero-left" id="leftHeroBtn" aria-label="eLeansy">
-<img src="eLeansy.png" alt="eLeansy" />
-</button>
-
-<button type="button" class="hero-btn hero-right" id="rightHeroBtn" aria-label="Паймон">
-<img src="paimon.png" alt="Паймон" />
-</button>
-
-<div class="bubble" id="speechBubble"></div>
-
-<div class="dock">
-<button type="button" class="dock-share" id="shareBtn">Поделиться</button>
-<div class="dock-links">
-<a href="https://t.me/eLeansytg" target="_blank" rel="noopener noreferrer" title="Telegram">
-<svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-</a>
-<a href="https://www.youtube.com/@eLeansy" target="_blank" rel="noopener noreferrer" title="YouTube">
-<svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-</a>
-<a href="http://tiktok.com/@eleansy3" target="_blank" rel="noopener noreferrer" title="TikTok">
-<svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
-</a>
-</div>
-</div>
-
-<div class="modal-bg" id="modalBg">
-<div class="modal-box">
-<button type="button" class="modal-x" id="modalClose">×</button>
-<div id="modalContent"></div>
-</div>
-</div>
-
-<script>
-const STORAGE_KEY_DESKTOP = "eleansy_ny_grid_desktop_v1";
-const STORAGE_KEY_MOBILE = "eleansy_ny_grid_mobile_v1";
-
-const DEFAULT_GRID_DESKTOP = {
-left: 30,
-top: 38.5,
-stepX: 5.8,
-stepY: 7.5,
-w: 4.3,
-h: 6.4
-};
-
-const DEFAULT_GRID_MOBILE = {
-left: 24,
-top: 41.5,
-stepX: 7.4,
-stepY: 4.2,
-w: 6.2,
-h: 3.6
-};
-
-function loadSavedGrid(key, fallback) {
-try {
-const raw = localStorage.getItem(key);
-if (!raw) return Object.assign({}, fallback);
-const parsed = JSON.parse(raw);
-return Object.assign({}, fallback, parsed);
-} catch (e) {
-return Object.assign({}, fallback);
-}
-}
-
-function saveGrid(key, obj) {
-try {
-localStorage.setItem(key, JSON.stringify(obj));
-} catch (e) {}
-}
-
-let gridDesktop = loadSavedGrid(STORAGE_KEY_DESKTOP, DEFAULT_GRID_DESKTOP);
-let gridMobile = loadSavedGrid(STORAGE_KEY_MOBILE, DEFAULT_GRID_MOBILE);
-
-const ELEANSY_LINES = [
-"С наступающим! Пусть крутки радуют, а дома всегда будет тепло!",
-"Я спрятала за окошками зимний уют — заглядывай каждый день!",
-"Если пропустила пару дней — не страшно, для этого есть Матрёшки.",
-"13, 20 и 30 декабря — особенные дни с билетами к видео!",
-"Плед поплотнее, чай погорячее — и никакой мороз не страшен!",
-"Спасибо, что заглядываешь в домик — без вас было бы не так живо!",
-"Пусть 2027 год принесёт много улыбок, добрых встреч и удачи!",
-"Кликни на любое окошко — посмотрим, как всё устроено!",
-"Обожаю этот предновогодний вайб перед праздниками!",
-"Поверни телефон или зайди с ПК — домик готов!"
- ];
-
-const PAIMON_LINES = [
-"Эй! Паймон тут главный гид по подаркам — не проходи мимо!",
-"Хм-хм... А в этом окошке точно нет вкусного пирожка?",
-"Паймон говорит: хорошее настроение — почти как полная смола!",
-"Ой, смотри, как снег падает! Только не застуди нос!",
-"Паймон уже посчитала все билеты — не зевай!",
-"Если долго нажимать на меня, Паймон попросит добавку!",
-"Снежная суровая, но в этом домике очень тепло!",
-"А ты уже придумал желание под бой курантов? Паймон записала!",
-"Паймон проверила все окошки — ни одно не улетело в Бездну!",
-"Ура-ура! Каждый день — новый сюрприз от Паймон и eLeansy!"
- ];
-
-const DAYS_LIST = [
-11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
-21, 22, 23, 24, 25, 26, 27, 28, 29, 30
- ];
-
-// Все 20 окошек доступны для просмотра сейчас
-const openedSet = new Set();
-const windowsLayer = document.getElementById("windowsLayer");
-const bgImage = document.getElementById("bgImage");
-const speechBubble = document.getElementById("speechBubble");
-const modalBg = document.getElementById("modalBg");
-const modalContent = document.getElementById("modalContent");
-const tunePanel = document.getElementById("tunePanel");
-
-function isPortraitMobile() {
-return window.matchMedia("(max-width: 680px) and (orientation: portrait)").matches;
-}
-
-function activeGrid() {
-return isPortraitMobile() ? gridMobile : gridDesktop;
-}
-
-function updateBg() {
-const nextSrc = isPortraitMobile() ? "domik_mobile.jpg" : "domik_desktop.jpg";
-if (bgImage.getAttribute("src") !== nextSrc) {
-bgImage.setAttribute("src", nextSrc);
-}
-}
-
-function showModal(html) {
-modalContent.innerHTML = html;
-modalBg.classList.add("open");
-}
-
-function hideModal() {
-modalBg.classList.remove("open");
-}
-
-function attachCloseButtons() {
-modalContent.querySelectorAll(".js-close-modal").forEach(function (btn) {
-btn.addEventListener("click", hideModal);
+// =========================================================
+//  ТЕСТОВЫЙ РЕЖИМ: true = все окошки кликабельны
+//  Перед запуском поменяй на false — включится проверка даты
+// =========================================================
+const TEST_MODE = true;
+
+// Дата начала адвента (11 декабря 2025)
+const START_DATE = new Date('2025-12-11T00:00:00');
+
+// =========================================================
+//  ДАННЫЕ ПО ДНЯМ (11–30 декабря = 20 окошек)
+//  Порядок в массиве = порядок окошек на картинке (1..20)
+// =========================================================
+const DAYS = [
+  {
+    date: '11 декабря',
+    title: 'Правда или действие',
+    placeholder: 'Бодрый старт с первого дня — сразу живой движ и шаринг в ТГ.'
+  },
+  {
+    date: '12 декабря',
+    title: 'Тест «С кем бы ты подружился в Тейвате»',
+    placeholder: 'Легко заходит на второй день и сразу тянет кинуть результат в чат.'
+  },
+  {
+    date: '13 декабря',
+    title: 'Стикер-пак + Билет №1',
+    placeholder: '3-й день — топовая награда + первый билет на своём месте.'
+  },
+  {
+    date: '14 декабря',
+    title: 'Рецепт от eLeansy',
+    placeholder: 'Тёплое, уютное, передышка после старта. (Здесь будет карточка блюда.)'
+  },
+  {
+    date: '15 декабря',
+    title: 'Мем-машина Тейвата',
+    placeholder: 'Фановый интерактив перед волной обновы.'
+  },
+  {
+    date: '16 декабря',
+    title: 'Новогодние обои',
+    placeholder: 'Вышла обнова — забрал за пару секунд и в игру.'
+  },
+  {
+    date: '17 декабря',
+    title: '«Матрёшка» №1 (ключ от пропуска)',
+    placeholder: 'Обнова — быстрый интерактив с азартом и спасением пропусков.'
+  },
+  {
+    date: '18 декабря',
+    title: '«Новогодний комплимент от Паймон»',
+    placeholder: 'Обнова — мгновенно и тепло, без лишних кликов.'
+  },
+  {
+    date: '19 декабря',
+    title: '«Совет подарка»',
+    placeholder: 'Быстрый генератор после пика обновы.'
+  },
+  {
+    date: '20 декабря',
+    title: '«Собери праздничный стол для Паймон» + Билет №2',
+    placeholder: 'Вкусные/сомнительные блюда + реакция Паймон + второй билет на своём месте.'
+  },
+  {
+    date: '21 декабря',
+    title: 'Влияние на контент (1 пункт: Shorts или пост в ТГ)',
+    placeholder: 'Сильный бонус для комьюнити без перегруза твоих планов.'
+  },
+  {
+    date: '22 декабря',
+    title: 'Рецепт чая/какао',
+    placeholder: 'Зимний уют и пауза перед финальным рывком.'
+  },
+  {
+    date: '23 декабря',
+    title: '«Хвасталка: мой лучший персонаж»',
+    placeholder: 'Гордость аккаунта — потом попадёт в Альбом славы.'
+  },
+  {
+    date: '24 декабря',
+    title: 'Открытка с редактированием',
+    placeholder: 'Свой текст и отправка друзьям / в чат.'
+  },
+  {
+    date: '25 декабря',
+    title: '«Две половинки одного тоста»',
+    placeholder: 'Ближе к концу — совместные праздничные тосты с эффектом вскрытия.'
+  },
+  {
+    date: '26 декабря',
+    title: '«Матрёшка» №2 (ключ от пропуска)',
+    placeholder: 'Вторая матрёшка — закрываем пропущенные дни перед финалом.'
+  },
+  {
+    date: '27 декабря',
+    title: '«Тайный Санта по-тейватски»',
+    placeholder: 'Анонимный обмен тёплыми пожеланиями внутри комьюнити.'
+  },
+  {
+    date: '28 декабря',
+    title: '«Письмо себе в 2027»',
+    placeholder: 'Ближе к НГ — личное письмо в будущий год.'
+  },
+  {
+    date: '29 декабря',
+    title: '«Ёлка комьюнити eLeansy»',
+    placeholder: 'Вешаем игрушки с подписями на общую ёлку прямо перед закрытием.'
+  },
+  {
+    date: '30 декабря',
+    title: 'Закрытое видео + письмо-благодарность + Билет №3',
+    placeholder: 'Финал: закрытое видео, благодарность и третий билет на своём месте.'
+  }
+];
+
+// =========================================================
+//  ПРОВЕРКА ДАТЫ (используется, если TEST_MODE = false)
+// =========================================================
+function isDayUnlocked(index) {
+  if (TEST_MODE) return true;
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  const openDate = new Date(START_DATE);
+  openDate.setDate(openDate.getDate() + index);
+  openDate.setHours(0,0,0,0);
+  return today >= openDate;
+}
+
+// =========================================================
+//  СНЕЖИНКИ
+// =========================================================
+(function initSnow() {
+  const container = document.getElementById('snowContainer');
+  const symbols = ['❄', '❅', '❆', '✻', '✼'];
+  for (let i = 0; i < 50; i++) {
+    const f = document.createElement('div');
+    f.className = 'snowflake';
+    f.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    f.style.left = Math.random() * 100 + '%';
+    f.style.fontSize = (Math.random() * 15 + 10) + 'px';
+    f.style.animationDuration = (Math.random() * 8 + 6) + 's';
+    f.style.animationDelay = (Math.random() * 8) + 's';
+    f.style.opacity = Math.random() * 0.5 + 0.3;
+    f.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (f.classList.contains('burst')) return;
+      f.classList.add('burst');
+      setTimeout(() => f.remove(), 400);
+    });
+    container.appendChild(f);
+  }
+})();
+
+// =========================================================
+//  ГЕНЕРАЦИЯ ОКОШЕК
+// =========================================================
+(function initWindows() {
+  const grid = document.getElementById('windowsGrid');
+  for (let i = 0; i < DAYS.length; i++) {
+    const day = DAYS[i];
+    const unlocked = isDayUnlocked(i);
+
+    const cell = document.createElement('div');
+    cell.className = 'window';
+    cell.dataset.index = i;
+    cell.innerHTML = `
+      <img src="images/${unlocked ? 'window_open.png' : 'window_closed.png'}" alt="Окошко ${i + 1}">
+      <span class="num">${i + 1}</span>
+    `;
+
+    cell.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!unlocked) {
+        // Если дата ещё не пришла — показываем облачко
+        showThoughtBubble(`Откроется ${day.date}`, cell);
+        return;
+      }
+      openDay(i, cell);
+    });
+
+    grid.appendChild(cell);
+  }
+})();
+
+// =========================================================
+//  ОТКРЫТИЕ ДНЯ (модалка)
+// =========================================================
+function openDay(index, cellEl) {
+  const day = DAYS[index];
+
+  // Меняем картинку окна на «открытое»
+  if (cellEl) {
+    const img = cellEl.querySelector('img');
+    if (img) img.src = 'images/window_open.png';
+    cellEl.classList.add('opened');
+  }
+
+  // Заполняем модалку
+  document.getElementById('modalDay').textContent = day.date;
+  document.getElementById('modalTitle').textContent = day.title;
+  document.getElementById('modalBody').innerHTML = `
+    <p>${day.placeholder}</p>
+    <div class="placeholder-list">
+      <li>⚙️ Заглушка. Позже здесь будет контент.</li>
+    </div>
+  `;
+  document.getElementById('modal').classList.add('show');
+}
+
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('modal').addEventListener('click', (e) => {
+  if (e.target.id === 'modal') closeModal();
 });
-}
-
-function showBubble(text, x, y) {
-speechBubble.textContent = text;
-speechBubble.style.left = Math.min(Math.max(x, 125), window.innerWidth - 125) + "px";
-speechBubble.style.top = Math.max(y, 90) + "px";
-speechBubble.classList.add("visible");
-clearTimeout(window.__bubbleTimer);
-window.__bubbleTimer = setTimeout(function () {
-speechBubble.classList.remove("visible");
-}, 2700);
-}
-
-function buildDayDraftHtml(day) {
-const ticketHtml = (day === 13 || day === 20 || day === 30)
-? <div class="badge-ticket"&gt;🎟 Билет №${day === 13 ? 1 : day === 20 ? 2 : 3} в этом дне</div>`
-: "";
-
-switch (day) {
-case 11:
-return &lt;h2&gt;11 ДЕКАБРЯ · «ПРАВДА ИЛИ ДЕЙСТВИЕ»&lt;/h2&gt; &lt;p&gt;Бодрый старт адвента: выбери формат и поделись настроением в ТГ.&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;div class="choice-grid"&gt; &lt;button type="button" class="choice-pill" data-truth="Правда: кого из персонажей Тейвата ты бы позвал на чай в мороз?"&gt;Правда&lt;/button&gt; &lt;button type="button" class="choice-pill" data-truth="Действие: скинь в чат свой самый смешной скрин или мем из игры!"&gt;Действие&lt;/button&gt; &lt;/div&gt; &lt;div id="d11Out" style="font-size:0.86rem;color:#ffe494;"&gt;Нажми «Правда» или «Действие»&lt;/div&gt; &lt;/div&gt; &lt;button type="button" class="modal-cta js-close-modal"&gt;Готово&lt;/button&gt;;
-
-case 12:
-return &lt;h2&gt;12 ДЕКАБРЯ · ТЕСТ «С КЕМ БЫ ТЫ ПОДРУЖИЛСЯ В ТЕЙВАТЕ»&lt;/h2&gt; &lt;p&gt;Выбери настроение — черновик покажет пример результата.&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;label&gt;Любимый вайб зимы:&lt;/label&gt; &lt;select id="d12Sel"&gt; &lt;option value="Альбедо — спокойные беседы у костра и искусство"&gt;Уют и тишина&lt;/option&gt; &lt;option value="Ху Тао — шумные шутки, фонарики и драйв"&gt;Веселье и шутки&lt;/option&gt; &lt;option value="Чжун Ли — долгие истории за чаем и порядок"&gt;Мудрость и чай&lt;/option&gt; &lt;/select&gt; &lt;button type="button" class="modal-cta" id="d12Run"&gt;Узнать друга&lt;/button&gt; &lt;div id="d12Out" style="margin-top:8px;font-size:0.86rem;color:#ffe494;"&gt;&lt;/div&gt; &lt;/div&gt;;
-
-case 13:
-return &lt;h2&gt;13 ДЕКАБРЯ · СТИКЕР-ПАК&lt;/h2&gt;${ticketHtml}
-<p>Черновик карточки стикер-пака (превью: <code>sticker_preview.png</code>).</p>
-<div class="mini-box">
-<p style="margin:0;font-size:0.84rem;">Здесь будет ссылка на Telegram-стикерпак и превью стикеров.</p>
-</div>
-<button type="button" class="modal-cta js-close-modal">Забрать</button>
-`;
-
-case 14:
-return &lt;h2&gt;14 ДЕКАБРЯ · РЕЦЕПТ ОТ ELEANSY&lt;/h2&gt; &lt;p&gt;Тёплое домашнее блюдо (фото/арт: &lt;code&gt;recipe_dish.jpg&lt;/code&gt;).&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;p style="margin:0;font-size:0.84rem;"&gt;Черновик рецепта: сюда вставим ингредиенты и пошаговый рецепт от тебя.&lt;/p&gt; &lt;/div&gt; &lt;button type="button" class="modal-cta js-close-modal"&gt;Вкусно&lt;/button&gt;;
-
-case 15:
-return &lt;h2&gt;15 ДЕКАБРЯ · МЕМ-МАШИНА ТЕЙВАТА&lt;/h2&gt; &lt;p&gt;Впиши слово или фразу — черновик соберёт шаблон мема.&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;input type="text" id="d15Input" placeholder="Например: снова не хватило круток..." /&gt; &lt;button type="button" class="modal-cta" id="d15Btn"&gt;Собрать мем&lt;/button&gt; &lt;div id="d15Out" style="margin-top:8px;font-size:0.86rem;color:#ffe494;"&gt;&lt;/div&gt; &lt;/div&gt;;
-
-case 16:
-return &lt;h2&gt;16 ДЕКАБРЯ · НОВОГОДНИЕ ОБОИ&lt;/h2&gt; &lt;p&gt;Быстрый подарок к обновлению (обои: &lt;code&gt;wallpaper_ny.jpg&lt;/code&gt;).&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;p style="margin:0;font-size:0.84rem;"&gt;Здесь будет кнопка скачивания обоев для телефона/ПК.&lt;/p&gt; &lt;/div&gt; &lt;button type="button" class="modal-cta js-close-modal"&gt;Закрыть&lt;/button&gt;;
-
-case 17:
-case 26:
-return &lt;h2&gt;${day} ДЕКАБРЯ · «МАТРЁШКА» №${day === 17 ? 1 : 2}&lt;/h2&gt; &lt;p&gt;Восстановление пропущенного дня (черновик логики матрёшки).&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;label&gt;Выбери день для открытия:&lt;/label&gt; &lt;select id="matryoshkaSel"&gt; ${DAYS_LIST.map(d => <option value="${d}">${d} декабря&lt;/option>).join("")}
-</select>
-<button type="button" class="modal-cta" id="matryoshkaBtn">Открыть выбранный день</button>
-</div>
-`;
-
-case 18:
-return &lt;h2&gt;18 ДЕКАБРЯ · КОМПЛИМЕНТ ОТ ПАЙМОН&lt;/h2&gt; &lt;p&gt;Мгновенный заряд тепла от Паймон!&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;div id="d18Out" style="font-size:0.9rem;color:#ffe494;"&gt;Паймон говорит: ты отлично справляешься, даже когда всё идёт не по плану!&lt;/div&gt; &lt;button type="button" class="modal-cta" id="d18Btn"&gt;Ещё комплимент&lt;/button&gt; &lt;/div&gt;;
-
-case 19:
-return &lt;h2&gt;19 ДЕКАБРЯ · «СОВЕТ ПОДАРКА»&lt;/h2&gt; &lt;p&gt;Быстрый генератор идеи новогоднего подарка.&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;div id="d19Out" style="font-size:0.9rem;color:#ffe494;"&gt;Идея: тёплые носки с узором + вкусный чай/какао + открытка от руки.&lt;/div&gt; &lt;button type="button" class="modal-cta" id="d19Btn"&gt;Другой совет&lt;/button&gt; &lt;/div&gt;;
-
-case 20:
-return &lt;h2&gt;20 ДЕКАБРЯ · ПРАЗДНИЧНЫЙ СТОЛ ДЛЯ ПАЙМОН&lt;/h2&gt;${ticketHtml}
-<p>Выбери блюда (ассеты: <code>table_dish_1.png</code>, <code>table_dish_2.png</code>, <code>table_dish_3.png</code>).</p>
-<div class="mini-box">
-<div class="choice-grid">
-<button type="button" class="choice-pill" data-food="Пирожок с медовой начинкой">Пирожок</button>
-<button type="button" class="choice-pill" data-food="Праздничный пунш">Пунш</button>
-<button type="button" class="choice-pill" data-food="Запечённый улов">Улов</button>
-</div>
-<div id="d20Out" style="font-size:0.86rem;color:#ffe494;">Паймон ждёт угощения!</div>
-</div>
-<button type="button" class="modal-cta js-close-modal">Готово</button>
-`;
-
-case 21:
-return &lt;h2&gt;21 ДЕКАБРЯ · ВЛИЯНИЕ НА КОНТЕНТ&lt;/h2&gt; &lt;p&gt;Выбери один пункт — идея для будущего Shorts или поста в ТГ.&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;div class="choice-grid"&gt; &lt;button type="button" class="choice-pill" data-idea="Разбор круток и везения в Тейвате"&gt;Shorts: крутки&lt;/button&gt; &lt;button type="button" class="choice-pill" data-idea="Мем-подборка по мотивам адвента"&gt;Пост в ТГ: мемы&lt;/button&gt; &lt;/div&gt; &lt;div id="d21Out" style="font-size:0.86rem;color:#ffe494;"&gt;Выбери вариант выше&lt;/div&gt; &lt;/div&gt; &lt;button type="button" class="modal-cta js-close-modal"&gt;Сохранить выбор&lt;/button&gt;;
-
-case 22:
-return &lt;h2&gt;22 ДЕКАБРЯ · РЕЦЕПТ ЧАЯ / КАКАО&lt;/h2&gt; &lt;p&gt;Согревающий зимний напиток (файл: &lt;code&gt;recipe_drink.jpg&lt;/code&gt;).&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;p style="margin:0;font-size:0.84rem;"&gt;Черновик рецепта напитка: сюда добавим пропорции и советы по подаче.&lt;/p&gt; &lt;/div&gt; &lt;button type="button" class="modal-cta js-close-modal"&gt;Уютно&lt;/button&gt;;
-
-case 23:
-return &lt;h2&gt;23 ДЕКАБРЯ · ХВАСТАЛКА: МОЙ ЛУЧШИЙ ПЕРСОНАЖ&lt;/h2&gt; &lt;p&gt;Черновик карточки для «Альбома славы».&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;input type="text" id="d23Name" placeholder="Имя персонажа (например, Скирк / Альбедо)" /&gt; &lt;input type="text" id="d23Note" placeholder="Почему гордишься им?" /&gt; &lt;button type="button" class="modal-cta" id="d23Btn"&gt;Добавить в черновик альбома&lt;/button&gt; &lt;div id="d23Out" style="margin-top:8px;font-size:0.85rem;color:#4ade80;"&gt;&lt;/div&gt; &lt;/div&gt;;
-
-case 24:
-return &lt;h2&gt;24 ДЕКАБРЯ · ОТКРЫТКА С РЕДАКТИРОВАНИЕМ&lt;/h2&gt; &lt;p&gt;Впиши свой текст поздравления (фон: &lt;code&gt;postcard_bg.jpg&lt;/code&gt;).&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;textarea id="d24Text" rows="3" placeholder="С наступающим 2027 годом! Пусть всё задуманное сбудется..."&gt;&lt;/textarea&gt; &lt;button type="button" class="modal-cta" id="d24Btn"&gt;Показать превью&lt;/button&gt; &lt;div id="d24Out" style="margin-top:8px;font-size:0.88rem;color:#ffe494;"&gt;&lt;/div&gt; &lt;/div&gt;;
-
-case 25:
-return &lt;h2&gt;25 ДЕКАБРЯ · ДВЕ ПОЛОВИНКИ ОДНОГО ТОСТА&lt;/h2&gt; &lt;p&gt;Черновик совместного тоста.&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;input type="text" id="d25Half" placeholder="Твоя половина тоста..." /&gt; &lt;button type="button" class="modal-cta" id="d25Btn"&gt;Склеить тост&lt;/button&gt; &lt;div id="d25Out" style="margin-top:8px;font-size:0.86rem;color:#ffe494;"&gt;&lt;/div&gt; &lt;/div&gt;;
-
-case 27:
-return &lt;h2&gt;27 ДЕКАБРЯ · «ТАЙНЫЙ САНТА ПО-ТЕЙВАТСКИ»&lt;/h2&gt; &lt;p&gt;Черновик обмена тёплыми пожеланиями внутри комьюнити.&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;textarea id="d27Msg" rows="2" placeholder="Напиши тёплое пожелание другому участнику..."&gt;&lt;/textarea&gt; &lt;button type="button" class="modal-cta" id="d27Btn"&gt;Отправить в черновик&lt;/button&gt; &lt;div id="d27Out" style="margin-top:8px;font-size:0.85rem;color:#4ade80;"&gt;&lt;/div&gt; &lt;/div&gt;;
-
-case 28:
-return &lt;h2&gt;28 ДЕКАБРЯ · ПИСЬМО СЕБЕ В 2027&lt;/h2&gt; &lt;p&gt;Личное послание в будущий год.&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;textarea id="d28Msg" rows="3" placeholder="Дорогой я из 2027 года..."&gt;&lt;/textarea&gt; &lt;button type="button" class="modal-cta" id="d28Btn"&gt;Запечатать черновик&lt;/button&gt; &lt;div id="d28Out" style="margin-top:8px;font-size:0.85rem;color:#4ade80;"&gt;&lt;/div&gt; &lt;/div&gt;;
-
-case 29:
-return &lt;h2&gt;29 ДЕКАБРЯ · «ЁЛКА КОМЬЮНИТИ ELEANSY»&lt;/h2&gt; &lt;p&gt;Черновик игрушки на общую ёлку (игрушка: &lt;code&gt;tree_toy.png&lt;/code&gt;).&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;input type="text" id="d29Sign" placeholder="Подпись на игрушке (ник или пожелание)" /&gt; &lt;button type="button" class="modal-cta" id="d29Btn"&gt;Повесить игрушку&lt;/button&gt; &lt;div id="d29Out" style="margin-top:8px;font-size:0.85rem;color:#4ade80;"&gt;&lt;/div&gt; &lt;/div&gt;;
-
-case 30:
-default:
-return &lt;h2&gt;30 ДЕКАБРЯ · ФИНАЛ АДВЕНТА&lt;/h2&gt; ${ticketHtml} &lt;p&gt;Закрытое видео, письмо-благодарность и третий билет — сюда подставим финальную ссылку и твой текст.&lt;/p&gt; &lt;button type="button" class="modal-cta js-close-modal"&gt;С Новым годом!&lt;/button&gt;;
-}
-}
-
-function wireDraftControls(day) {
-attachCloseButtons();
-
-if (day === 11) {
-const out = document.getElementById("d11Out");
-modalContent.querySelectorAll("[data-truth]").forEach(btn => {
-btn.addEventListener("click", () => {
-out.textContent = btn.getAttribute("data-truth");
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
 });
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+}
+
+// =========================================================
+//  ПЕРСОНАЖИ
+// =========================================================
+(function initCharacters() {
+  const charLeft  = document.getElementById('charLeft');
+  const charRight = document.getElementById('charRight');
+
+  const leftPhrases = [
+    'С Новым годом!',
+    'С наступающим!',
+    'Пусть крутки будут золотыми',
+    'Тёплых вечеров в Тейвате',
+    'Пусть всё задуманное сбудется'
+  ];
+  const rightPhrases = [
+    'Паймон говорит: с Новым годом!',
+    'Паймон желает тебе 5⭐!',
+    'Паймон уже нарядила ёлку!',
+    'Паймон хочет много сладкого!',
+    'Паймон верит в тебя!'
+  ];
+
+  function bind(el, phrases) {
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      el.classList.remove('clicked');
+      void el.offsetWidth;
+      el.classList.add('clicked');
+      setTimeout(() => el.classList.remove('clicked'), 400);
+
+      const phrase = phrases[Math.floor(Math.random() * phrases.length)];
+      showThoughtBubble(phrase, el);
+    });
+  }
+
+  bind(charLeft, leftPhrases);
+  bind(charRight, rightPhrases);
+})();
+
+// =========================================================
+//  ОБЛАЧКО МЫСЛИ
+// =========================================================
+const thoughtBubble = document.getElementById('thoughtBubble');
+let bubbleTimer;
+
+function showThoughtBubble(text, anchorEl) {
+  const rect = anchorEl.getBoundingClientRect();
+  thoughtBubble.textContent = text;
+  thoughtBubble.classList.remove('show');
+
+  thoughtBubble.style.left = (rect.left + rect.width / 2) + 'px';
+  thoughtBubble.style.top  = (rect.top - 12) + 'px';
+
+  void thoughtBubble.offsetWidth;
+  thoughtBubble.classList.add('show');
+
+  clearTimeout(bubbleTimer);
+  bubbleTimer = setTimeout(() => thoughtBubble.classList.remove('show'), 2200);
+}
+
+// =========================================================
+//  КНОПКА «ПОДЕЛИТЬСЯ»
+// =========================================================
+document.getElementById('shareBtn').addEventListener('click', () => {
+  const url = window.location.href;
+  const text = 'Новогодний адвент Тейвата от eLeansy! Открывай подарки и получай сюрпризы!';
+  if (navigator.share) {
+    navigator.share({ title: 'Новогодний адвент Тейвата', text, url });
+  } else {
+    navigator.clipboard.writeText(url).then(() => {
+      showThoughtBubble('Ссылка скопирована', document.getElementById('shareBtn'));
+    });
+  }
 });
-} else if (day === 12) {
-const btn = document.getElementById("d12Run");
-const sel = document.getElementById("d12Sel");
-const out = document.getElementById("d12Out");
-if (btn && sel && out) {
-btn.addEventListener("click", () => {
-out.textContent = "Твой вариант: " + sel.value;
-});
-}
-} else if (day === 15) {
-const btn = document.getElementById("d15Btn");
-const inp = document.getElementById("d15Input");
-const out = document.getElementById("d15Out");
-if (btn && inp && out) {
-btn.addEventListener("click", () => {
-const v = inp.value.trim() || "когда крутишь баннер на удачу";
-out.textContent = "Мем: «Паймон смотрит на тебя, когда " + v + "»";
-});
-}
-} else if (day === 17 || day === 26) {
-const btn = document.getElementById("matryoshkaBtn");
-const sel = document.getElementById("matryoshkaSel");
-if (btn && sel) {
-btn.addEventListener("click", () => {
-openDayDraft(Number(sel.value));
-});
-}
-} else if (day === 18) {
-const btn = document.getElementById("d18Btn");
-const out = document.getElementById("d18Out");
-const list = [
-"Паймон говорит: ты отлично справляешься, даже когда всё идёт не по плану!",
-"Паймон считает, что у тебя самый уютный вкус на зимние праздники!",
-"Паймон желает, чтобы удача заходила в гости без стука!"
- ];
-let i = 0;
-if (btn && out) {
-btn.addEventListener("click", () => {
-i = (i + 1) % list.length;
-out.textContent = list[i];
-});
-}
-} else if (day === 19) {
-const btn = document.getElementById("d19Btn");
-const out = document.getElementById("d19Out");
-const list = [
-"Идея: тёплые носки с узором + вкусный чай/какао + открытка от руки.",
-"Идея: акриловый стенд или брелок с любимым персонажем + сладости.",
-"Идея: уютный вечер без дел и любимая игра/фильм в компании."
- ];
-let i = 0;
-if (btn && out) {
-btn.addEventListener("click", () => {
-i = (i + 1) % list.length;
-out.textContent = list[i];
-});
-}
-} else if (day === 20) {
-const out = document.getElementById("d20Out");
-const chosen = [];
-modalContent.querySelectorAll("[data-food]").forEach(btn => {
-btn.addEventListener("click", () => {
-btn.classList.toggle("picked");
-const val = btn.getAttribute("data-food");
-const idx = chosen.indexOf(val);
-if (idx >= 0) chosen.splice(idx, 1);
-else chosen.push(val);
-out.textContent = chosen.length ? "На столе: " + chosen.join(", ") : "Паймон ждёт угощения!";
-});
-});
-} else if (day === 21) {
-const out = document.getElementById("d21Out");
-modalContent.querySelectorAll("[data-idea]").forEach(btn => {
-btn.addEventListener("click", () => {
-modalContent.querySelectorAll("[data-idea]").forEach(b => b.classList.remove("picked"));
-btn.classList.add("picked");
-out.textContent = "Выбрано: " + btn.getAttribute("data-idea");
-});
-});
-} else if (day === 23) {
-const btn = document.getElementById("d23Btn");
-const out = document.getElementById("d23Out");
-if (btn && out) {
-btn.addEventListener("click", () => {
-const n = (document.getElementById("d23Name").value || "Любимый герой").trim();
-out.textContent = "✓ Черновик карточки «" + n + "» готов!";
-});
-}
-} else if (day === 24) {
-const btn = document.getElementById("d24Btn");
-const out = document.getElementById("d24Out");
-if (btn && out) {
-btn.addEventListener("click", () => {
-const t = (document.getElementById("d24Text").value || "С Новым годом!").trim();
-out.textContent = "Открытка: «" + t + "»";
-});
-}
-} else if (day === 25) {
-const btn = document.getElementById("d25Btn");
-const out = document.getElementById("d25Out");
-if (btn && out) {
-btn.addEventListener("click", () => {
-const h = (document.getElementById("d25Half").value || "За тепло и удачу").trim();
-out.textContent = h + " — и чтобы в 2027 году всё сбывалось!";
-});
-}
-} else if (day === 27) {
-const btn = document.getElementById("d27Btn");
-const out = document.getElementById("d27Out");
-if (btn && out) {
-btn.addEventListener("click", () => {
-out.textContent = "✓ Пожелание записано в черновик Санты!";
-});
-}
-} else if (day === 28) {
-const btn = document.getElementById("d28Btn");
-const out = document.getElementById("d28Out");
-if (btn && out) {
-btn.addEventListener("click", () => {
-out.textContent = "✓ Письмо в 2027 сохранено в черновике!";
-});
-}
-} else if (day === 29) {
-const btn = document.getElementById("d29Btn");
-const out = document.getElementById("d29Out");
-if (btn && out) {
-btn.addEventListener("click", () => {
-const s = (document.getElementById("d29Sign").value || "Друг eLeansy").trim();
-out.textContent = "✓ Игрушка с подписью «" + s + "» добавлена на ёлку!";
-});
-}
-}
-}
-
-function openDayDraft(day) {
-openedSet.add(day);
-renderWindows();
-showModal(buildDayDraftHtml(day));
-wireDraftControls(day);
-}
-
-function renderWindows() {
-windowsLayer.innerHTML = "";
-const g = activeGrid();
-const cols = 5;
-
-DAYS_LIST.forEach(function (day, idx) {
-const r = Math.floor(idx / cols);
-const c = idx % cols;
-const isOpen = openedSet.has(day);
-
-const btn = document.createElement("button");
-btn.type = "button";
-btn.className = "win-btn" + (isOpen ? " is-opened" : "");
-btn.style.left = (g.left + c * g.stepX) + "vw";
-btn.style.top = (g.top + r * g.stepY) + "vh";
-btn.style.width = g.w + "vw";
-btn.style.height = g.h + "vh";
-btn.setAttribute("aria-label", day + " декабря");
-
-const img = document.createElement("img");
-img.src = isOpen ? "window_open.png" : "window_closed.png";
-img.alt = "";
-btn.appendChild(img);
-
-const num = document.createElement("span");
-num.className = "win-num";
-num.textContent = String(day);
-btn.appendChild(num);
-
-btn.addEventListener("click", function (e) {
-e.preventDefault();
-e.stopPropagation();
-openDayDraft(day);
-});
-
-windowsLayer.appendChild(btn);
-});
-}
-
-const rngLeft = document.getElementById("rngLeft");
-const rngTop = document.getElementById("rngTop");
-const rngStepX = document.getElementById("rngStepX");
-const rngStepY = document.getElementById("rngStepY");
-const rngW = document.getElementById("rngW");
-const rngH = document.getElementById("rngH");
-
-function syncSlidersFromActive() {
-const g = activeGrid();
-rngLeft.value = g.left;
-rngTop.value = g.top;
-rngStepX.value = g.stepX;
-rngStepY.value = g.stepY;
-rngW.value = g.w;
-rngH.value = g.h;
-document.getElementById("valLeft").textContent = g.left;
-document.getElementById("valTop").textContent = g.top;
-document.getElementById("valStepX").textContent = g.stepX;
-document.getElementById("valStepY").textContent = g.stepY;
-document.getElementById("valW").textContent = g.w;
-document.getElementById("valH").textContent = g.h;
-}
-
-function applySlidersToActive() {
-const portrait = isPortraitMobile();
-const g = portrait ? gridMobile : gridDesktop;
-g.left = parseFloat(rngLeft.value);
-g.top = parseFloat(rngTop.value);
-g.stepX = parseFloat(rngStepX.value);
-g.stepY = parseFloat(rngStepY.value);
-g.w = parseFloat(rngW.value);
-g.h = parseFloat(rngH.value);
-saveGrid(portrait ? STORAGE_KEY_MOBILE : STORAGE_KEY_DESKTOP, g);
-syncSlidersFromActive();
-renderWindows();
-}
-
-[rngLeft, rngTop, rngStepX, rngStepY, rngW, rngH].forEach(function (inp) {
-inp.addEventListener("input", applySlidersToActive);
-});
-
-document.getElementById("tuneToggleBtn").addEventListener("click", function (e) {
-e.stopPropagation();
-syncSlidersFromActive();
-tunePanel.classList.toggle("open");
-});
-
-document.getElementById("tuneCopyBtn").addEventListener("click", function () {
-const g = activeGrid();
-const snippet = JSON.stringify(g);
-if (navigator.clipboard && navigator.clipboard.writeText) {
-navigator.clipboard.writeText(snippet).catch(function () {});
-}
-const ta = document.createElement("textarea");
-ta.value = snippet;
-document.body.appendChild(ta);
-ta.select();
-try { document.execCommand("copy"); } catch (err) {}
-document.body.removeChild(ta);
-document.getElementById("tuneStatus").textContent = "✓ Скопировано: " + snippet;
-});
-
-document.getElementById("tuneResetBtn").addEventListener("click", function () {
-if (isPortraitMobile()) {
-gridMobile = Object.assign({}, DEFAULT_GRID_MOBILE);
-saveGrid(STORAGE_KEY_MOBILE, gridMobile);
-} else {
-gridDesktop = Object.assign({}, DEFAULT_GRID_DESKTOP);
-saveGrid(STORAGE_KEY_DESKTOP, gridDesktop);
-}
-syncSlidersFromActive();
-renderWindows();
-document.getElementById("tuneStatus").textContent = "Сброшено";
-});
-
-document.getElementById("leftHeroBtn").addEventListener("click", function (e) {
-e.preventDefault();
-e.stopPropagation();
-const rect = e.currentTarget.getBoundingClientRect();
-const line = ELEANSY_LINES[Math.floor(Math.random() * ELEANSY_LINES.length)];
-showBubble(line, rect.left + rect.width * 0.5, rect.top + 10);
-});
-
-document.getElementById("rightHeroBtn").addEventListener("click", function (e) {
-e.preventDefault();
-e.stopPropagation();
-const rect = e.currentTarget.getBoundingClientRect();
-const line = PAIMON_LINES[Math.floor(Math.random() * PAIMON_LINES.length)];
-showBubble(line, rect.left + rect.width * 0.5, rect.top + 10);
-});
-
-document.getElementById("shareBtn").addEventListener("click", function (e) {
-e.preventDefault();
-e.stopPropagation();
-const url = window.location.href;
-const text = "Новогодний адвент Тейвата от eLeansy! Открывай окошки каждый день и забирай подарки ❄️✨";
-showModal(
-"<h2>ПОДЕЛИТЬСЯ АДВЕНТОМ</h2>" +
-"<div class="share-box"><b>" + text + "</b><br><span style="font-size:0.78rem;opacity:0.85;">" + url + "</span></div>" +
-"<button type="button" class="modal-cta" id="copyLinkBtn">Скопировать ссылку</button>" +
-"<div id="copyMsg" style="margin-top:8px;font-size:0.85rem;color:#4ade80;"></div>"
-);
-const copyBtn = document.getElementById("copyLinkBtn");
-if (copyBtn) {
-copyBtn.addEventListener("click", function () {
-const full = text + " " + url;
-if (navigator.clipboard && navigator.clipboard.writeText) {
-navigator.clipboard.writeText(full).catch(function () {});
-}
-const ta = document.createElement("textarea");
-ta.value = full;
-document.body.appendChild(ta);
-ta.select();
-try { document.execCommand("copy"); } catch (err) {}
-document.body.removeChild(ta);
-const msgEl = document.getElementById("copyMsg");
-if (msgEl) msgEl.textContent = "✓ Ссылка скопирована!";
-});
-}
-});
-
-document.getElementById("modalClose").addEventListener("click", hideModal);
-modalBg.addEventListener("click", function (e) {
-if (e.target === modalBg) hideModal();
-});
-
-document.addEventListener("keydown", function (e) {
-if (e.key === "Escape") {
-hideModal();
-tunePanel.classList.remove("open");
-}
-});
-
-const snowLayer = document.getElementById("snowLayer");
-const flakes = ["❄", "❅", "❆"];
-for (let i = 0; i < 28; i++) {
-const f = document.createElement("div");
-f.className = "flake";
-f.textContent = flakes[i % flakes.length];
-f.style.left = (Math.random() * 100) + "vw";
-f.style.fontSize = (Math.random() * 13 + 11) + "px";
-f.style.animationDuration = (Math.random() * 7 + 7) + "s";
-f.style.animationDelay = (Math.random() * 7) + "s";
-snowLayer.appendChild(f);
-}
-
-window.addEventListener("resize", function () {
-updateBg();
-syncSlidersFromActive();
-renderWindows();
-});
-
-if (window.Telegram && window.Telegram.WebApp) {
-window.Telegram.WebApp.ready();
-window.Telegram.WebApp.expand();
-}
-
-updateBg();
-syncSlidersFromActive();
-renderWindows();
-</script>
-</body>
-</html>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Новогодний адвент Тейвата — от eLeansy</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet" />
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<style>
-* {
-margin: 0;
-padding: 0;
-box-sizing: border-box;
--webkit-tap-highlight-color: transparent;
-}
-
-html, body {
-width: 100%;
-height: 100%;
-overflow: hidden;
-background: #09172b;
-color: #fff;
-font-family: 'Montserrat', sans-serif;
-}
-
-/* ФОН-ДОМИК */
-.bg-layer {
-position: fixed;
-inset: 0;
-z-index: 1;
-pointer-events: none;
-}
-
-.bg-layer img {
-width: 100%;
-height: 100%;
-object-fit: cover;
-object-position: center;
-display: block;
-user-select: none;
-}
-
-.bg-layer::after {
-content: '';
-position: fixed;
-inset: 0;
-background: linear-gradient(
-180deg,
-rgba(7, 18, 36, 0.45) 0%,
-rgba(7, 18, 36, 0.04) 35%,
-rgba(7, 18, 36, 0.08) 75%,
-rgba(7, 18, 36, 0.55) 100%
-);
-pointer-events: none;
-}
-
-/* СНЕЖИНКИ */
-.snow-layer {
-position: fixed;
-inset: 0;
-z-index: 2;
-pointer-events: none;
-overflow: hidden;
-}
-
-.flake {
-position: fixed;
-top: -24px;
-color: #fff;
-pointer-events: none;
-user-select: none;
-text-shadow: 0 0 8px rgba(180, 225, 255, 0.85);
-animation: flakeFall linear infinite;
-}
-
-@keyframes flakeFall {
-0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-15% { opacity: 0.85; }
-85% { opacity: 0.85; }
-100% { transform: translateY(106vh) rotate(360deg); opacity: 0; }
-}
-
-/* ЗАГОЛОВОК */
-.header {
-position: fixed;
-top: max(22px, env(safe-area-inset-top) + 12px);
-left: 50%;
-transform: translateX(-50%);
-width: 92%;
-max-width: 780px;
-text-align: center;
-z-index: 10;
-pointer-events: none;
-}
-
-.header h1 {
-font-family: 'Bebas Neue', Impact, sans-serif;
-font-size: clamp(1.9rem, 4.4vw, 3.5rem);
-letter-spacing: 2px;
-line-height: 1.02;
-color: #fff;
-text-shadow:
-0 0 22px rgba(110, 205, 255, 0.95),
-2px 3px 0 #102a4c,
-0 6px 16px rgba(0, 0, 0, 0.95);
-}
-
-.header h1 .gold {
-color: #ffd700;
-text-shadow:
-0 0 24px rgba(255, 215, 0, 0.95),
-2px 3px 0 #7c5808,
-0 6px 16px rgba(0, 0, 0, 0.95);
-}
-
-.header .sub {
-font-family: 'Caveat', cursive;
-font-weight: 700;
-font-size: clamp(1.2rem, 2.3vw, 1.9rem);
-color: #e4f4ff;
-margin-top: 4px;
-text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 14px rgba(120, 200, 255, 0.75);
-}
-
-/* КНОПКА МЕНЮ РЕГУЛИРОВКИ ОКОШЕК */
-.tune-toggle {
-position: fixed;
-top: max(18px, env(safe-area-inset-top) + 10px);
-right: 14px;
-z-index: 60;
-background: rgba(12, 26, 48, 0.85);
-color: #ffd700;
-border: 1px solid rgba(255, 215, 0, 0.55);
-border-radius: 999px;
-padding: 6px 12px;
-font-size: 0.78rem;
-font-weight: 700;
-cursor: pointer;
-}
-
-.tune-panel {
-position: fixed;
-top: 56px;
-right: 14px;
-width: 260px;
-max-height: 75vh;
-overflow-y: auto;
-background: rgba(9, 20, 38, 0.95);
-border: 1px solid rgba(255, 215, 0, 0.65);
-border-radius: 14px;
-padding: 12px;
-z-index: 65;
-display: none;
-font-size: 0.76rem;
-box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
-}
-
-.tune-panel.open {
-display: block;
-}
-
-.tune-row {
-margin-bottom: 8px;
-}
-
-.tune-row label {
-display: flex;
-justify-content: space-between;
-color: #dcebff;
-margin-bottom: 2px;
-}
-
-.tune-row input[type="range"] {
-width: 100%;
-accent-color: #ffd700;
-cursor: pointer;
-}
-
-.tune-actions {
-display: flex;
-gap: 6px;
-margin-top: 8px;
-}
-
-.tune-actions button {
-flex: 1;
-padding: 6px 8px;
-border-radius: 8px;
-border: none;
-font-size: 0.74rem;
-font-weight: 700;
-cursor: pointer;
-}
-
-.tune-copy {
-background: #ffd700;
-color: #161000;
-}
-
-.tune-reset {
-background: rgba(255, 255, 255, 0.16);
-color: #fff;
-}
-
-/* СЛОЙ ОКОШЕК (ПОЗИЦИОНИРУЕТСЯ ЧЕРЕЗ JS ИЗ КОНФИГА) */
-.windows-layer {
-position: fixed;
-inset: 0;
-z-index: 18;
-pointer-events: none;
-}
-
-.win-btn {
-position: fixed;
-pointer-events: auto;
-background: transparent;
-border: none;
-outline: none;
-box-shadow: none;
-padding: 0;
-cursor: pointer;
-display: flex;
-align-items: center;
-justify-content: center;
-transition: transform 0.18s ease, filter 0.18s ease;
-}
-
-.win-btn:hover {
-transform: scale(1.06);
-}
-
-.win-btn:focus,
-.win-btn:focus-visible,
-.win-btn:active {
-outline: none;
-border: none;
-box-shadow: none;
-}
-
-.win-btn img {
-width: 100%;
-height: 100%;
-object-fit: contain;
-display: block;
-pointer-events: none;
-user-select: none;
-}
-
-.win-num {
-position: absolute;
-left: 50%;
-top: 53%;
-transform: translate(-50%, -50%);
-font-family: 'Montserrat', sans-serif;
-font-weight: 800;
-font-size: clamp(10px, 1.15vw, 15px);
-line-height: 1;
-color: #fff8dc;
-text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98), 0 0 6px #000;
-pointer-events: none;
-user-select: none;
-}
-
-.win-btn.is-opened .win-num {
-display: none;
-}
-
-.win-btn.is-opened {
-filter: drop-shadow(0 0 12px rgba(255, 226, 125, 0.95));
-}
-
-/* ПЕРСОНАЖИ */
-.hero-btn {
-position: fixed;
-z-index: 24;
-background: transparent;
-border: none;
-padding: 0;
-cursor: pointer;
-outline: none;
-display: flex;
-align-items: center;
-justify-content: center;
-transition: transform 0.2s ease, filter 0.2s ease;
-}
-
-.hero-btn:hover {
-transform: translateY(-3px);
-}
-
-.hero-btn img {
-height: 100%;
-width: auto;
-object-fit: contain;
-display: block;
-pointer-events: none;
-user-select: none;
-filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.75));
-}
-
-.hero-left {
-left: 3%;
-bottom: 8px;
-height: clamp(190px, 42vh, 390px);
-}
-
-.hero-right {
-right: 17%;
-bottom: 112px;
-height: clamp(120px, 25vh, 230px);
-}
-
-/* ОБЛАЧКО РЕПЛИК */
-.bubble {
-position: fixed;
-max-width: 290px;
-background: #fff;
-color: #132c4e;
-font-family: 'Caveat', cursive;
-font-weight: 700;
-font-size: 1.3rem;
-line-height: 1.2;
-padding: 10px 16px;
-border-radius: 18px;
-border: 2px solid #ffd700;
-box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-pointer-events: none;
-z-index: 40;
-opacity: 0;
-transform: translate(-50%, -115%) scale(0.8);
-transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.bubble.visible {
-opacity: 1;
-transform: translate(-50%, -120%) scale(1);
-}
-
-/* НИЖНЯЯ ПАНЕЛЬ */
-.dock {
-position: fixed;
-bottom: max(14px, env(safe-area-inset-bottom) + 8px);
-left: 50%;
-transform: translateX(-50%);
-display: flex;
-gap: 12px;
-align-items: center;
-padding: 8px 14px;
-background: rgba(10, 26, 47, 0.85);
-backdrop-filter: blur(10px);
-border-radius: 50px;
-border: 1px solid rgba(150, 200, 255, 0.3);
-box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-z-index: 50;
-}
-
-.dock-share {
-background: linear-gradient(135deg, #4a90d9, #2a5a8f);
-color: #fff;
-border: none;
-padding: 10px 20px;
-font-size: 0.9rem;
-font-weight: 600;
-border-radius: 30px;
-cursor: pointer;
-white-space: nowrap;
-}
-
-.dock-links {
-display: flex;
-gap: 8px;
-align-items: center;
-}
-
-.dock-links a {
-display: inline-flex;
-align-items: center;
-justify-content: center;
-width: 36px;
-height: 36px;
-border-radius: 50%;
-background: rgba(255, 255, 255, 0.12);
-text-decoration: none;
-}
-
-.dock-links svg {
-width: 19px;
-height: 19px;
-fill: #bfe3ff;
-}
-
-/* ПОРТРЕТНЫЙ ТЕЛЕФОН */
-@media (max-width: 680px) and (orientation: portrait) {
-.win-num {
-font-size: clamp(9px, 2.2vw, 13px);
-}
-
-.hero-left {
-left: 3%;
-bottom: 72px;
-height: clamp(130px, 20vh, 175px);
-}
-
-.hero-right {
-right: 4%;
-bottom: 82px;
-height: clamp(100px, 15vh, 138px);
-}
-}
-
-/* МОДАЛЬНОЕ ОКНО */
-.modal-bg {
-position: fixed;
-inset: 0;
-background: rgba(4, 12, 24, 0.85);
-backdrop-filter: blur(6px);
-z-index: 100;
-display: none;
-align-items: center;
-justify-content: center;
-padding: 16px;
-}
-
-.modal-bg.open {
-display: flex;
-}
-
-.modal-box {
-position: relative;
-width: 100%;
-max-width: 480px;
-max-height: 86vh;
-overflow-y: auto;
-background: linear-gradient(180deg, #17325e 0%, #09172e 100%);
-border: 2px solid #ffd700;
-border-radius: 18px;
-padding: 24px 20px;
-text-align: center;
-color: #eef7ff;
-box-shadow: 0 0 40px rgba(255, 215, 0, 0.25);
-}
-
-.modal-x {
-position: absolute;
-top: 8px;
-right: 14px;
-background: none;
-border: none;
-color: #ffd700;
-font-size: 1.9rem;
-cursor: pointer;
-line-height: 1;
-}
-
-.modal-box h2 {
-font-family: 'Bebas Neue', sans-serif;
-font-size: 1.7rem;
-letter-spacing: 1.5px;
-color: #ffd700;
-margin-bottom: 8px;
-}
-
-.modal-box p {
-font-size: 0.9rem;
-line-height: 1.48;
-margin-bottom: 12px;
-color: #dcebff;
-}
-
-.badge-ticket {
-display: inline-block;
-background: rgba(255, 215, 0, 0.18);
-border: 1px solid #ffd700;
-color: #ffd700;
-font-weight: 700;
-font-size: 0.8rem;
-padding: 4px 12px;
-border-radius: 999px;
-margin-bottom: 12px;
-}
-
-.mini-box {
-background: rgba(255, 255, 255, 0.07);
-border: 1px solid rgba(160, 215, 255, 0.25);
-border-radius: 12px;
-padding: 12px;
-margin-bottom: 12px;
-text-align: left;
-}
-
-.mini-box input,
-.mini-box textarea,
-.mini-box select {
-width: 100%;
-margin-top: 6px;
-margin-bottom: 8px;
-padding: 8px 10px;
-border-radius: 10px;
-border: 1px solid rgba(255, 215, 0, 0.45);
-background: rgba(7, 17, 34, 0.85);
-color: #fff;
-font-family: inherit;
-font-size: 0.86rem;
-}
-
-.choice-grid {
-display: flex;
-flex-wrap: wrap;
-gap: 8px;
-justify-content: center;
-margin-bottom: 10px;
-}
-
-.choice-pill {
-background: rgba(255, 255, 255, 0.12);
-border: 1px solid rgba(160, 215, 255, 0.35);
-color: #fff;
-padding: 7px 12px;
-border-radius: 20px;
-font-size: 0.82rem;
-cursor: pointer;
-}
-
-.choice-pill.picked {
-background: rgba(255, 215, 0, 0.25);
-border-color: #ffd700;
-color: #ffd700;
-font-weight: 700;
-}
-
-.modal-cta {
-background: linear-gradient(135deg, #ffd700, #e09f00);
-color: #161000;
-font-weight: 700;
-font-size: 0.88rem;
-padding: 9px 18px;
-border: none;
-border-radius: 25px;
-cursor: pointer;
-margin: 4px;
-}
-
-.share-box {
-background: rgba(255, 255, 255, 0.08);
-border: 1px dashed rgba(255, 215, 0, 0.7);
-border-radius: 12px;
-padding: 10px;
-margin-bottom: 12px;
-font-size: 0.85rem;
-color: #fff3c4;
-word-break: break-all;
-}
-</style>
-</head>
-<body>
-
-<div class="bg-layer">
-<img id="bgImage" src="domik_desktop.jpg" alt="Зимний домик" />
-</div>
-
-<div class="snow-layer" id="snowLayer"></div>
-
-<header class="header">
-<h1>НОВОГОДНИЙ АДВЕНТ <span class="gold">eLeansy</span></h1>
-<div class="sub">С теплом из Снежной — открывай по одному окошку каждый день!</div>
-</header>
-
-<button type="button" class="tune-toggle" id="tuneToggleBtn">⚙ Окошки</button>
-<div class="tune-panel" id="tunePanel">
-<div style="font-weight:700;color:#ffd700;margin-bottom:8px;">Настройка сетки (11–30 дек)</div>
-<div class="tune-row">
-<label><span>Лево (vw)</span><span id="valLeft"></span></label>
-<input type="range" id="rngLeft" min="10" max="70" step="0.5" />
-</div>
-<div class="tune-row">
-<label><span>Верх (vh)</span><span id="valTop"></span></label>
-<input type="range" id="rngTop" min="15" max="75" step="0.5" />
-</div>
-<div class="tune-row">
-<label><span>Шаг по X (vw)</span><span id="valStepX"></span></label>
-<input type="range" id="rngStepX" min="3" max="14" step="0.2" />
-</div>
-<div class="tune-row">
-<label><span>Шаг по Y (vh)</span><span id="valStepY"></span></label>
-<input type="range" id="rngStepY" min="4" max="16" step="0.2" />
-</div>
-<div class="tune-row">
-<label><span>Ширина окна (vw)</span><span id="valW"></span></label>
-<input type="range" id="rngW" min="2.5" max="12" step="0.2" />
-</div>
-<div class="tune-row">
-<label><span>Высота окна (vh)</span><span id="valH"></span></label>
-<input type="range" id="rngH" min="3.5" max="14" step="0.2" />
-</div>
-<div class="tune-actions">
-<button type="button" class="tune-copy" id="tuneCopyBtn">Скопировать</button>
-<button type="button" class="tune-reset" id="tuneResetBtn">Сброс</button>
-</div>
-<div id="tuneStatus" style="margin-top:6px;color:#4ade80;min-height:16px;"></div>
-</div>
-
-<div class="windows-layer" id="windowsLayer"></div>
-
-<button type="button" class="hero-btn hero-left" id="leftHeroBtn" aria-label="eLeansy">
-<img src="eLeansy.png" alt="eLeansy" />
-</button>
-
-<button type="button" class="hero-btn hero-right" id="rightHeroBtn" aria-label="Паймон">
-<img src="paimon.png" alt="Паймон" />
-</button>
-
-<div class="bubble" id="speechBubble"></div>
-
-<div class="dock">
-<button type="button" class="dock-share" id="shareBtn">Поделиться</button>
-<div class="dock-links">
-<a href="https://t.me/eLeansytg" target="_blank" rel="noopener noreferrer" title="Telegram">
-<svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-</a>
-<a href="https://www.youtube.com/@eLeansy" target="_blank" rel="noopener noreferrer" title="YouTube">
-<svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-</a>
-<a href="http://tiktok.com/@eleansy3" target="_blank" rel="noopener noreferrer" title="TikTok">
-<svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
-</a>
-</div>
-</div>
-
-<div class="modal-bg" id="modalBg">
-<div class="modal-box">
-<button type="button" class="modal-x" id="modalClose">×</button>
-<div id="modalContent"></div>
-</div>
-</div>
-
-<script>
-const DEFAULT_GRID_DESKTOP = {
-left: 30,
-top: 38.5,
-stepX: 5.8,
-stepY: 7.5,
-w: 4.3,
-h: 6.4
-};
-
-const DEFAULT_GRID_MOBILE = {
-left: 24,
-top: 41.5,
-stepX: 7.4,
-stepY: 4.2,
-w: 6.2,
-h: 3.6
-};
-
-let gridDesktop = Object.assign({}, DEFAULT_GRID_DESKTOP);
-let gridMobile = Object.assign({}, DEFAULT_GRID_MOBILE);
-
-const ELEANSY_LINES = [
-"С наступающим! Пусть крутки радуют, а дома всегда будет тепло!",
-"Я спрятала за окошками зимний уют — заглядывай каждый день!",
-"Если пропустила пару дней — не страшно, для этого есть Матрёшки.",
-"13, 20 и 30 декабря — особенные дни с билетами к видео!",
-"Плед поплотнее, чай погорячее — и никакой мороз не страшен!",
-"Спасибо, что заглядываешь в домик — без вас было бы не так живо!",
-"Пусть 2027 год принесёт много улыбок, добрых встреч и удачи!",
-"Кликни на любое окошко — посмотрим, как всё устроено!",
-"Обожаю этот предновогодний вайб перед праздниками!",
-"Поверни телефон или зайди с ПК — домик готов!"
- ];
-
-const PAIMON_LINES = [
-"Эй! Паймон тут главный гид по подаркам — не проходи мимо!",
-"Хм-хм... А в этом окошке точно нет вкусного пирожка?",
-"Паймон говорит: хорошее настроение — почти как полная смола!",
-"Ой, смотри, как снег падает! Только не застуди нос!",
-"Паймон уже посчитала все билеты — не зевай!",
-"Если долго нажимать на меня, Паймон попросит добавку!",
-"Снежная суровая, но в этом домике очень тепло!",
-"А ты уже придумал желание под бой курантов? Паймон записала!",
-"Паймон проверила все окошки — ни одно не улетело в Бездну!",
-"Ура-ура! Каждый день — новый сюрприз от Паймон и eLeansy!"
- ];
-
-const DAYS_LIST = [
-11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
-21, 22, 23, 24, 25, 26, 27, 28, 29, 30
- ];
-
-const openedSet = new Set();
-const windowsLayer = document.getElementById("windowsLayer");
-const bgImage = document.getElementById("bgImage");
-const speechBubble = document.getElementById("speechBubble");
-const modalBg = document.getElementById("modalBg");
-const modalContent = document.getElementById("modalContent");
-const tunePanel = document.getElementById("tunePanel");
-
-function isPortraitMobile() {
-return window.matchMedia("(max-width: 680px) and (orientation: portrait)").matches;
-}
-
-function activeGrid() {
-return isPortraitMobile() ? gridMobile : gridDesktop;
-}
-
-function updateBg() {
-const nextSrc = isPortraitMobile() ? "domik_mobile.jpg" : "domik_desktop.jpg";
-if (bgImage.getAttribute("src") !== nextSrc) {
-bgImage.setAttribute("src", nextSrc);
-}
-}
-
-function showModal(html) {
-modalContent.innerHTML = html;
-modalBg.classList.add("open");
-}
-
-function hideModal() {
-modalBg.classList.remove("open");
-}
-
-function showBubble(text, x, y) {
-speechBubble.textContent = text;
-speechBubble.style.left = Math.min(Math.max(x, 125), window.innerWidth - 125) + "px";
-speechBubble.style.top = Math.max(y, 90) + "px";
-speechBubble.classList.add("visible");
-clearTimeout(window.__bubbleTimer);
-window.__bubbleTimer = setTimeout(function () {
-speechBubble.classList.remove("visible");
-}, 2700);
-}
-
-// Черновики экранов по каждому дню 11–30 декабря
-function buildDayDraftHtml(day) {
-const ticketHtml = (day === 13 || day === 20 || day === 30)
-? <div class="badge-ticket"&gt;🎟 Билет №${day === 13 ? 1 : day === 20 ? 2 : 3} в этом дне</div>`
-: "";
-
-switch (day) {
-case 11:
-return &lt;h2&gt;11 ДЕКАБРЯ · «ПРАВДА ИЛИ ДЕЙСТВИЕ»&lt;/h2&gt; &lt;p&gt;Бодрый старт адвента: выбери формат и поделись настроением в ТГ.&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;div class="choice-grid"&gt; &lt;button type="button" class="choice-pill" data-truth="Правда: кого из персонажей Тейвата ты бы позвал на чай в мороз?"&gt;Правда&lt;/button&gt; &lt;button type="button" class="choice-pill" data-truth="Действие: скинь в чат свой самый смешной скрин или мем из игры!"&gt;Действие&lt;/button&gt; &lt;/div&gt; &lt;div id="d11Out" style="font-size:0.86rem;color:#ffe494;"&gt;Нажми «Правда» или «Действие»&lt;/div&gt; &lt;/div&gt; &lt;button type="button" class="modal-cta" onclick="hideModal()"&gt;Готово&lt;/button&gt;;
-
-case 12:
-return &lt;h2&gt;12 ДЕКАБРЯ · ТЕСТ «С КЕМ БЫ ТЫ ПОДРУЖИЛСЯ В ТЕЙВАТЕ»&lt;/h2&gt; &lt;p&gt;Ответь на пару вопросов — черновик результата сразу покажет пару.&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;label&gt;Любимый вайб зимы:&lt;/label&gt; &lt;select id="d12Sel"&gt; &lt;option value="Альбедо — спокойные беседы у костра и искусство"&gt;Уют и тишина&lt;/option&gt; &lt;option value="Ху Тао — шумные шутки, фонарики и драйв"&gt;Веселье и шутки&lt;/option&gt; &lt;option value="Чжун Ли — долгие истории за чаем и порядок"&gt;Мудрость и чай&lt;/option&gt; &lt;/select&gt; &lt;button type="button" class="modal-cta" id="d12Run"&gt;Узнать друга&lt;/button&gt; &lt;div id="d12Out" style="margin-top:8px;font-size:0.86rem;color:#ffe494;"&gt;&lt;/div&gt; &lt;/div&gt;;
-
-case 13:
-return &lt;h2&gt;13 ДЕКАБРЯ · СТИКЕР-ПАК&lt;/h2&gt;${ticketHtml}
-<p>Черновик карточки стикер-пака (файл превью: <code>sticker_preview.png</code>).</p>
-<div class="mini-box">
-<p style="margin:0;font-size:0.84rem;">Здесь будет ссылка на Telegram-стикерпак и превью стикеров.</p>
-</div>
-<button type="button" class="modal-cta" onclick="hideModal()">Забрать</button>
-`;
-
-case 14:
-return &lt;h2&gt;14 ДЕКАБРЯ · РЕЦЕПТ ОТ ELEANSY&lt;/h2&gt; &lt;p&gt;Тёплое домашнее блюдо (файл фото/арта: &lt;code&gt;recipe_dish.jpg&lt;/code&gt;).&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;p style="margin:0;font-size:0.84rem;"&gt;Черновик рецепта: сюда вставим ингредиенты и пошаговый рецепт от тебя.&lt;/p&gt; &lt;/div&gt; &lt;button type="button" class="modal-cta" onclick="hideModal()"&gt;Вкусно&lt;/button&gt;;
-
-case 15:
-return &lt;h2&gt;15 ДЕКАБРЯ · МЕМ-МАШИНА ТЕЙВАТА&lt;/h2&gt; &lt;p&gt;Впиши слово или фразу — черновик соберёт шаблон мема.&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;input type="text" id="d15Input" placeholder="Например: снова не хватило круток..." /&gt; &lt;button type="button" class="modal-cta" id="d15Btn"&gt;Собрать мем&lt;/button&gt; &lt;div id="d15Out" style="margin-top:8px;font-size:0.86rem;color:#ffe494;"&gt;&lt;/div&gt; &lt;/div&gt;;
-
-case 16:
-return &lt;h2&gt;16 ДЕКАБРЯ · НОВОГОДНИЕ ОБОИ&lt;/h2&gt; &lt;p&gt;Быстрый подарок к обновлению (файл обоев: &lt;code&gt;wallpaper_ny.jpg&lt;/code&gt;).&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;p style="margin:0;font-size:0.84rem;"&gt;Здесь будет кнопка скачивания обоев для телефона/ПК.&lt;/p&gt; &lt;/div&gt; &lt;button type="button" class="modal-cta" onclick="hideModal()"&gt;Закрыть&lt;/button&gt;;
-
-case 17:
-case 26:
-return &lt;h2&gt;${day} ДЕКАБРЯ · «МАТРЁШКА» №${day === 17 ? 1 : 2}&lt;/h2&gt; &lt;p&gt;Восстановление пропущенного дня (черновик логики матрёшки).&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;label&gt;Выбери пропущенный день для открытия:&lt;/label&gt; &lt;select id="matryoshkaSel"&gt; ${DAYS_LIST.map(d => <option value="${d}">${d} декабря&lt;/option>).join("")}
-</select>
-<button type="button" class="modal-cta" id="matryoshkaBtn">Открыть выбранный день</button>
-</div>
-`;
-
-case 18:
-return &lt;h2&gt;18 ДЕКАБРЯ · КОМПЛИМЕНТ ОТ ПАЙМОН&lt;/h2&gt; &lt;p&gt;Мгновенный заряд тепла от Паймон!&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;div id="d18Out" style="font-size:0.9rem;color:#ffe494;"&gt;Паймон говорит: ты отлично справляешься, даже когда всё идёт не по плану!&lt;/div&gt; &lt;button type="button" class="modal-cta" id="d18Btn"&gt;Ещё комплимент&lt;/button&gt; &lt;/div&gt;;
-
-case 19:
-return &lt;h2&gt;19 ДЕКАБРЯ · «СОВЕТ ПОДАРКА»&lt;/h2&gt; &lt;p&gt;Быстрый генератор идеи новогоднего подарка.&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;div id="d19Out" style="font-size:0.9rem;color:#ffe494;"&gt;Идея: тёплые носки с узором + вкусный чай/какао + открытка от руки.&lt;/div&gt; &lt;button type="button" class="modal-cta" id="d19Btn"&gt;Другой совет&lt;/button&gt; &lt;/div&gt;;
-
-case 20:
-return &lt;h2&gt;20 ДЕКАБРЯ · ПРАЗДНИЧНЫЙ СТОЛ ДЛЯ ПАЙМОН&lt;/h2&gt;${ticketHtml}
-<p>Выбери блюда (черновик ассетов: <code>table_dish_1.png</code>, <code>table_dish_2.png</code>, <code>table_dish_3.png</code>).</p>
-<div class="mini-box">
-<div class="choice-grid">
-<button type="button" class="choice-pill" data-food="Пирожок с медовой начинкой">Пирожок</button>
-<button type="button" class="choice-pill" data-food="Праздничный пунш">Пунш</button>
-<button type="button" class="choice-pill" data-food="Запечённый улов">Улов</button>
-</div>
-<div id="d20Out" style="font-size:0.86rem;color:#ffe494;">Паймон ждёт угощения!</div>
-</div>
-<button type="button" class="modal-cta" onclick="hideModal()">Готово</button>
-`;
-
-case 21:
-return &lt;h2&gt;21 ДЕКАБРЯ · ВЛИЯНИЕ НА КОНТЕНТ&lt;/h2&gt; &lt;p&gt;Выбери один пункт — идея для будущего Shorts или поста в ТГ.&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;div class="choice-grid"&gt; &lt;button type="button" class="choice-pill" data-idea="Разбор круток и везения в Тейвате"&gt;Shorts: крутки&lt;/button&gt; &lt;button type="button" class="choice-pill" data-idea="Мем-подборка по мотивам адвента"&gt;Пост в ТГ: мемы&lt;/button&gt; &lt;/div&gt; &lt;div id="d21Out" style="font-size:0.86rem;color:#ffe494;"&gt;Выбери вариант выше&lt;/div&gt; &lt;/div&gt; &lt;button type="button" class="modal-cta" onclick="hideModal()"&gt;Сохранить выбор&lt;/button&gt;;
-
-case 22:
-return &lt;h2&gt;22 ДЕКАБРЯ · РЕЦЕПТ ЧАЯ / КАКАО&lt;/h2&gt; &lt;p&gt;Согревающий зимний напиток (файл: &lt;code&gt;recipe_drink.jpg&lt;/code&gt;).&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;p style="margin:0;font-size:0.84rem;"&gt;Черновик рецепта напитка: сюда добавим пропорции и советы по подаче.&lt;/p&gt; &lt;/div&gt; &lt;button type="button" class="modal-cta" onclick="hideModal()"&gt;Уютно&lt;/button&gt;;
-
-case 23:
-return &lt;h2&gt;23 ДЕКАБРЯ · ХВАСТАЛКА: МОЙ ЛУЧШИЙ ПЕРСОНАЖ&lt;/h2&gt; &lt;p&gt;Черновик карточки для «Альбома славы».&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;input type="text" id="d23Name" placeholder="Имя персонажа (например, Скирк / Альбедо)" /&gt; &lt;input type="text" id="d23Note" placeholder="Почему гордишься им?" /&gt; &lt;button type="button" class="modal-cta" id="d23Btn"&gt;Добавить в черновик альбома&lt;/button&gt; &lt;div id="d23Out" style="margin-top:8px;font-size:0.85rem;color:#4ade80;"&gt;&lt;/div&gt; &lt;/div&gt;;
-
-case 24:
-return &lt;h2&gt;24 ДЕКАБРЯ · ОТКРЫТКА С РЕДАКТИРОВАНИЕМ&lt;/h2&gt; &lt;p&gt;Впиши свой текст поздравления (фон: &lt;code&gt;postcard_bg.jpg&lt;/code&gt;).&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;textarea id="d24Text" rows="3" placeholder="С наступающим 2027 годом! Пусть всё задуманное сбудется..."&gt;&lt;/textarea&gt; &lt;button type="button" class="modal-cta" id="d24Btn"&gt;Показать превью&lt;/button&gt; &lt;div id="d24Out" style="margin-top:8px;font-size:0.88rem;color:#ffe494;"&gt;&lt;/div&gt; &lt;/div&gt;;
-
-case 25:
-return &lt;h2&gt;25 ДЕКАБРЯ · ДВЕ ПОЛОВИНКИ ОДНОГО ТОСТА&lt;/h2&gt; &lt;p&gt;Черновик совместного тоста.&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;input type="text" id="d25Half" placeholder="Твоя половина тоста..." /&gt; &lt;button type="button" class="modal-cta" id="d25Btn"&gt;Склеить тост&lt;/button&gt; &lt;div id="d25Out" style="margin-top:8px;font-size:0.86rem;color:#ffe494;"&gt;&lt;/div&gt; &lt;/div&gt;;
-
-case 27:
-return &lt;h2&gt;27 ДЕКАБРЯ · «ТАЙНЫЙ САНТА ПО-ТЕЙВАТСКИ»&lt;/h2&gt; &lt;p&gt;Черновик обмена тёплыми пожеланиями внутри комьюнити.&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;textarea id="d27Msg" rows="2" placeholder="Напиши тёплое пожелание другому участнику..."&gt;&lt;/textarea&gt; &lt;button type="button" class="modal-cta" id="d27Btn"&gt;Отправить в черновик&lt;/button&gt; &lt;div id="d27Out" style="margin-top:8px;font-size:0.85rem;color:#4ade80;"&gt;&lt;/div&gt; &lt;/div&gt;;
-
-case 28:
-return &lt;h2&gt;28 ДЕКАБРЯ · ПИСЬМО СЕБЕ В 2027&lt;/h2&gt; &lt;p&gt;Личное послание в будущий год.&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;textarea id="d28Msg" rows="3" placeholder="Дорогой я из 2027 года..."&gt;&lt;/textarea&gt; &lt;button type="button" class="modal-cta" id="d28Btn"&gt;Запечатать черновик&lt;/button&gt; &lt;div id="d28Out" style="margin-top:8px;font-size:0.85rem;color:#4ade80;"&gt;&lt;/div&gt; &lt;/div&gt;;
-
-case 29:
-return &lt;h2&gt;29 ДЕКАБРЯ · «ЁЛКА КОМЬЮНИТИ ELEANSY»&lt;/h2&gt; &lt;p&gt;Черновик игрушки на общую ёлку (игрушка: &lt;code&gt;tree_toy.png&lt;/code&gt;).&lt;/p&gt; &lt;div class="mini-box"&gt; &lt;input type="text" id="d29Sign" placeholder="Подпись на игрушке (ник или пожелание)" /&gt; &lt;button type="button" class="modal-cta" id="d29Btn"&gt;Повесить игрушку&lt;/button&gt; &lt;div id="d29Out" style="margin-top:8px;font-size:0.85rem;color:#4ade80;"&gt;&lt;/div&gt; &lt;/div&gt;;
-
-case 30:
-default:
-return &lt;h2&gt;30 ДЕКАБРЯ · ФИНАЛ АДВЕНТА&lt;/h2&gt; ${ticketHtml} &lt;p&gt;Закрытое видео, письмо-благодарность и третий билет — сюда подставим финальную ссылку и твой текст.&lt;/p&gt; &lt;button type="button" class="modal-cta" onclick="hideModal()"&gt;С Новым годом!&lt;/button&gt;;
-}
-}
-
-function wireDraftControls(day) {
-if (day === 11) {
-const out = document.getElementById("d11Out");
-modalContent.querySelectorAll("[data-truth]").forEach(btn => {
-btn.addEventListener("click", () => {
-out.textContent = btn.getAttribute("data-truth");
-});
-});
-} else if (day === 12) {
-const btn = document.getElementById("d12Run");
-const sel = document.getElementById("d12Sel");
-const out = document.getElementById("d12Out");
-if (btn && sel && out) {
-btn.addEventListener("click", () => {
-out.textContent = "Твой вариант: " + sel.value;
-});
-}
-} else if (day === 15) {
-const btn = document.getElementById("d15Btn");
-const inp = document.getElementById("d15Input");
-const out = document.getElementById("d15Out");
-if (btn && inp && out) {
-btn.addEventListener("click", () => {
-const v = inp.value.trim() || "когда крутишь баннер на удачу";
-out.textContent = "Мем: «Паймон смотрит на тебя, когда " + v + "»";
-});
-}
-} else if (day === 17 || day === 26) {
-const btn = document.getElementById("matryoshkaBtn");
-const sel = document.getElementById("matryoshkaSel");
-if (btn && sel) {
-btn.addEventListener("click", () => {
-openDayDraft(Number(sel.value));
-});
-}
-} else if (day === 18) {
-const btn = document.getElementById("d18Btn");
-const out = document.getElementById("d18Out");
-const list = [
-"Паймон говорит: ты отлично справляешься, даже когда всё идёт не по плану!",
-"Паймон считает, что у тебя самый уютный вкус на зимние праздники!",
-"Паймон желает, чтобы удача заходила в гости без стука!"
- ];
-let i = 0;
-if (btn && out) {
-btn.addEventListener("click", () => {
-i = (i + 1) % list.length;
-out.textContent = list[i];
-});
-}
-} else if (day === 19) {
-const btn = document.getElementById("d19Btn");
-const out = document.getElementById("d19Out");
-const list = [
-"Идея: тёплые носки с узором + вкусный чай/какао + открытка от руки.",
-"Идея: акриловый стенд или брелок с любимым персонажем + сладости.",
-"Идея: уютный вечер без дел и любимая игра/фильм в компании."
- ];
-let i = 0;
-if (btn && out) {
-btn.addEventListener("click", () => {
-i = (i + 1) % list.length;
-out.textContent = list[i];
-});
-}
-} else if (day === 20) {
-const out = document.getElementById("d20Out");
-const chosen = [];
-modalContent.querySelectorAll("[data-food]").forEach(btn => {
-btn.addEventListener("click", () => {
-btn.classList.toggle("picked");
-const val = btn.getAttribute("data-food");
-const idx = chosen.indexOf(val);
-if (idx >= 0) chosen.splice(idx, 1);
-else chosen.push(val);
-out.textContent = chosen.length ? "На столе: " + chosen.join(", ") : "Паймон ждёт угощения!";
-});
-});
-} else if (day === 21) {
-const out = document.getElementById("d21Out");
-modalContent.querySelectorAll("[data-idea]").forEach(btn => {
-btn.addEventListener("click", () => {
-modalContent.querySelectorAll("[data-idea]").forEach(b => b.classList.remove("picked"));
-btn.classList.add("picked");
-out.textContent = "Выбрано: " + btn.getAttribute("data-idea");
-});
-});
-} else if (day === 23) {
-const btn = document.getElementById("d23Btn");
-const out = document.getElementById("d23Out");
-if (btn && out) {
-btn.addEventListener("click", () => {
-const n = (document.getElementById("d23Name").value || "Любимый герой").trim();
-out.textContent = "✓ Черновик карточки «" + n + "» готов!";
-});
-}
-} else if (day === 24) {
-const btn = document.getElementById("d24Btn");
-const out = document.getElementById("d24Out");
-if (btn && out) {
-btn.addEventListener("click", () => {
-const t = (document.getElementById("d24Text").value || "С Новым годом!").trim();
-out.textContent = "Открытка: «" + t + "»";
-});
-}
-} else if (day === 25) {
-const btn = document.getElementById("d25Btn");
-const out = document.getElementById("d25Out");
-if (btn && out) {
-btn.addEventListener("click", () => {
-const h = (document.getElementById("d25Half").value || "За тепло и удачу").trim();
-out.textContent = h + " — и чтобы в 2027 году всё сбывалось!";
-});
-}
-} else if (day === 27) {
-const btn = document.getElementById("d27Btn");
-const out = document.getElementById("d27Out");
-if (btn && out) {
-btn.addEventListener("click", () => {
-out.textContent = "✓ Пожелание записано в черновик Санты!";
-});
-}
-} else if (day === 28) {
-const btn = document.getElementById("d28Btn");
-const out = document.getElementById("d28Out");
-if (btn && out) {
-btn.addEventListener("click", () => {
-out.textContent = "✓ Письмо в 2027 сохранено в черновике!";
-});
-}
-} else if (day === 29) {
-const btn = document.getElementById("d29Btn");
-const out = document.getElementById("d29Out");
-if (btn && out) {
-btn.addEventListener("click", () => {
-const s = (document.getElementById("d29Sign").value || "Друг eLeansy").trim();
-out.textContent = "✓ Игрушка с подписью «" + s + "» добавлена на ёлку!";
-});
-}
-}
-}
-
-function openDayDraft(day) {
-openedSet.add(day);
-renderWindows();
-showModal(buildDayDraftHtml(day));
-wireDraftControls(day);
-}
-
-function renderWindows() {
-windowsLayer.innerHTML = "";
-const g = activeGrid();
-const cols = 5;
-
-DAYS_LIST.forEach(function (day, idx) {
-const r = Math.floor(idx / cols);
-const c = idx % cols;
-const isOpen = openedSet.has(day);
-
-const btn = document.createElement("button");
-btn.type = "button";
-btn.className = "win-btn" + (isOpen ? " is-opened" : "");
-btn.style.left = (g.left + c * g.stepX) + "vw";
-btn.style.top = (g.top + r * g.stepY) + "vh";
-btn.style.width = g.w + "vw";
-btn.style.height = g.h + "vh";
-btn.setAttribute("aria-label", day + " декабря");
-
-const img = document.createElement("img");
-img.src = isOpen ? "window_open.png" : "window_closed.png";
-img.alt = "";
-btn.appendChild(img);
-
-const num = document.createElement("span");
-num.className = "win-num";
-num.textContent = String(day);
-btn.appendChild(num);
-
-btn.addEventListener("click", function (e) {
-e.preventDefault();
-e.stopPropagation();
-openDayDraft(day);
-});
-
-windowsLayer.appendChild(btn);
-});
-}
-
-// Меню подстройки координат окошек
-const rngLeft = document.getElementById("rngLeft");
-const rngTop = document.getElementById("rngTop");
-const rngStepX = document.getElementById("rngStepX");
-const rngStepY = document.getElementById("rngStepY");
-const rngW = document.getElementById("rngW");
-const rngH = document.getElementById("rngH");
-
-function syncSlidersFromActive() {
-const g = activeGrid();
-rngLeft.value = g.left;
-rngTop.value = g.top;
-rngStepX.value = g.stepX;
-rngStepY.value = g.stepY;
-rngW.value = g.w;
-rngH.value = g.h;
-document.getElementById("valLeft").textContent = g.left;
-document.getElementById("valTop").textContent = g.top;
-document.getElementById("valStepX").textContent = g.stepX;
-document.getElementById("valStepY").textContent = g.stepY;
-document.getElementById("valW").textContent = g.w;
-document.getElementById("valH").textContent = g.h;
-}
-
-function applySlidersToActive() {
-const g = activeGrid();
-g.left = parseFloat(rngLeft.value);
-g.top = parseFloat(rngTop.value);
-g.stepX = parseFloat(rngStepX.value);
-g.stepY = parseFloat(rngStepY.value);
-g.w = parseFloat(rngW.value);
-g.h = parseFloat(rngH.value);
-syncSlidersFromActive();
-renderWindows();
-}
-
-[rngLeft, rngTop, rngStepX, rngStepY, rngW, rngH].forEach(function (inp) {
-inp.addEventListener("input", applySlidersToActive);
-});
-
-document.getElementById("tuneToggleBtn").addEventListener("click", function (e) {
-e.stopPropagation();
-syncSlidersFromActive();
-tunePanel.classList.toggle("open");
-});
-
-document.getElementById("tuneCopyBtn").addEventListener("click", function () {
-const g = activeGrid();
-const snippet = JSON.stringify(g);
-if (navigator.clipboard && navigator.clipboard.writeText) {
-navigator.clipboard.writeText(snippet).catch(function () {});
-}
-const ta = document.createElement("textarea");
-ta.value = snippet;
-document.body.appendChild(ta);
-ta.select();
-try { document.execCommand("copy"); } catch (err) {}
-document.body.removeChild(ta);
-document.getElementById("tuneStatus").textContent = "✓ Скопировано: " + snippet;
-});
-
-document.getElementById("tuneResetBtn").addEventListener("click", function () {
-if (isPortraitMobile()) {
-gridMobile = Object.assign({}, DEFAULT_GRID_MOBILE);
-} else {
-gridDesktop = Object.assign({}, DEFAULT_GRID_DESKTOP);
-}
-syncSlidersFromActive();
-renderWindows();
-document.getElementById("tuneStatus").textContent = "Сброшено";
-});
-
-document.getElementById("leftHeroBtn").addEventListener("click", function (e) {
-e.preventDefault();
-e.stopPropagation();
-const rect = e.currentTarget.getBoundingClientRect();
-const line = ELEANSY_LINES[Math.floor(Math.random() * ELEANSY_LINES.length)];
-showBubble(line, rect.left + rect.width * 0.5, rect.top + 10);
-});
-
-document.getElementById("rightHeroBtn").addEventListener("click", function (e) {
-e.preventDefault();
-e.stopPropagation();
-const rect = e.currentTarget.getBoundingClientRect();
-const line = PAIMON_LINES[Math.floor(Math.random() * PAIMON_LINES.length)];
-showBubble(line, rect.left + rect.width * 0.5, rect.top + 10);
-});
-
-document.getElementById("shareBtn").addEventListener("click", function (e) {
-e.preventDefault();
-e.stopPropagation();
-const url = window.location.href;
-const text = "Новогодний адвент Тейвата от eLeansy! Открывай окошки каждый день и забирай подарки ❄️✨";
-showModal(
-"<h2>ПОДЕЛИТЬСЯ АДВЕНТОМ</h2>" +
-"<div class="share-box"><b>" + text + "</b><br><span style="font-size:0.78rem;opacity:0.85;">" + url + "</span></div>" +
-"<button type="button" class="modal-cta" id="copyLinkBtn">Скопировать ссылку</button>" +
-"<div id="copyMsg" style="margin-top:8px;font-size:0.85rem;color:#4ade80;"></div>"
-);
-const copyBtn = document.getElementById("copyLinkBtn");
-if (copyBtn) {
-copyBtn.addEventListener("click", function () {
-const full = text + " " + url;
-if (navigator.clipboard && navigator.clipboard.writeText) {
-navigator.clipboard.writeText(full).catch(function () {});
-}
-const ta = document.createElement("textarea");
-ta.value = full;
-document.body.appendChild(ta);
-ta.select();
-try { document.execCommand("copy"); } catch (err) {}
-document.body.removeChild(ta);
-const msgEl = document.getElementById("copyMsg");
-if (msgEl) msgEl.textContent = "✓ Ссылка скопирована!";
-});
-}
-});
-
-document.getElementById("modalClose").addEventListener("click", hideModal);
-modalBg.addEventListener("click", function (e) {
-if (e.target === modalBg) hideModal();
-});
-
-document.addEventListener("keydown", function (e) {
-if (e.key === "Escape") {
-hideModal();
-tunePanel.classList.remove("open");
-}
-});
-
-const snowLayer = document.getElementById("snowLayer");
-const flakes = ["❄", "❅", "❆"];
-for (let i = 0; i < 28; i++) {
-const f = document.createElement("div");
-f.className = "flake";
-f.textContent = flakes[i % flakes.length];
-f.style.left = (Math.random() * 100) + "vw";
-f.style.fontSize = (Math.random() * 13 + 11) + "px";
-f.style.animationDuration = (Math.random() * 7 + 7) + "s";
-f.style.animationDelay = (Math.random() * 7) + "s";
-snowLayer.appendChild(f);
-}
-
-window.addEventListener("resize", function () {
-updateBg();
-syncSlidersFromActive();
-renderWindows();
-});
-
-if (window.Telegram && window.Telegram.WebApp) {
-window.Telegram.WebApp.ready();
-window.Telegram.WebApp.expand();
-}
-
-updateBg();
-syncSlidersFromActive();
-renderWindows();
-</script>
-</body>
-</html>
