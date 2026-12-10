@@ -8,42 +8,44 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
+  html {
+    background: #0a1a2f;
+  }
+
   html, body {
     width: 100%;
     height: 100%;
     overflow: hidden;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: #fff;
-    background: #0a1a2f;
   }
 
   /* ============================================================
-     ФОН
+     ФОН — теперь точно видно картинку
      ============================================================ */
   .bg {
     position: fixed;
-    inset: -12px;
-    z-index: -2;
+    inset: 0;
+    z-index: 0;
     pointer-events: none;
     background-color: #0a1a2f;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    filter: blur(2px) brightness(0.85);
-    transform: scale(1.03);
+    filter: brightness(0.85);
   }
-.bg-desktop {
+  .bg-desktop {
     background-image:
       radial-gradient(ellipse 70% 50% at 50% 0%, rgba(100,180,255,0.25), transparent 70%),
       radial-gradient(ellipse 60% 45% at 15% 100%, rgba(150,90,220,0.22), transparent 70%),
       url('domik_desktop.jpg');
-}
-.bg-mobile {
+  }
+  .bg-mobile {
     background-image:
       radial-gradient(ellipse 70% 50% at 50% 0%, rgba(100,180,255,0.25), transparent 70%),
       url('domik_mobile.jpg');
     display: none;
-}
+  }
   .bg::after {
     content: '';
     position: absolute;
@@ -222,7 +224,7 @@
   .window.missed .num { color: #8a9ab8; -webkit-text-stroke: 1.2px #0a1a2f; opacity: 0.7; }
 
   /* ============================================================
-     НИЖНЯЯ ПАНЕЛЬ (десктоп)
+     НИЖНЯЯ ПАНЕЛЬ
      ============================================================ */
   .bottom-bar {
     flex-shrink: 0;
@@ -373,15 +375,13 @@
     .windows-grid {
       width: 92vw;
       max-width: 480px;
-      margin: 24px auto 110px;   /* отступ снизу под панель соцсетей */
+      margin: 24px auto 110px;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
     }
 
-    /* ✅ Персонажи скрыты на мобилке */
     .char-slot { display: none; }
 
-    /* ✅ Панель «Поделиться» + соцсети — показываем, фиксируем внизу */
     .bottom-bar {
       display: flex;
       position: fixed;
@@ -471,6 +471,37 @@
     const TEST_MODE = true;
     const START_DATE = new Date(2025, 11, 11);
 
+    // ===== ПРОВЕРКА UID =====
+    let userUid = null;
+    const urlParams = new URLSearchParams(window.location.search);
+    const uidFromUrl = urlParams.get('uid');
+
+    if (uidFromUrl) {
+      userUid = uidFromUrl;
+      localStorage.setItem('eleansy_uid', userUid);
+      console.log('✅ UID получен из ссылки:', userUid);
+    } else {
+      const savedUid = localStorage.getItem('eleansy_uid');
+      if (savedUid) {
+        userUid = savedUid;
+        console.log('✅ UID взят из памяти:', userUid);
+      }
+    }
+
+    if (!userUid) {
+      document.body.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0a1a2f;color:#fff;text-align:center;padding:24px;font-family:'Segoe UI',sans-serif;">
+          <div style="max-width:480px;">
+            <h1 style="font-family:'Bebas Neue',Impact,sans-serif;color:#ffd700;font-size:2rem;margin-bottom:16px;letter-spacing:2px;">ОТКРОЙ АДВЕНТ ЧЕРЕЗ БОТА</h1>
+            <p style="color:#c0e4ff;font-size:1rem;line-height:1.6;">Чтобы получить награды, зайди через нашего Telegram-бота и нажми кнопку «Открыть адвент».</p>
+          </div>
+        </div>
+      `;
+      throw new Error('UID not found — показываем заглушку');
+    }
+
+    console.log('🎄 USER UID:', userUid);
+
     const DAYS = [
       { dayNum: 11, date: '11 декабря', title: 'Правда или действие',        placeholder: 'Бодрый старт — живой движ и шаринг в ТГ.' },
       { dayNum: 12, date: '12 декабря', title: 'Тест «С кем бы ты подружился в Тейвате»', placeholder: 'Легко заходит и сразу тянет кинуть результат в чат.' },
@@ -514,30 +545,34 @@
       return 'available';
     }
 
-    const memoryOpened = {};
-    function getOpenedMap() {
-      if (TEST_MODE) return memoryOpened;
+    // ===== ЗАПОМИНАНИЕ ОКОШЕК ДЛЯ ЭТОГО UID =====
+    function getUserOpened() {
+      if (!userUid) return [];
       try {
-        const data = JSON.parse(localStorage.getItem('advent_opened') || '{}');
-        const today = getTodayStr();
-        const cleaned = {};
-        for (const k in data) if (data[k] === today) cleaned[k] = data[k];
-        return cleaned;
-      } catch { return {}; }
+        return JSON.parse(localStorage.getItem('eleansy_opened_' + userUid) || '[]');
+      } catch { return []; }
+    }
+    function saveUserOpened(dayNum) {
+      if (!userUid) return;
+      const opened = getUserOpened();
+      if (!opened.includes(dayNum)) {
+        opened.push(dayNum);
+        localStorage.setItem('eleansy_opened_' + userUid, JSON.stringify(opened));
+      }
+    }
+    function isOpenedByUser(dayNum) {
+      return getUserOpened().includes(dayNum);
     }
     function markOpened(dayNum) {
-      if (TEST_MODE) { memoryOpened[dayNum] = true; return; }
-      const data = getOpenedMap();
-      data[dayNum] = getTodayStr();
-      localStorage.setItem('advent_opened', JSON.stringify(data));
+      saveUserOpened(dayNum);
     }
     function isOpenedToday(dayNum) {
-      if (TEST_MODE) return memoryOpened[dayNum] === true;
-      return getOpenedMap()[dayNum] === getTodayStr();
+      return isOpenedByUser(dayNum);
     }
     window.resetAdvent = () => {
-      Object.keys(memoryOpened).forEach(k => delete memoryOpened[k]);
-      try { localStorage.removeItem('advent_opened'); } catch {}
+      if (userUid) {
+        localStorage.removeItem('eleansy_opened_' + userUid);
+      }
       location.reload();
     };
 
@@ -727,6 +762,7 @@
 
     console.log('%c=== ДИАГНОСТИКА ===', 'color:#ffd700;font-weight:bold;');
     console.log('TEST_MODE:', TEST_MODE);
+    console.log('USER UID:', userUid);
     console.log('Сброс: window.resetAdvent()');
   </script>
 </body>
