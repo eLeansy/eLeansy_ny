@@ -230,7 +230,8 @@
     box-shadow: 0 0 20px rgba(100,200,255,0.5); transition: all 0.25s ease; }
   .ta-channel-btn:hover { transform: scale(1.02); box-shadow: 0 0 30px rgba(100,200,255,0.8); }
   .ta-channel-btn svg { width: 20px; height: 20px; fill: #fff; }
-   /* ===== TEST MODAL (день 12) ===== */
+
+  /* ===== TEST MODAL (день 12) ===== */
   .test-modal-content { max-width: 520px; padding-top: 0; }
   .test-top-pad { padding-top: 30px; }
   .test-progress { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 0.8rem;
@@ -256,7 +257,8 @@
   .test-result-icon { width: 140px; height: 140px; margin: 0 auto 14px;
     display: flex; align-items: center; justify-content: center;
     background: rgba(10,26,47,0.5); border: 2px solid #ffd700; border-radius: 50%;
-    overflow: hidden; box-shadow: 0 0 30px rgba(255,215,0,0.4); }
+    overflow: hidden; box-shadow: 0 0 30px rgba(255,215,0,0.4);
+    font-size: 5rem; }
   .test-result-icon img { width: 100%; height: 100%; object-fit: cover; }
   .test-result-name { font-family: 'Bebas Neue', Impact, sans-serif;
     font-size: 1.8rem; color: #ffd700; letter-spacing: 2px; margin-bottom: 12px;
@@ -444,6 +446,18 @@
     </div>
   </div>
 
+  <div class="modal" id="testModal">
+    <div class="modal-content test-modal-content">
+      <img src="advent_day12.jpg" alt="" class="ta-atmosphere" onerror="this.style.display='none'">
+      <button class="modal-close" id="testModalClose" style="top: 6px; right: 12px;">×</button>
+      <div class="test-top-pad">
+        <div class="modal-day">12 ДЕКАБРЯ</div>
+        <h2 class="modal-title">С КЕМ БЫ ТЫ ПОДРУЖИЛСЯ В ТЕЙВАТЕ</h2>
+        <div id="testContent"></div>
+      </div>
+    </div>
+  </div>
+
 <script>
 /* =====================================================================
    КОНФИГ
@@ -456,6 +470,7 @@ const ADMIN_SECRET   = 'eleansy_admin_2026';
 const ANALYTICS_URL  = 'https://eleansy-advent-default-rtdb.europe-west1.firebasedatabase.app/events.json';
 const ANSWERS_URL    = 'https://eleansy-advent-default-rtdb.europe-west1.firebasedatabase.app/answers.json';
 const TEST_RESULTS_URL = 'https://eleansy-advent-default-rtdb.europe-west1.firebasedatabase.app/test_results.json';
+
 /* =====================================================================
    TELEGRAM MINI APP
    ===================================================================== */
@@ -568,7 +583,7 @@ function initAdvent() {
 
   const DAYS = [
     { dayNum: 11, date: '11 декабря', title: 'Правда или действие', placeholder: '' },
-    { dayNum: 12, date: '12 декабря', title: 'Тест «С кем бы ты подружился в Тейвате»', placeholder: 'Легко заходит и сразу тянет кинуть результат в чат.' },
+    { dayNum: 12, date: '12 декабря', title: 'Тест «С кем бы ты подружился в Тейвате»', placeholder: '' },
     { dayNum: 13, date: '13 декабря', title: 'Стикер-пак + Билет №1', placeholder: 'Топовая награда + первый билет.' },
     { dayNum: 14, date: '14 декабря', title: 'Рецепт от eLeansy', placeholder: 'Тёплое, уютное. (Карточка блюда.)' },
     { dayNum: 15, date: '15 декабря', title: 'Мем-машина Тейвата', placeholder: 'Фановый интерактив.' },
@@ -613,6 +628,102 @@ function initAdvent() {
     'Что ты хранишь в инвентаре и не открываешь, потому что жалко?',
     'Скинь скрин любимой локации в Тейвате — где ты любишь стоять и просто смотреть?',
     'Скинь скрин карты — где сейчас твой персонаж и что он там делает?'
+  ];
+
+  const CHARACTERS = {
+    amber:     { name: 'Эмбер',     emoji: '🔥', img: 'char_amber.png',
+      desc: 'Эмбер — это огонь и энергия. Ты всегда в движении, любишь приключения и не боишься рисковать. С тобой не соскучишься — но берегись, иногда ты слишком спешишь.',
+      code: ['A','A','A','B','A','A'] },
+    jean:      { name: 'Джин',      emoji: '⚔️', img: 'char_jean.png',
+      desc: 'Джин — это ответственность и надёжность. Ты всегда держишь слово, доводишь дела до конца и заботишься о других. Иногда забываешь про себя — но это и есть настоящая сила.',
+      code: ['A','B','B','A','G','B'] },
+    xiangling: { name: 'Сян Лин',   emoji: '🍲', img: 'char_xiangling.png',
+      desc: 'Сян Лин — это страсть и вкус. Ты обожаешь эксперименты, любишь вкусно поесть и делиться радостью с друзьями. Твой энтузиазм заразителен.',
+      code: ['V','A','A','B','V','A'] },
+    qiqi:      { name: 'Ци Ци',     emoji: '❄️', img: 'char_qiqi.png',
+      desc: 'Ци Ци — это тишина и покой. Ты ценишь уют, не любишь суету и находишь счастье в мелочах. Твоя доброта тихая, но настоящая.',
+      code: ['B','B','B','A','B','B'] },
+    xinyan:    { name: 'Синь Янь',  emoji: '🎸', img: 'char_xinyan.png',
+      desc: 'Синь Янь — это бунт и прямота. Ты не боишься быть собой, говоришь что думаешь и живёшь по своим правилам. С тобой честно и ярко.',
+      code: ['A','G','V','V','A','A'] },
+    yoimiya:   { name: 'Ёимия',     emoji: '🎆', img: 'char_yoimiya.png',
+      desc: 'Ёимия — это тепло и праздник. Ты умеешь радоваться мелочам, любишь людей и создаёшь атмосферу вокруг. С тобой всегда светло.',
+      code: ['V','A','V','B','A','A'] },
+    sayu:      { name: 'Саю',       emoji: '🍃', img: 'char_sayu.png',
+      desc: 'Саю — это хитрость и лень. Ты знаешь, как достичь цели минимальными усилиями, и не тратишь силы на лишнее. Умная лень — тоже талант.',
+      code: ['B','B','G','B','B','G'] },
+    dori:      { name: 'Дори',      emoji: '💰', img: 'char_dori.png',
+      desc: 'Дори — это хватка и обаяние. Ты знаешь цену всему и умеешь договариваться. Твоя предприимчивость — не жадность, а умение жить.',
+      code: ['G','V','G','V','G','V'] },
+    nilou:     { name: 'Нилу',      emoji: '💃', img: 'char_nilou.png',
+      desc: 'Нилу — это нежность и грация. Ты чувствуешь людей, любишь красоту и умеешь создать уют. Твоя доброта — как танец, лёгкая и настоящая.',
+      code: ['B','V','V','A','B','B'] },
+    kaveh:     { name: 'Кавех',     emoji: '🏛️', img: 'char_kaveh.png',
+      desc: 'Кавех — это идеалы и забота. Ты хочешь сделать мир красивее, помогаешь всем вокруг и забываешь про себя. Твоя щедрость — и сила, и слабость.',
+      code: ['G','V','B','A','G','B'] },
+    charlotte: { name: 'Шарлотта',  emoji: '📰', img: 'char_charlotte.png',
+      desc: 'Шарлотта — это любопытство и напор. Ты всегда ищешь правду, задаёшь неудобные вопросы и не боишься идти против течения. Твой энтузиазм — двигатель.',
+      code: ['A','G','A','B','A','G'] },
+    lyney:     { name: 'Лини',      emoji: '🎩', img: 'char_lyney.png',
+      desc: 'Лини — это иллюзия и обаяние. Ты умеешь быть загадочным, любишь внимание и знаешь, как произвести впечатление. С тобой всегда интересно.',
+      code: ['V','A','V','V','A','V'] },
+    ifa:       { name: 'Ифа',       emoji: '🐾', img: 'char_ifa.png',
+      desc: 'Ифа — это дружелюбие и простота. Ты легко находишь общий язык, любишь помогать и не любишь усложнять. С тобой спокойно и весело.',
+      code: ['V','B','A','A','A','G'] },
+    kachina:   { name: 'Качина',    emoji: '🌋', img: 'char_kachina.png',
+      desc: 'Качина — это упорство и доброта. Ты не сдаёшься, даже когда трудно, и всегда помогаешь близким. Твоя сила — в сердце, а не в мышцах.',
+      code: ['A','B','B','A','G','G'] },
+    yagoda:    { name: 'Ягода',     emoji: '🍬', img: 'char_yagoda.png',
+      desc: 'Ягода — это ум и аппетит. Ты любишь разбираться в сложном, не боишься задавать вопросы и обожаешь сладкое. Твоя уверенность скрывает сомнения — и это делает тебя настоящей.',
+      code: ['G','V','G','V','V','V'] },
+    mitya:     { name: 'Митя',      emoji: '🔬', img: 'char_mitya.png',
+      desc: 'Митя — это лёгкость и ум. Ты любишь жизнь, не зацикливаешься на проблемах и находишь радость в простом. С тобой легко и интересно.',
+      code: ['B','A','A','G','A','V'] }
+  };
+
+  const QUESTIONS = [
+    { text: 'Как ты обычно проводишь свободный вечер?',
+      options: [
+        { key: 'A', text: '🏃 Активно и шумно — бегаю, что-то делаю' },
+        { key: 'B', text: '🏠 Спокойно и уютно — дома, с чаем, в тишине' },
+        { key: 'V', text: '🎉 В компании друзей — болтаем, смеёмся, вкусно едим' },
+        { key: 'G', text: '📋 За полезным делом — доделываю то, что не успел(а)' }
+      ]},
+    { text: 'Что для тебя важнее всего в друге?',
+      options: [
+        { key: 'A', text: '🎢 Веселье и приключения — с ним не соскучишься' },
+        { key: 'B', text: '🛡️ Надёжность и поддержка — он всегда рядом' },
+        { key: 'V', text: '💚 Понимание и забота — он чувствует твоё настроение' },
+        { key: 'G', text: '🎯 Честность и прямота — говорит как есть, без масок' }
+      ]},
+    { text: 'Твой подход к работе или учёбе?',
+      options: [
+        { key: 'A', text: '🔥 Делаю с энтузиазмом — главное, чтобы нравилось' },
+        { key: 'B', text: '✏️ Делаю тщательно и ответственно — чтобы всё было идеально' },
+        { key: 'V', text: '🎨 Делаю, чтобы было интересно — ищу творческий подход' },
+        { key: 'G', text: '💰 Делаю, чтобы получить выгоду — время = деньги' }
+      ]},
+    { text: 'Как ты относишься к правилам?',
+      options: [
+        { key: 'A', text: '📏 Стараюсь следовать — так спокойнее' },
+        { key: 'B', text: '🎈 Иногда нарушаю, если это весело' },
+        { key: 'V', text: '🚀 Свои правила важнее — я сам(а) решаю' },
+        { key: 'G', text: '😎 Правила — это скучно — живу как хочу' }
+      ]},
+    { text: 'Что тебя больше всего радует?',
+      options: [
+        { key: 'A', text: '🌍 Новые впечатления — путешествия, события, движ' },
+        { key: 'B', text: '🛋️ Уют и покой — тишина, тепло, безопасность' },
+        { key: 'V', text: '🍰 Вкусная еда — особенно что-то необычное' },
+        { key: 'G', text: '🏆 Достижение цели — когда всё получается' }
+      ]},
+    { text: 'Твой стиль общения с людьми?',
+      options: [
+        { key: 'A', text: '📣 Громкий и энергичный — я заметный(ая)' },
+        { key: 'B', text: '🌸 Мягкий и вежливый — стараюсь не задеть' },
+        { key: 'V', text: '🎭 Загадочный и игривый — люблю интригу' },
+        { key: 'G', text: '💬 Прямой и простой — без лишних слов' }
+      ]}
   ];
 
   function getDayDate(index) {
@@ -734,21 +845,22 @@ function initAdvent() {
     if (state === 'missed') { showThoughtBubble('Этот день уже прошёл', cell); return; }
 
     if (day.dayNum === 11) {
-         if (day.dayNum === 12) {
-      if (!isOpenedToday(day.dayNum)) {
-        saveUserOpened(day.dayNum);
-        logEvent('window_open', { day: day.dayNum });
-        renderWindow(cell, index);
-      }
-      openTestModal();
-      return;
-    }
       if (!isOpenedToday(day.dayNum)) {
         saveUserOpened(day.dayNum);
         logEvent('window_open', { day: day.dayNum });
         renderWindow(cell, index);
       }
       openTAModal();
+      return;
+    }
+
+    if (day.dayNum === 12) {
+      if (!isOpenedToday(day.dayNum)) {
+        saveUserOpened(day.dayNum);
+        logEvent('window_open', { day: day.dayNum });
+        renderWindow(cell, index);
+      }
+      openTestModal();
       return;
     }
 
@@ -777,7 +889,7 @@ function initAdvent() {
   document.getElementById('shareModalClose').addEventListener('click', () => closeModal('shareModal'));
   document.getElementById('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal('modal'); });
   document.getElementById('shareModal').addEventListener('click', (e) => { if (e.target.id === 'shareModal') closeModal('shareModal'); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); } });
 
   /* ===================================================================
      TRUTH / ACTION (день 11)
@@ -939,105 +1051,8 @@ function initAdvent() {
       console.warn('Не удалось сохранить ответ:', e);
     }
   }
-   /* ===================================================================
-     ТЕСТ «С КЕМ БЫ ТЫ ПОДРУЖИЛСЯ» (день 12)
-     =================================================================== */
-  const CHARACTERS = {
-    amber:     { name: 'Эмбер',     emoji: '🔥', img: 'char_amber.png',
-      desc: 'Эмбер — это огонь и энергия. Ты всегда в движении, любишь приключения и не боишься рисковать. С тобой не соскучишься — но берегись, иногда ты слишком спешишь.',
-      code: ['A','A','A','B','A','A'] },
-    jean:      { name: 'Джин',      emoji: '⚔️', img: 'char_jean.png',
-      desc: 'Джин — это ответственность и надёжность. Ты всегда держишь слово, доводишь дела до конца и заботишься о других. Иногда забываешь про себя — но это и есть настоящая сила.',
-      code: ['A','B','B','A','G','B'] },
-    xiangling: { name: 'Сян Лин',   emoji: '🍲', img: 'char_xiangling.png',
-      desc: 'Сян Лин — это страсть и вкус. Ты обожаешь эксперименты, любишь вкусно поесть и делиться радостью с друзьями. Твой энтузиазм заразителен.',
-      code: ['V','A','A','B','V','A'] },
-    qiqi:      { name: 'Ци Ци',     emoji: '❄️', img: 'char_qiqi.png',
-      desc: 'Ци Ци — это тишина и покой. Ты ценишь уют, не любишь суету и находишь счастье в мелочах. Твоя доброта тихая, но настоящая.',
-      code: ['B','B','B','A','B','B'] },
-    xinyan:    { name: 'Синь Янь',  emoji: '🎸', img: 'char_xinyan.png',
-      desc: 'Синь Янь — это бунт и прямота. Ты не боишься быть собой, говоришь что думаешь и живёшь по своим правилам. С тобой честно и ярко.',
-      code: ['A','G','V','V','A','A'] },
-    yoimiya:   { name: 'Ёимия',     emoji: '🎆', img: 'char_yoimiya.png',
-      desc: 'Ёимия — это тепло и праздник. Ты умеешь радоваться мелочам, любишь людей и создаёшь атмосферу вокруг. С тобой всегда светло.',
-      code: ['V','A','V','B','A','A'] },
-    sayu:      { name: 'Саю',       emoji: '🍃', img: 'char_sayu.png',
-      desc: 'Саю — это хитрость и лень. Ты знаешь, как достичь цели минимальными усилиями, и не тратишь силы на лишнее. Умная лень — тоже талант.',
-      code: ['B','B','G','B','B','G'] },
-    dori:      { name: 'Дори',      emoji: '💰', img: 'char_dori.png',
-      desc: 'Дори — это хватка и обаяние. Ты знаешь цену всему и умеешь договариваться. Твоя предприимчивость — не жадность, а умение жить.',
-      code: ['G','V','G','V','G','V'] },
-    nilou:     { name: 'Нилу',      emoji: '💃', img: 'char_nilou.png',
-      desc: 'Нилу — это нежность и грация. Ты чувствуешь людей, любишь красоту и умеешь создать уют. Твоя доброта — как танец, лёгкая и настоящая.',
-      code: ['B','V','V','A','B','B'] },
-    kaveh:     { name: 'Кавех',     emoji: '🏛️', img: 'char_kaveh.png',
-      desc: 'Кавех — это идеалы и забота. Ты хочешь сделать мир красивее, помогаешь всем вокруг и забываешь про себя. Твоя щедрость — и сила, и слабость.',
-      code: ['G','V','B','A','G','B'] },
-    charlotte: { name: 'Шарлотта',  emoji: '📰', img: 'char_charlotte.png',
-      desc: 'Шарлотта — это любопытство и напор. Ты всегда ищешь правду, задаёшь неудобные вопросы и не боишься идти против течения. Твой энтузиазм — двигатель.',
-      code: ['A','G','A','B','A','G'] },
-    lyney:     { name: 'Лини',      emoji: '🎩', img: 'char_lyney.png',
-      desc: 'Лини — это иллюзия и обаяние. Ты умеешь быть загадочным, любишь внимание и знаешь, как произвести впечатление. С тобой всегда интересно.',
-      code: ['V','A','V','V','A','V'] },
-    ifa:       { name: 'Ифа',       emoji: '🐾', img: 'char_ifa.png',
-      desc: 'Ифа — это дружелюбие и простота. Ты легко находишь общий язык, любишь помогать и не любишь усложнять. С тобой спокойно и весело.',
-      code: ['V','B','A','A','A','G'] },
-    kachina:   { name: 'Качина',    emoji: '🌋', img: 'char_kachina.png',
-      desc: 'Качина — это упорство и доброта. Ты не сдаёшься, даже когда трудно, и всегда помогаешь близким. Твоя сила — в сердце, а не в мышцах.',
-      code: ['A','B','B','A','G','G'] },
-    yagoda:    { name: 'Ягода',     emoji: '🍬', img: 'char_yagoda.png',
-      desc: 'Ягода — это ум и аппетит. Ты любишь разбираться в сложном, не боишься задавать вопросы и обожаешь сладкое. Твоя уверенность скрывает сомнения — и это делает тебя настоящей.',
-      code: ['G','V','G','V','V','V'] },
-    mitya:     { name: 'Митя',      emoji: '🔬', img: 'char_mitya.png',
-      desc: 'Митя — это лёгкость и ум. Ты любишь жизнь, не зацикливаешься на проблемах и находишь радость в простом. С тобой легко и интересно.',
-      code: ['B','A','A','G','A','V'] }
-  };
 
-  const QUESTIONS = [
-    { text: 'Как ты обычно проводишь свободный вечер?',
-      options: [
-        { key: 'A', text: '🏃 Активно и шумно — бегаю, что-то делаю' },
-        { key: 'B', text: '🏠 Спокойно и уютно — дома, с чаем, в тишине' },
-        { key: 'V', text: '🎉 В компании друзей — болтаем, смеёмся, вкусно едим' },
-        { key: 'G', text: '📋 За полезным делом — доделываю то, что не успел(а)' }
-      ]},
-    { text: 'Что для тебя важнее всего в друге?',
-      options: [
-        { key: 'A', text: '🎢 Веселье и приключения — с ним не соскучишься' },
-        { key: 'B', text: '🛡️ Надёжность и поддержка — он всегда рядом' },
-        { key: 'V', text: '💚 Понимание и забота — он чувствует твоё настроение' },
-        { key: 'G', text: '🎯 Честность и прямота — говорит как есть, без масок' }
-      ]},
-    { text: 'Твой подход к работе или учёбе?',
-      options: [
-        { key: 'A', text: '🔥 Делаю с энтузиазмом — главное, чтобы нравилось' },
-        { key: 'B', text: '✏️ Делаю тщательно и ответственно — чтобы всё было идеально' },
-        { key: 'V', text: '🎨 Делаю, чтобы было интересно — ищу творческий подход' },
-        { key: 'G', text: '💰 Делаю, чтобы получить выгоду — время = деньги' }
-      ]},
-    { text: 'Как ты относишься к правилам?',
-      options: [
-        { key: 'A', text: '📏 Стараюсь следовать — так спокойнее' },
-        { key: 'B', text: '🎈 Иногда нарушаю, если это весело' },
-        { key: 'V', text: '🚀 Свои правила важнее — я сам(а) решаю' },
-        { key: 'G', text: '😎 Правила — это скучно — живу как хочу' }
-      ]},
-    { text: 'Что тебя больше всего радует?',
-      options: [
-        { key: 'A', text: '🌍 Новые впечатления — путешествия, события, движ' },
-        { key: 'B', text: '🛋️ Уют и покой — тишина, тепло, безопасность' },
-        { key: 'V', text: '🍰 Вкусная еда — особенно что-то необычное' },
-        { key: 'G', text: '🏆 Достижение цели — когда всё получается' }
-      ]},
-    { text: 'Твой стиль общения с людьми?',
-      options: [
-        { key: 'A', text: '📣 Громкий и энергичный — я заметный(ая)' },
-        { key: 'B', text: '🌸 Мягкий и вежливый — стараюсь не задеть' },
-        { key: 'V', text: '🎭 Загадочный и игривый — люблю интригу' },
-        { key: 'G', text: '💬 Прямой и простой — без лишних слов' }
-      ]}
-  ];
-   /* ===================================================================
+  /* ===================================================================
      ЛОГИКА ТЕСТА (день 12)
      =================================================================== */
   let testState = { step: 0, answers: [] };
@@ -1134,14 +1149,13 @@ function initAdvent() {
     const char = CHARACTERS[charId];
     const container = document.getElementById('testContent');
     const shareText = `Мой друг в Тейвате — ${char.name}! А ты с кем подружишься?`;
-    const shareUrl = SHARE_URL;
-    const tgShare = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
+    const tgShare = `https://t.me/share/url?url=${encodeURIComponent(SHARE_URL)}&text=${encodeURIComponent(shareText)}`;
 
     container.innerHTML = `
       <div class="test-result">
         <div class="test-result-label">ТВОЙ ДРУГ В ТЕЙВАТЕ</div>
         <div class="test-result-icon" id="testResultIcon">
-          <img src="${char.img}" alt="" onerror="this.parentNode.innerHTML = '<span style=\\'font-size:5rem;\\'>${char.emoji}</span>';">
+          <img src="${escapeHtml(char.img)}" alt="" id="testResultImg">
         </div>
         <div class="test-result-name">${escapeHtml(char.name)}</div>
         <div class="test-result-desc">${escapeHtml(char.desc)}</div>
@@ -1152,6 +1166,17 @@ function initAdvent() {
         <p class="test-tomorrow">Возвращайся завтра — откроется новое окошко 🎁</p>
       </div>
     `;
+
+    // Если картинка не загрузится — заменяем на эмодзи
+    const resultImg = document.getElementById('testResultImg');
+    if (resultImg) {
+      resultImg.addEventListener('error', function() {
+        const parent = this.parentNode;
+        if (parent) {
+          parent.innerHTML = `<span style="font-size:5rem;">${char.emoji}</span>`;
+        }
+      });
+    }
 
     const shareBtn = document.getElementById('testShareBtn');
     if (shareBtn) {
@@ -1266,6 +1291,7 @@ function renderAdmin() {
       <button class="admin-refresh-btn" onclick="window.__refreshAnswers()">🔄 Обновить ответы</button>
       <div id="answersList"><p style="color:#7a9bc0;">Загрузка...</p></div>
     </div>
+
     <div class="admin-section">
       <h2>🧪 Результаты теста «С кем бы ты подружился» (день 12)</h2>
       <button class="admin-refresh-btn" onclick="window.__refreshTestResults()">🔄 Обновить тест</button>
@@ -1315,6 +1341,7 @@ function renderAdmin() {
   loadAnswers();
   loadTestResults();
   loadFirebaseUsers();
+}
 
 async function loadAnswers() {
   const container = document.getElementById('answersList');
@@ -1378,6 +1405,7 @@ async function loadAnswers() {
 
   container.innerHTML = summary + cards;
 }
+
 async function loadTestResults() {
   const container = document.getElementById('testResultsList');
   if (!container) return;
@@ -1410,7 +1438,6 @@ async function loadTestResults() {
 
   raw.sort((a, b) => (b.ts || 0) - (a.ts || 0));
 
-  // Сводка по персонажам
   const counts = {};
   raw.forEach(r => { if (r.charName) counts[r.charName] = (counts[r.charName] || 0) + 1; });
   const sortedCounts = Object.entries(counts).sort((a, b) => b[1] - a[1]);
@@ -1440,6 +1467,7 @@ async function loadTestResults() {
 
   container.innerHTML = summary + cards;
 }
+
 async function loadFirebaseUsers() {
   const container = document.getElementById('firebaseUsersList');
   if (!container) return;
@@ -1589,18 +1617,8 @@ console.log('Telegram Mini App:', !!(tg && tg.initData));
 console.log('USER UID:', userUid || '(не определён)');
 console.log('Firebase events:', ANALYTICS_URL || '(не настроен)');
 console.log('Firebase answers:', ANSWERS_URL || '(не настроен)');
+console.log('Firebase test:', TEST_RESULTS_URL || '(не настроен)');
 console.log('Админка: добавь ?admin=' + ADMIN_SECRET + ' к URL');
-  <div class="modal" id="testModal">
-    <div class="modal-content test-modal-content">
-      <img src="advent_day12.jpg" alt="" class="ta-atmosphere" onerror="this.style.display='none'">
-      <button class="modal-close" id="testModalClose" style="top: 6px; right: 12px;">×</button>
-      <div class="test-top-pad">
-        <div class="modal-day">12 ДЕКАБРЯ</div>
-        <h2 class="modal-title">С КЕМ БЫ ТЫ ПОДРУЖИЛСЯ В ТЕЙВАТЕ</h2>
-        <div id="testContent"></div>
-      </div>
-    </div>
-  </div>
 </script>
 </body>
 </html>
