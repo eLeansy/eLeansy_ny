@@ -854,6 +854,36 @@
   .day20-diploma-text { color: #c0e4ff; font-size: 0.85rem; margin-bottom: 10px; font-style: italic; }
   .day20-diploma-icon { font-size: 2.5rem; margin-top: 6px; }
 
+  /* ===== DAY 21 MODAL ===== */
+  .day21-modal-content { max-width: 520px; padding-top: 0; }
+  .day21-top-pad { padding-top: 30px; }
+  .day21-intro { color: #c0e4ff; font-size: 0.92rem; line-height: 1.55; margin-bottom: 12px; text-align: center; }
+  .day21-warning {
+    background: rgba(255,180,0,0.12);
+    border: 1px solid rgba(255,180,0,0.5);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    color: #ffd700;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    text-align: left;
+  }
+  .day21-warning b { color: #ffb000; }
+  .day21-char-counter { text-align: right; color: #7a9bc0; font-size: 0.78rem; margin-top: -8px; margin-bottom: 12px; }
+  .day21-success {
+    background: rgba(77,255,136,0.12);
+    border: 1px solid rgba(77,255,136,0.5);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 14px 0;
+    color: #4dff88;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: center;
+    word-break: break-word;
+  }
+ 
   @media (max-width: 768px) {
     .day20-table { padding: 8px; gap: 5px; }
     .day20-slot-emoji { font-size: 1.4rem; }
@@ -1160,6 +1190,18 @@
       </div>
     </div>
   </div>
+
+   <div class="modal" id="day21Modal">
+    <div class="modal-content day21-modal-content">
+      <img src="advent_day21.jpg" alt="" class="ta-atmosphere" onerror="this.style.display='none'">
+      <button class="modal-close" id="day21ModalClose" style="top: 6px; right: 12px;">×</button>
+      <div class="day21-top-pad">
+        <div class="modal-day">21 ДЕКАБРЯ</div>
+        <h2 class="modal-title">ВЛИЯНИЕ НА КОНТЕНТ</h2>
+        <div id="day21Content"></div>
+      </div>
+    </div>
+  </div>
  
 <script>
 /* =====================================================================
@@ -1177,6 +1219,7 @@ const ANALYTICS_URL  = FB_BASE + '/events.json';
 const ANSWERS_URL    = FB_BASE + '/answers.json';
 const TEST_RESULTS_URL = FB_BASE + '/test_results.json';
 const TICKETS_URL    = FB_BASE + '/tickets';
+const IDEAS_URL      = FB_BASE + '/ideas.json';
 
 /* =====================================================================
    TELEGRAM MINI APP
@@ -1582,6 +1625,7 @@ function initAdvent() {
     if (day.dayNum === 18) { openPaimonComplimentModal(); return; }
     if (day.dayNum === 19) { openGiftAdviceModal(); return; }
     if (day.dayNum === 20) { openDay20Modal(); return; }
+    if (day.dayNum === 21) { openDay21Modal(); return; }
 
     openModal(index);
   }
@@ -1601,7 +1645,7 @@ function initAdvent() {
   document.getElementById('shareModalClose').addEventListener('click', () => closeModal('shareModal'));
   document.getElementById('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal('modal'); });
   document.getElementById('shareModal').addEventListener('click', (e) => { if (e.target.id === 'shareModal') closeModal('shareModal'); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); closeModal('memeModal'); closeModal('wallpaperModal'); closeModal('matryoshkaModal'); closeModal('paimonComplimentModal'); closeModal('giftAdviceModal'); closeModal('day20Modal'); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); closeModal('memeModal'); closeModal('wallpaperModal'); closeModal('matryoshkaModal'); closeModal('paimonComplimentModal'); closeModal('giftAdviceModal'); closeModal('day20Modal'); closeModal('day21Modal'); } });
 
   /* ===================================================================
      TRUTH / ACTION (день 11)
@@ -2874,6 +2918,122 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMod
   document.getElementById('day20ModalClose').addEventListener('click', () => closeModal('day20Modal'));
   document.getElementById('day20Modal').addEventListener('click', (e) => { if (e.target.id === 'day20Modal') closeModal('day20Modal'); });
 
+   /* ===================================================================
+     ДЕНЬ 21 — ВЛИЯНИЕ НА КОНТЕНТ (свободная идея)
+     =================================================================== */
+  const DAY21_MAX_CHARS = 300;
+
+  function getDay21Idea() {
+    try {
+      const raw = localStorage.getItem('eleansy_day21_' + userUid);
+      return raw ? JSON.parse(raw) : null;
+    } catch { return null; }
+  }
+  function saveDay21Idea(text) {
+    try {
+      localStorage.setItem('eleansy_day21_' + userUid, JSON.stringify({ text, ts: Date.now() }));
+    } catch {}
+  }
+
+  function openDay21Modal() {
+    const container = document.getElementById('day21Content');
+    const existing = getDay21Idea();
+
+    // Уже предложил — показываем сохранённую идею
+    if (existing && existing.text) {
+      container.innerHTML = `
+        <p class="day21-intro">Ты уже повлиял(а) на контент eLeansy! 💜</p>
+        <div class="day21-success">✅ Твоя идея: «${escapeHtml(existing.text)}»</div>
+        <p style="color:#c0e4ff;font-size:0.9rem;line-height:1.55;margin:14px 0 10px;text-align:center;">
+          eLeansy прочитает все идеи. Если твоя — реализуется, ты увидишь её в следующем контенте!
+        </p>
+        <a href="${CHANNEL_URL}" target="_blank" rel="noopener" class="ta-channel-btn">
+          <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          📤 Открыть чат канала
+        </a>
+        <p class="test-tomorrow">Возвращайся завтра — откроется новое окошко 🎁</p>
+      `;
+      document.getElementById('day21Modal').classList.add('show');
+      return;
+    }
+
+    // Первый раз — форма
+    container.innerHTML = `
+      <p class="day21-intro">Сегодня ты можешь повлиять на контент eLeansy!<br>Предложи идею для поста, видео, картинки, обложки — чего угодно 💡</p>
+
+      <div class="day21-warning">
+        ⚠️ <b>Важно:</b> реализовано будет только то, что реально можно сделать. Бред, спам и оскорбления — не в счёт. eLeansy прочитает все идеи, но выберет достойные.
+      </div>
+
+      <textarea class="ta-textarea" id="day21Text" maxlength="${DAY21_MAX_CHARS}" placeholder="Например: снять Shorts про топ-5 странных блюд Геншина..."></textarea>
+      <div class="day21-char-counter"><span id="day21Count">0</span>/${DAY21_MAX_CHARS}</div>
+      <button class="ta-send-btn" id="day21SendBtn" disabled>📤 Отправить идею</button>
+      <p class="modal-hint" style="text-align:center;">Одна идея на игрока. Выбирай с умом 💜</p>
+    `;
+
+    const ta = document.getElementById('day21Text');
+    const btn = document.getElementById('day21SendBtn');
+    const count = document.getElementById('day21Count');
+
+    ta.addEventListener('input', () => {
+      count.textContent = ta.value.length;
+      btn.disabled = ta.value.trim().length < 5;
+    });
+
+    btn.addEventListener('click', async () => {
+      const text = ta.value.trim();
+      if (text.length < 5) return;
+      btn.disabled = true;
+      btn.textContent = '⏳ Отправка...';
+
+      await saveIdea(text);
+      saveDay21Idea(text);
+
+      container.innerHTML = `
+        <div class="day21-success">✅ Спасибо! Твоя идея сохранена.</div>
+        <div class="day21-success" style="color:#c0e4ff;border-color:rgba(150,200,255,0.3);background:rgba(74,144,217,0.1);">
+          «${escapeHtml(text)}»
+        </div>
+        <p style="color:#c0e4ff;font-size:0.9rem;line-height:1.55;margin:14px 0 10px;text-align:center;">
+          eLeansy прочитает все идеи. Если твоя — реализуется, ты увидишь её в следующем контенте!
+        </p>
+        <a href="${CHANNEL_URL}" target="_blank" rel="noopener" class="ta-channel-btn">
+          <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          📤 Открыть чат канала
+        </a>
+        <p class="test-tomorrow">Возвращайся завтра — откроется новое окошко 🎁</p>
+      `;
+    });
+
+    document.getElementById('day21Modal').classList.add('show');
+  }
+
+  async function saveIdea(text) {
+    const data = {
+      ts: Date.now(),
+      uid: userUid,
+      username: userUsername,
+      name: userName,
+      day: 21,
+      idea: text
+    };
+    logEvent('day21_idea', { day: 21 });
+    if (!IDEAS_URL) return;
+    try {
+      await fetch(IDEAS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+        keepalive: true
+      });
+    } catch (e) {
+      console.warn('Не удалось сохранить идею:', e);
+    }
+  }
+
+  document.getElementById('day21ModalClose').addEventListener('click', () => closeModal('day21Modal'));
+  document.getElementById('day21Modal').addEventListener('click', (e) => { if (e.target.id === 'day21Modal') closeModal('day21Modal'); });
+
  
   /* ===================================================================
      ПЕРСОНАЖИ
@@ -2990,6 +3150,12 @@ function renderAdmin() {
       <h2>🎫 Розыгрыш Билета №2 (день 20)</h2>
       <div id="ticket20Box"><p style="color:#7a9bc0;">Загрузка...</p></div>
     </div>
+    
+    <div class="admin-section">
+      <h2>💡 Идеи игроков (день 21)</h2>
+      <button class="admin-refresh-btn" onclick="window.__refreshIdeas()">🔄 Обновить идеи</button>
+      <div id="ideasList"><p style="color:#7a9bc0;">Загрузка...</p></div>
+    </div>
 
     <div class="admin-section">
       <h2>🌐 Все пользователи из Firebase</h2>
@@ -3033,11 +3199,13 @@ function renderAdmin() {
   window.__loadTicket = (d) => loadTicketForDay(d);
   window.__drawTicket = (d, f) => drawTicketForDay(d, f);
   window.__copyTicketPost = (d) => copyTicketPost(d);
+  window.__refreshIdeas = loadIdeas;
 
   loadAnswers();
   loadTestResults();
   loadTicketForDay(13);
   loadTicketForDay(20);
+  loadIdeas();
   loadFirebaseUsers();
 }
 
@@ -3166,6 +3334,58 @@ async function loadTestResults() {
   container.innerHTML = summary + cards;
 }
 
+async function loadIdeas() {
+  const container = document.getElementById('ideasList');
+  if (!container) return;
+  container.innerHTML = '<p style="color:#7a9bc0;">Загрузка идей...</p>';
+
+  if (!IDEAS_URL) {
+    container.innerHTML = '<p style="color:#ff8080;">⚠️ IDEAS_URL не настроен.</p>';
+    return;
+  }
+
+  let raw = [];
+  try {
+    const res = await fetch(IDEAS_URL, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (data) {
+      for (const [key, val] of Object.entries(data)) {
+        if (val && typeof val === 'object') raw.push({ _key: key, ...val });
+      }
+    }
+  } catch (e) {
+    container.innerHTML = `<p style="color:#ff8080;">⚠️ Не удалось загрузить идеи: ${escapeHtml(e.message || e)}</p>`;
+    return;
+  }
+
+  if (!raw.length) {
+    container.innerHTML = '<p style="color:#7a9bc0;">Пока никто не предложил идею. Как только игроки начнут — появятся здесь.</p>';
+    return;
+  }
+
+  raw.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+
+  const summary = `
+    <p style="color:#c0e4ff;margin-bottom:14px;line-height:1.7;">
+      💡 Всего идей: <b style="color:#ffd700;">${raw.length}</b>
+    </p>
+  `;
+
+  const cards = raw.map(a => {
+    const ts = a.ts ? new Date(a.ts).toLocaleString('ru-RU') : '—';
+    const who = a.username ? '@' + a.username : (a.name || a.uid || '—');
+    return `
+      <div class="admin-answer">
+        <div class="ans-meta">${escapeHtml(who)} · <small>${escapeHtml(ts)}</small></div>
+        <div class="ans-a">${escapeHtml(a.idea || '')}</div>
+      </div>
+    `;
+  }).join('');
+
+  container.innerHTML = summary + cards;
+}
+ 
 /* =====================================================================
    БИЛЕТ №1 (день 13) — РОЗЫГРЫШ
    ===================================================================== */
