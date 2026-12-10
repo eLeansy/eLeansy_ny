@@ -589,6 +589,86 @@
     line-height: 1.6;
     padding: 20px;
   }
+
+   /* ===== PAIMON COMPLIMENT MODAL (день 18) ===== */
+  .paimon-compliment-modal-content { max-width: 520px; padding-top: 0; }
+  .paimon-compliment-top-pad { padding-top: 30px; }
+  .paimon-compliment-card {
+    text-align: center;
+    padding: 20px 10px;
+    margin: 10px 0;
+  }
+  .paimon-avatar {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, rgba(100,180,255,0.15), transparent 70%);
+    border-radius: 50%;
+    overflow: hidden;
+    animation: paimonFloat 3s ease-in-out infinite;
+  }
+  .paimon-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 20px rgba(150,220,255,0.6));
+  }
+  .paimon-avatar-emoji {
+    font-size: 6rem;
+    filter: drop-shadow(0 0 20px rgba(150,220,255,0.6));
+  }
+  @keyframes paimonFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .paimon-speech {
+    position: relative;
+    background: rgba(255,255,255,0.97);
+    color: #2a4a6f;
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.45;
+    padding: 18px 22px;
+    border-radius: 20px;
+    margin: 0 auto 16px;
+    max-width: 400px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.35);
+    animation: fadeIn 0.4s ease;
+  }
+  .paimon-speech::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-bottom: 12px solid rgba(255,255,255,0.97);
+  }
+  .paimon-speech::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    right: 30px;
+    width: 14px;
+    height: 14px;
+    background: rgba(255,255,255,0.97);
+    border-radius: 50%;
+  }
+  .paimon-author {
+    color: #a0d8ff;
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    margin-top: 8px;
+    opacity: 0.85;
+  }
  
   .fallback-screen { position: fixed; inset: 0; z-index: 9000;
     background: radial-gradient(ellipse at top, #1a3a5f 0%, #0a1a2f 100%);
@@ -852,6 +932,18 @@
       </div>
     </div>
   </div>
+
+  <div class="modal" id="paimonComplimentModal">
+    <div class="modal-content paimon-compliment-modal-content">
+      <img src="advent_day18.jpg" alt="" class="ta-atmosphere" onerror="this.style.display='none'">
+      <button class="modal-close" id="paimonComplimentModalClose" style="top: 6px; right: 12px;">×</button>
+      <div class="paimon-compliment-top-pad">
+        <div class="modal-day">18 ДЕКАБРЯ</div>
+        <h2 class="modal-title">КОМПЛИМЕНТ ОТ ПАЙМОН</h2>
+        <div id="paimonComplimentContent"></div>
+      </div>
+    </div>
+  </div>
  
 <script>
 /* =====================================================================
@@ -862,7 +954,8 @@ const START_DATE     = new Date(2026, 11, 11);
 const BOT_USERNAME   = 'eLeansy_ny2026_bot';
 const CHANNEL_URL    = 'https://t.me/eLeansytg';
 const STICKER_PACK_URL = 'https://t.me/addstickers/ELeansyAdvent';
-const ADMIN_SECRET   = 'eleansy_admin_2026';
+const ADMIN_PARAM    = 'x9k2';
+const ADMIN_SECRET   = 'z3m7q_r8t4';
 const FB_BASE        = 'https://eleansy-advent-default-rtdb.europe-west1.firebasedatabase.app';
 const ANALYTICS_URL  = FB_BASE + '/events.json';
 const ANSWERS_URL    = FB_BASE + '/answers.json';
@@ -935,7 +1028,7 @@ if (userUid) {
   if (userName)     localStorage.setItem('eleansy_name', userName);
 }
 
-const isAdmin = urlParams.get('admin') === ADMIN_SECRET;
+const isAdmin = urlParams.get(ADMIN_PARAM) === ADMIN_SECRET;
 
 /* =====================================================================
    ЛОГИРОВАНИЕ
@@ -1270,6 +1363,7 @@ function initAdvent() {
     if (day.dayNum === 15) { openMemeModal(); return; }
     if (day.dayNum === 16) { openWallpaperModal(); return; }
     if (day.dayNum === 17) { openMatryoshkaModal(); return; }
+    if (day.dayNum === 18) { openPaimonComplimentModal(); return; }
 
     openModal(index);
   }
@@ -1289,7 +1383,7 @@ function initAdvent() {
   document.getElementById('shareModalClose').addEventListener('click', () => closeModal('shareModal'));
   document.getElementById('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal('modal'); });
   document.getElementById('shareModal').addEventListener('click', (e) => { if (e.target.id === 'shareModal') closeModal('shareModal'); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); closeModal('memeModal'); closeModal('wallpaperModal'); closeModal('matryoshkaModal'); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); closeModal('memeModal'); closeModal('wallpaperModal'); closeModal('matryoshkaModal'); closeModal('paimonComplimentModal'); } });
 
   /* ===================================================================
      TRUTH / ACTION (день 11)
@@ -2267,6 +2361,86 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMod
 
   document.getElementById('matryoshkaModalClose').addEventListener('click', () => closeModal('matryoshkaModal'));
   document.getElementById('matryoshkaModal').addEventListener('click', (e) => { if (e.target.id === 'matryoshkaModal') closeModal('matryoshkaModal'); });
+
+   /* ===================================================================
+     ДЕНЬ 18 — КОМПЛИМЕНТ ОТ ПАЙМОН
+     =================================================================== */
+  const PAIMON_COMPLIMENTS = [
+    'Паймон считает, что ты сегодня выглядишь особенно сияюще! ✨',
+    'Паймон уверена: у тебя самое доброе сердце в Тейвате (после Паймон, конечно) 💜',
+    'Паймон говорит: ты справишься со всем, что сегодня случится! 💪',
+    'Паймон заметила: у тебя отличный вкус — ты же выбрал(а) этот адвент! 🎁',
+    'Паймон хочет сказать: ты делаешь этот мир чуточку теплее 🌟',
+    'Паймон верит: твои крутки сегодня будут золотыми! 🍀',
+    'Паймон думает, что ты — настоящее сокровище Тейвата (и не только) 💎',
+    'Паймон шепчет: не забывай отдыхать, ты заслужил(а) ⛄',
+    'Паймон считает: с тобой любой день становится праздником 🎉',
+    'Паймон говорит: ты умница, и Паймон это точно знает! 🧠',
+    'Паймон уверена: в новом году тебя ждёт много хорошего 🌈',
+    'Паймон хочет обнять тебя (мысленно, она же летает) 🤗',
+    'Паймон напоминает: ты важен(на) для своих близких 💝',
+    'Паймон говорит: продолжай быть собой — это твоя суперсила! 💫',
+    'Паймон шепчет: сегодня твой день, не забывай об этом ☀️'
+  ];
+
+  function openPaimonComplimentModal() {
+    const container = document.getElementById('paimonComplimentContent');
+    let lastIdx = -1;
+
+    function pickCompliment() {
+      if (PAIMON_COMPLIMENTS.length === 1) return { idx: 0, text: PAIMON_COMPLIMENTS[0] };
+      let idx;
+      do { idx = Math.floor(Math.random() * PAIMON_COMPLIMENTS.length); }
+      while (idx === lastIdx);
+      return { idx, text: PAIMON_COMPLIMENTS[idx] };
+    }
+
+    function render() {
+      const picked = pickCompliment();
+      lastIdx = picked.idx;
+
+      container.innerHTML = `
+        <div class="paimon-compliment-card">
+          <div class="paimon-avatar" id="paimonAvatar">
+            <img src="paimon.png" alt="Паймон" id="paimonComplimentImg">
+          </div>
+          <div class="paimon-speech" id="paimonSpeech">${escapeHtml(picked.text)}</div>
+          <p class="paimon-author">— ПАЙМОН</p>
+        </div>
+
+        <button class="ta-send-btn" id="paimonAnotherBtn" style="margin-top:6px;">
+          🎲 Ещё комплимент
+        </button>
+        <a href="${CHANNEL_URL}" target="_blank" rel="noopener" class="ta-channel-btn">
+          <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          📤 Поделиться в канале
+        </a>
+        <p class="test-tomorrow">Возвращайся завтра — откроется новое окошко 🎁</p>
+      `;
+
+      // Если paimon.png нет — показываем эмодзи
+      const avatarImg = document.getElementById('paimonComplimentImg');
+      if (avatarImg) {
+        avatarImg.addEventListener('error', function() {
+          const parent = this.parentNode;
+          if (parent) {
+            parent.innerHTML = '<span class="paimon-avatar-emoji">💫</span>';
+          }
+        });
+      }
+
+      document.getElementById('paimonAnotherBtn').addEventListener('click', () => {
+        logEvent('paimon_compliment_next', { day: 18 });
+        render();
+      });
+    }
+
+    render();
+    document.getElementById('paimonComplimentModal').classList.add('show');
+  }
+
+  document.getElementById('paimonComplimentModalClose').addEventListener('click', () => closeModal('paimonComplimentModal'));
+  document.getElementById('paimonComplimentModal').addEventListener('click', (e) => { if (e.target.id === 'paimonComplimentModal') closeModal('paimonComplimentModal'); });
 
  
   /* ===================================================================
