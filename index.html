@@ -11,14 +11,14 @@
   html, body {
     width: 100%;
     height: 100%;
-    overflow: hidden;                 /* на десктопе ничего не скроллится */
+    overflow: hidden;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: #fff;
     background: #0a1a2f;
   }
 
   /* ============================================================
-     ФОН (картинка подставится, если положишь bg.jpg в корень)
+     ФОН
      ============================================================ */
   .bg {
     position: fixed;
@@ -37,13 +37,13 @@
       radial-gradient(ellipse 70% 50% at 50% 0%, rgba(100,180,255,0.25), transparent 70%),
       radial-gradient(ellipse 60% 45% at 15% 100%, rgba(150,90,220,0.22), transparent 70%),
       linear-gradient(180deg, #0a1a2f 0%, #152b50 40%, #1a3a5f 70%, #0d2040 100%),
-      url('bg.jpg');
+      url('domik_desktop.jpg');
   }
   .bg-mobile {
     background-image:
       radial-gradient(ellipse 70% 50% at 50% 0%, rgba(100,180,255,0.25), transparent 70%),
       linear-gradient(180deg, #0a1a2f 0%, #152b50 40%, #1a3a5f 70%, #0d2040 100%),
-      url('bg_mobile.jpg');
+      url('domik_mobile.jpg');
     display: none;
   }
   .bg::after {
@@ -59,7 +59,7 @@
   }
 
   /* ============================================================
-     БАЗОВАЯ FLEX-КОЛОНКА: шапка → окошки → подвал
+     БАЗОВАЯ FLEX-КОЛОНКА
      ============================================================ */
   body {
     display: flex;
@@ -89,7 +89,7 @@
   }
 
   /* ============================================================
-     ШАПКА — flex-ребёнок, масштабируется по vh и vw
+     ШАПКА
      ============================================================ */
   .site-header {
     flex-shrink: 0;
@@ -127,7 +127,7 @@
   }
 
   /* ============================================================
-     ПЕРСОНАЖИ — по-прежнему fixed, сбоку
+     ПЕРСОНАЖИ
      ============================================================ */
   .char-slot {
     position: fixed;
@@ -161,11 +161,11 @@
   }
 
   /* ============================================================
-     СЕТКА ОКОШЕК — центр, ограничена и по ширине, и по высоте
+     СЕТКА ОКОШЕК
      ============================================================ */
   .windows-grid {
-    margin: auto;                                     /* центрируем в оставшемся месте */
-    width: min(760px, 72vw, 75vh);                    /* ← ключевая строка */
+    margin: auto;
+    width: min(760px, 72vw, 75vh);
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: clamp(6px, 1.4vh, 14px);
@@ -190,8 +190,6 @@
     filter: drop-shadow(0 4px 8px rgba(0,0,0,0.55));
     transition: filter 0.25s ease, opacity 0.25s ease;
   }
-
-  /* Цифры — масштабируются по размеру САМОЙ сетки (cqw) */
   .window .num {
     position: absolute;
     font-family: 'Bebas Neue', Impact, sans-serif;
@@ -211,7 +209,6 @@
     transition: opacity 0.2s ease;
     transform: translateY(2px);
   }
-
   .window.available:hover {
     transform: scale(1.1);
     filter: drop-shadow(0 0 20px rgba(255,215,0,0.9));
@@ -219,17 +216,15 @@
   }
   .window.opened .num { display: none; }
   .window.opened img { filter: drop-shadow(0 0 20px rgba(255,215,0,0.9)); }
-
   .window.locked { cursor: not-allowed; }
   .window.locked img { opacity: 0.6; filter: grayscale(0.4) drop-shadow(0 4px 8px rgba(0,0,0,0.5)); }
   .window.locked .num { color: #c0b080; -webkit-text-stroke: 1.2px #1a1a1a; }
-
   .window.missed { cursor: not-allowed; }
   .window.missed img { opacity: 0.35; filter: grayscale(0.7) drop-shadow(0 4px 8px rgba(0,0,0,0.35)); }
   .window.missed .num { color: #8a9ab8; -webkit-text-stroke: 1.2px #0a1a2f; opacity: 0.7; }
 
   /* ============================================================
-     НИЖНЯЯ ПАНЕЛЬ — flex-ребёнок, центрируется через align-self
+     НИЖНЯЯ ПАНЕЛЬ (десктоп)
      ============================================================ */
   .bottom-bar {
     flex-shrink: 0;
@@ -369,7 +364,7 @@
   .copy-btn.copied { background: linear-gradient(135deg, #4dff88, #2a8f4a); color: #0a1a2f; }
 
   /* ============================================================
-     МОБИЛЬНАЯ ВЕРСИЯ — снова обычный поток со скроллом
+     МОБИЛЬНАЯ ВЕРСИЯ
      ============================================================ */
   @media (max-width: 768px) {
     html, body { height: auto; overflow: visible; overflow-x: hidden; }
@@ -380,16 +375,31 @@
     .windows-grid {
       width: 92vw;
       max-width: 480px;
-      margin: 24px auto 40vh;
+      margin: 24px auto 110px;   /* отступ снизу под панель соцсетей */
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
     }
 
-    .bottom-bar { display: none; }
+    /* ✅ Персонажи скрыты на мобилке */
+    .char-slot { display: none; }
 
-    .char-slot.left  .character img { height: min(30vh, 40vw); }
-    .char-slot.right { bottom: 8vh; }
-    .char-slot.right .character img { height: min(16vh, 22vw); }
+    /* ✅ Панель «Поделиться» + соцсети — показываем, фиксируем внизу */
+    .bottom-bar {
+      display: flex;
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      margin: 0;
+      padding: 6px 10px;
+      gap: 8px;
+      max-width: 95vw;
+      z-index: 100;
+    }
+    .share-btn { padding: 8px 16px; font-size: 0.82rem; }
+    .socials { gap: 6px; }
+    .socials a { width: 34px; height: 34px; }
+    .socials a svg { width: 17px; height: 17px; }
 
     .thought-bubble { font-size: 0.95rem; padding: 10px 16px; max-width: 200px; }
     .window .num { -webkit-text-stroke: 1px #0a1a2f; }
