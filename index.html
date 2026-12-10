@@ -702,6 +702,165 @@
     margin-top: 10px;
     text-align: center;
   }
+
+  /* ===== DAY 20 MODAL ===== */
+  .day20-modal-content { max-width: 540px; padding-top: 0; }
+  .day20-top-pad { padding-top: 30px; }
+  .day20-intro { color: #c0e4ff; font-size: 0.92rem; line-height: 1.55; margin-bottom: 16px; text-align: center; }
+  .day20-table {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+    padding: 12px;
+    background: rgba(10,26,47,0.7);
+    border: 2px dashed rgba(255,215,0,0.4);
+    border-radius: 12px;
+  }
+  .day20-slot {
+    aspect-ratio: 1/1.2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10,26,47,0.5);
+    border: 1px solid rgba(150,200,255,0.2);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .day20-slot.filled {
+    background: rgba(74,144,217,0.2);
+    border-color: #6ab0ff;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .day20-slot.filled:hover { background: rgba(255,100,100,0.2); border-color: #ff8080; }
+  .day20-slot-emoji { font-size: 1.8rem; line-height: 1; margin-bottom: 4px; }
+  .day20-slot-name { font-size: 0.6rem; color: #c0e4ff; text-align: center; padding: 0 2px; line-height: 1.1; }
+  .day20-slot-plus { font-size: 1.5rem; color: rgba(150,200,255,0.3); }
+  .day20-subtitle { font-family: 'Bebas Neue', Impact, sans-serif; color: #a0d8ff; letter-spacing: 2px; margin-bottom: 10px; font-size: 0.95rem; }
+  .day20-dishes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .day20-dish {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(150,200,255,0.3);
+    background: rgba(10,26,47,0.7);
+    color: #e0f0ff;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+    font-family: inherit;
+    position: relative;
+  }
+  .day20-dish:hover:not(.selected):not(:disabled) {
+    background: rgba(74,144,217,0.3);
+    border-color: #6ab0ff;
+    transform: translateY(-1px);
+    z-index: 10;
+  }
+  .day20-dish.selected, .day20-dish:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    background: rgba(10,26,47,0.4);
+  }
+  .day20-dish-emoji { font-size: 1.5rem; flex-shrink: 0; }
+  .day20-dish-name { color: #c0e4ff; font-size: 0.8rem; line-height: 1.2; }
+  .day20-dish[title]:hover::after {
+    content: attr(title);
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% + 6px);
+    background: rgba(10,26,47,0.97);
+    color: #e0f0ff;
+    font-size: 0.75rem;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(150,200,255,0.4);
+    white-space: normal;
+    line-height: 1.3;
+    z-index: 100;
+    pointer-events: none;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.6);
+  }
+  .day20-hint { text-align: center; color: #7a9bc0; font-size: 0.85rem; margin-top: 12px; font-style: italic; }
+  .day20-result { margin: 16px 0; text-align: center; }
+  .day20-paimon-wrapper { text-align: center; margin-bottom: 12px; }
+  .day20-paimon-img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    margin: 0 auto;
+    display: block;
+    animation: paimonFloat 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(150,220,255,0.5));
+  }
+  .day20-paimon-fallback { font-size: 5rem; text-align: center; }
+  .day20-paimon-text {
+    background: rgba(255,255,255,0.97);
+    color: #2a4a6f;
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: 1.15rem;
+    line-height: 1.45;
+    padding: 18px 22px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.35);
+  }
+  .day20-diploma {
+    background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(74,144,217,0.1));
+    border: 3px double #ffd700;
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin: 16px auto;
+    max-width: 380px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(255,215,0,0.3);
+  }
+  .day20-diploma-stars { font-size: 1.2rem; letter-spacing: 6px; margin-bottom: 6px; }
+  .day20-diploma-title {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 2rem;
+    color: #ffd700;
+    letter-spacing: 4px;
+    margin-bottom: 4px;
+    text-shadow: 0 0 20px rgba(255,215,0,0.6);
+  }
+  .day20-diploma-subtitle {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 0.95rem;
+    color: #a0d8ff;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+  }
+  .day20-diploma-name {
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(255,215,0,0.3);
+    padding-bottom: 6px;
+    display: inline-block;
+    min-width: 160px;
+  }
+  .day20-diploma-text { color: #c0e4ff; font-size: 0.85rem; margin-bottom: 10px; font-style: italic; }
+  .day20-diploma-icon { font-size: 2.5rem; margin-top: 6px; }
+
+  @media (max-width: 768px) {
+    .day20-table { padding: 8px; gap: 5px; }
+    .day20-slot-emoji { font-size: 1.4rem; }
+    .day20-slot-name { font-size: 0.5rem; }
+    .day20-diploma { padding: 16px; }
+    .day20-diploma-title { font-size: 1.6rem; }
+  }
  
   .fallback-screen { position: fixed; inset: 0; z-index: 9000;
     background: radial-gradient(ellipse at top, #1a3a5f 0%, #0a1a2f 100%);
@@ -986,6 +1145,18 @@
         <div class="modal-day">19 ДЕКАБРЯ</div>
         <h2 class="modal-title">СОВЕТ ПОДАРКА</h2>
         <div id="giftAdviceContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="day20Modal">
+    <div class="modal-content day20-modal-content">
+      <img src="advent_day20.jpg" alt="" class="ta-atmosphere" onerror="this.style.display='none'">
+      <button class="modal-close" id="day20ModalClose" style="top: 6px; right: 12px;">×</button>
+      <div class="day20-top-pad">
+        <div class="modal-day">20 ДЕКАБРЯ</div>
+        <h2 class="modal-title">СТОЛ ДЛЯ ПАЙМОН</h2>
+        <div id="day20Content"></div>
       </div>
     </div>
   </div>
@@ -1410,6 +1581,7 @@ function initAdvent() {
     if (day.dayNum === 17) { openMatryoshkaModal(); return; }
     if (day.dayNum === 18) { openPaimonComplimentModal(); return; }
     if (day.dayNum === 19) { openGiftAdviceModal(); return; }
+    if (day.dayNum === 20) { openDay20Modal(); return; }
 
     openModal(index);
   }
@@ -1429,7 +1601,7 @@ function initAdvent() {
   document.getElementById('shareModalClose').addEventListener('click', () => closeModal('shareModal'));
   document.getElementById('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal('modal'); });
   document.getElementById('shareModal').addEventListener('click', (e) => { if (e.target.id === 'shareModal') closeModal('shareModal'); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); closeModal('memeModal'); closeModal('wallpaperModal'); closeModal('matryoshkaModal'); closeModal('paimonComplimentModal'); closeModal('giftAdviceModal'); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); closeModal('memeModal'); closeModal('wallpaperModal'); closeModal('matryoshkaModal'); closeModal('paimonComplimentModal'); closeModal('giftAdviceModal'); closeModal('day20Modal'); } });
 
   /* ===================================================================
      TRUTH / ACTION (день 11)
@@ -2540,6 +2712,158 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMod
   document.getElementById('giftAdviceModalClose').addEventListener('click', () => closeModal('giftAdviceModal'));
   document.getElementById('giftAdviceModal').addEventListener('click', (e) => { if (e.target.id === 'giftAdviceModal') closeModal('giftAdviceModal'); });
 
+  /* ===================================================================
+     ДЕНЬ 20 — СТОЛ ДЛЯ ПАЙМОН + БИЛЕТ №2
+     =================================================================== */
+  const DAY20_DISHES = [
+    { name: 'Цыплёнок в тандыре', emoji: '🍗', good: true, tip: 'Сочный цыплёнок, запечённый в тандыре до золотистой корочки. Паймон обожает!' },
+    { name: 'Суши с тунцом', emoji: '🍣', good: true, tip: 'Свежие суши с нежным тунцом. Паймон уплетает за обе щеки.' },
+    { name: 'Солянка', emoji: '🍲', good: true, tip: 'Наваристый суп с мясом и солёностями. Согревает и радует Паймон.' },
+    { name: 'Медовик', emoji: '🍰', good: true, tip: 'Нежный медовый торт со сметанным кремом. Любимый десерт Паймон.' },
+    { name: 'Лазанья', emoji: '🍝', good: true, tip: 'Слоёная паста с мясом и сыром. Паймон в восторге!' },
+    { name: 'Угольная лепёшка аджиленах', emoji: '🫓', good: false, tip: 'Лепёшка, обугленная дочерна. Паймон даже не притронется.' },
+    { name: 'Копчёный в чайных листьях голубь', emoji: '🐦', good: false, tip: 'Голубь, закопчённый в чайных листьях. Звучит и выглядит странно.' },
+    { name: 'Камни на пару', emoji: '🪨', good: false, tip: 'Буквально камни, приготовленные на пару. Паймон не оценит.' },
+    { name: 'Бодрящее кошачье лакомство', emoji: '🐱', good: false, tip: 'Лакомство для кошек с бодрящим эффектом. Паймон не станет это есть.' },
+    { name: 'Блевотина', emoji: '🤢', good: false, tip: 'Название говорит само за себя. Паймон в ужасе.' }
+  ];
+  const DAY20_REQUIRED = 5;
+
+  function openDay20Modal() {
+    const container = document.getElementById('day20Content');
+    let selected = [];
+
+    function render() {
+      const tableSlots = [];
+      for (let i = 0; i < DAY20_REQUIRED; i++) {
+        if (selected[i] !== undefined) {
+          const d = DAY20_DISHES[selected[i]];
+          tableSlots.push(`<div class="day20-slot filled" data-slot="${i}"><span class="day20-slot-emoji">${d.emoji}</span><span class="day20-slot-name">${escapeHtml(d.name)}</span></div>`);
+        } else {
+          tableSlots.push(`<div class="day20-slot"><span class="day20-slot-plus">+</span></div>`);
+        }
+      }
+
+      const dishes = DAY20_DISHES.map((d, i) => {
+        const isSelected = selected.includes(i);
+        return `<button class="day20-dish${isSelected ? ' selected' : ''}" data-idx="${i}" ${isSelected ? 'disabled' : ''} title="${escapeHtml(d.tip)}">
+          <span class="day20-dish-emoji">${d.emoji}</span>
+          <span class="day20-dish-name">${escapeHtml(d.name)}</span>
+        </button>`;
+      }).join('');
+
+      const readyBtn = selected.length === DAY20_REQUIRED
+        ? `<button class="ta-send-btn" id="day20ReadyBtn" style="margin-top:12px;">🎁 Готово! Показать Паймон</button>`
+        : `<p class="day20-hint">Выбери ещё ${DAY20_REQUIRED - selected.length} блюд(а)</p>`;
+
+      container.innerHTML = `
+        <p class="day20-intro">Собери новогодний стол для Паймон.<br>Выбери <b>5 блюд</b> из 10 — и посмотрим, что она скажет! 🍽️</p>
+        <div class="day20-table">${tableSlots.join('')}</div>
+        <p class="day20-subtitle">Блюда:</p>
+        <div class="day20-dishes-grid">${dishes}</div>
+        ${readyBtn}
+      `;
+
+      container.querySelectorAll('.day20-dish:not(.selected):not(:disabled)').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (selected.length >= DAY20_REQUIRED) return;
+          const idx = parseInt(btn.dataset.idx, 10);
+          if (!selected.includes(idx)) {
+            selected.push(idx);
+            render();
+          }
+        });
+      });
+
+      container.querySelectorAll('.day20-slot.filled').forEach(slot => {
+        slot.addEventListener('click', () => {
+          const i = parseInt(slot.dataset.slot, 10);
+          selected.splice(i, 1);
+          render();
+        });
+      });
+
+      const ready = document.getElementById('day20ReadyBtn');
+      if (ready) {
+        ready.addEventListener('click', () => showDay20Result(container, selected));
+      }
+    }
+
+    render();
+    document.getElementById('day20Modal').classList.add('show');
+  }
+
+  function showDay20Result(container, selected) {
+    const goodCount = selected.filter(i => DAY20_DISHES[i].good).length;
+    const badCount = selected.length - goodCount;
+
+    const isHappy = goodCount >= 3;
+    const paimonImg = isHappy ? 'paimon_happy.png' : 'paimon_sad.png';
+    const paimonEmoji = isHappy ? '😊' : '😢';
+
+    let reaction;
+    if (goodCount === 5) {
+      reaction = '🏆 ИДЕАЛЬНО! Паймон в полном восторге! Ты — лучший повар Тейвата!';
+    } else if (goodCount === 4) {
+      reaction = '✨ Почти идеально! Паймон очень довольна.';
+    } else if (goodCount === 3) {
+      reaction = '👍 Неплохо! Паймон довольна, но могло быть и лучше.';
+    } else if (goodCount === 2) {
+      reaction = '😐 Хм... Паймон видела и получше. Многовато странных блюд.';
+    } else if (goodCount === 1) {
+      reaction = '😢 Ты серьёзно? Паймон расстроена...';
+    } else {
+      reaction = '🥴 САМ ЭТО ЕШЬ! Паймон обижена и улетает...';
+    }
+
+    logEvent('day20_result', { day: 20, goodCount, badCount });
+
+    const diplomaHtml = (goodCount >= 4) ? `
+      <div class="day20-diploma">
+        <div class="day20-diploma-stars">⭐ ⭐ ⭐</div>
+        <div class="day20-diploma-title">ДИПЛОМ</div>
+        <div class="day20-diploma-subtitle">ПАЙМОН ОДОБРЯЕТ</div>
+        <div class="day20-diploma-name">${escapeHtml(userName || (userUsername ? '@' + userUsername : 'Достойный повар'))}</div>
+        <div class="day20-diploma-text">Лучший новогодний повар Тейвата 2026</div>
+        <div class="day20-diploma-icon">🏆</div>
+      </div>
+    ` : '';
+
+    container.innerHTML = `
+      <div class="day20-result">
+        <div class="day20-paimon-wrapper">
+          <img src="${paimonImg}" alt="Паймон" class="day20-paimon-img" id="day20PaimonImg">
+          <div class="day20-paimon-fallback" style="display:none;">${paimonEmoji}</div>
+        </div>
+        <div class="day20-paimon-text">${escapeHtml(reaction)}</div>
+        ${diplomaHtml}
+      </div>
+
+      <div class="day13-block ticket" style="margin-top:16px;">
+        <h3>🎫 Разыгрывается Билет №2!</h3>
+        <p>Один счастливчик среди всех, кто открыл это окошко сегодня, получит Билет №2. Что он даёт — узнаете завтра в канале. Следи! 👀</p>
+        <a href="${CHANNEL_URL}" target="_blank" rel="noopener" class="btn-main gold">
+          <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          📤 Открыть чат канала
+        </a>
+      </div>
+
+      <p class="test-tomorrow">Возвращайся завтра — откроется новое окошко 🎁</p>
+    `;
+
+    const paimonImgEl = document.getElementById('day20PaimonImg');
+    if (paimonImgEl) {
+      paimonImgEl.addEventListener('error', function() {
+        this.style.display = 'none';
+        const fallback = this.parentNode.querySelector('.day20-paimon-fallback');
+        if (fallback) fallback.style.display = 'block';
+      });
+    }
+  }
+
+  document.getElementById('day20ModalClose').addEventListener('click', () => closeModal('day20Modal'));
+  document.getElementById('day20Modal').addEventListener('click', (e) => { if (e.target.id === 'day20Modal') closeModal('day20Modal'); });
+
  
   /* ===================================================================
      ПЕРСОНАЖИ
@@ -2653,6 +2977,11 @@ function renderAdmin() {
     </div>
 
     <div class="admin-section">
+      <h2>🎫 Розыгрыш Билета №2 (день 20)</h2>
+      <div id="ticket20Box"><p style="color:#7a9bc0;">Загрузка...</p></div>
+    </div>
+
+    <div class="admin-section">
       <h2>🌐 Все пользователи из Firebase</h2>
       <button class="admin-refresh-btn" onclick="window.__refreshAdmin()">🔄 Обновить данные</button>
       <button class="admin-danger-btn" onclick="window.__cleanupFirebase()">🧹 Очистить старые записи</button>
@@ -2691,13 +3020,14 @@ function renderAdmin() {
   window.__refreshAnswers = loadAnswers;
   window.__refreshTestResults = loadTestResults;
   window.__cleanupFirebase = cleanupFirebase;
-  window.__loadTicket13 = loadTicket13;
-  window.__drawTicket13 = drawTicket13;
-  window.__copyTicket13Post = copyTicket13Post;
+  window.__loadTicket = (d) => loadTicketForDay(d);
+  window.__drawTicket = (d, f) => drawTicketForDay(d, f);
+  window.__copyTicketPost = (d) => copyTicketPost(d);
 
   loadAnswers();
   loadTestResults();
-  loadTicket13();
+  loadTicketForDay(13);
+  loadTicketForDay(20);
   loadFirebaseUsers();
 }
 
@@ -2829,8 +3159,10 @@ async function loadTestResults() {
 /* =====================================================================
    БИЛЕТ №1 (день 13) — РОЗЫГРЫШ
    ===================================================================== */
-async function loadTicket13() {
-  const box = document.getElementById('ticket13Box');
+async function loadTicketForDay(dayNum) {
+  const boxId = 'ticket' + dayNum + 'Box';
+  const postAreaId = 'ticketPostArea' + dayNum;
+  const box = document.getElementById(boxId);
   if (!box) return;
   box.innerHTML = '<p style="color:#7a9bc0;">Загрузка участников и результатов...</p>';
 
@@ -2842,17 +3174,12 @@ async function loadTicket13() {
     if (data) {
       for (const ev of Object.values(data)) {
         if (!ev || typeof ev !== 'object') continue;
-        if (ev.type !== 'window_open' || Number(ev.day) !== 13) continue;
+        if (ev.type !== 'window_open' || Number(ev.day) !== dayNum) continue;
         if (!ev.uid) continue;
         const key = normalizeUid(ev.uid);
         if (!key) continue;
         if (!dedup[key]) {
-          dedup[key] = {
-            uid: ev.uid, normUid: key,
-            username: ev.username || null,
-            name: ev.name || null,
-            openedAt: ev.ts || 0
-          };
+          dedup[key] = { uid: ev.uid, normUid: key, username: ev.username || null, name: ev.name || null, openedAt: ev.ts || 0 };
         } else {
           if (ev.username && !dedup[key].username) dedup[key].username = ev.username;
           if (ev.name && !dedup[key].name) dedup[key].name = ev.name;
@@ -2868,54 +3195,55 @@ async function loadTicket13() {
 
   let winner = null;
   try {
-    const res = await fetch(`${TICKETS_URL}/day13.json`, { cache: 'no-store' });
-    if (res.ok) {
-      winner = await res.json();
-    }
-  } catch (e) { /* ничего */ }
+    const res = await fetch(`${TICKETS_URL}/day${dayNum}.json`, { cache: 'no-store' });
+    if (res.ok) winner = await res.json();
+  } catch (e) {}
 
   const listHtml = participants.length
     ? participants.map((p, i) => `<div class="p-item">${i+1}. ${p.username ? '@'+escapeHtml(p.username) : (p.name ? escapeHtml(p.name) : 'UID '+escapeHtml(p.normUid))}</div>`).join('')
-    : '<div style="color:#7a9bc0;">Пока никто не открыл окошко 13.</div>';
+    : `<div style="color:#7a9bc0;">Пока никто не открыл окошко ${dayNum}.</div>`;
 
+  const ticketNum = dayNum === 13 ? 1 : dayNum === 20 ? 2 : 3;
   let winnerHtml = '';
   if (winner && winner.winnerUid) {
     const wName = winner.winnerUsername ? '@' + winner.winnerUsername : (winner.winnerName || 'UID ' + escapeHtml(winner.winnerUid));
-    const post = buildTicketPost(13, winner.participantsCount, winner.winnerUsername, winner.winnerName, winner.winnerUid);
+    const post = buildTicketPost(dayNum, winner.participantsCount, winner.winnerUsername, winner.winnerName, winner.winnerUid);
     winnerHtml = `
       <div class="admin-ticket-winner">
-        <h3>🎉 ПОБЕДИТЕЛЬ БИЛЕТА №1</h3>
+        <h3>🎉 ПОБЕДИТЕЛЬ БИЛЕТА №${ticketNum}</h3>
         <div class="winner-name">${wName}</div>
         <p style="color:#c0e4ff;font-size:0.85rem;">Разыграно: ${new Date(winner.rolledAt).toLocaleString('ru-RU')}<br>Участников: ${winner.participantsCount || '—'}</p>
         <p style="color:#c0e4ff;font-size:0.9rem;margin-top:10px;">Текст для канала:</p>
-        <textarea class="admin-copy-area" id="ticketPostArea" readonly>${escapeHtml(post)}</textarea>
-        <button class="admin-refresh-btn" onclick="window.__copyTicket13Post()">📋 Скопировать текст поста</button>
-        <button class="admin-danger-btn" onclick="window.__drawTicket13(true)">🎲 Разыграть заново</button>
+        <textarea class="admin-copy-area" id="${postAreaId}" readonly>${escapeHtml(post)}</textarea>
+        <button class="admin-refresh-btn" onclick="window.__copyTicketPost(${dayNum})">📋 Скопировать текст поста</button>
+        <button class="admin-danger-btn" onclick="window.__drawTicket(${dayNum}, true)">🎲 Разыграть заново</button>
       </div>
     `;
   } else {
     winnerHtml = `
-      <button class="admin-refresh-btn" onclick="window.__drawTicket13(false)">🎲 Разыграть Билет №1</button>
-      <p style="color:#7a9bc0;font-size:0.85rem;margin-top:8px;">Розыгрыш случайный среди всех, кто открыл окошко 13. Результат сохранится в Firebase и не потеряется.</p>
+      <button class="admin-refresh-btn" onclick="window.__drawTicket(${dayNum}, false)">🎲 Разыграть Билет №${ticketNum}</button>
+      <p style="color:#7a9bc0;font-size:0.85rem;margin-top:8px;">Розыгрыш случайный среди всех, кто открыл окошко ${dayNum}. Результат сохранится в Firebase и не потеряется.</p>
     `;
   }
 
   box.innerHTML = `
     <p style="color:#c0e4ff;margin-bottom:10px;">
-      👥 Участников (открыли 13): <b style="color:#ffd700;">${participants.length}</b>
+      👥 Участников (открыли ${dayNum}): <b style="color:#ffd700;">${participants.length}</b>
     </p>
     <div class="admin-ticket-list">${listHtml}</div>
     ${winnerHtml}
-    <button class="admin-refresh-btn" onclick="window.__loadTicket13()" style="margin-top:10px;">🔄 Обновить</button>
+    <button class="admin-refresh-btn" onclick="window.__loadTicket(${dayNum})" style="margin-top:10px;">🔄 Обновить</button>
   `;
 }
 
-async function drawTicket13(forceRedraw) {
-  const box = document.getElementById('ticket13Box');
+async function drawTicketForDay(dayNum, forceRedraw) {
+  const boxId = 'ticket' + dayNum + 'Box';
+  const box = document.getElementById(boxId);
   if (!box) return;
+  const ticketNum = dayNum === 13 ? 1 : dayNum === 20 ? 2 : 3;
 
   if (!forceRedraw) {
-    if (!confirm('Разыграть Билет №1 случайным образом? Если уже есть победитель — он будет заменён.')) return;
+    if (!confirm(`Разыграть Билет №${ticketNum} случайным образом? Если уже есть победитель — он будет заменён.`)) return;
   } else {
     if (!confirm('Точно переиграть? Прошлый победитель будет заменён новым.')) return;
   }
@@ -2930,7 +3258,7 @@ async function drawTicket13(forceRedraw) {
     if (data) {
       for (const ev of Object.values(data)) {
         if (!ev || typeof ev !== 'object') continue;
-        if (ev.type !== 'window_open' || Number(ev.day) !== 13) continue;
+        if (ev.type !== 'window_open' || Number(ev.day) !== dayNum) continue;
         if (!ev.uid) continue;
         const key = normalizeUid(ev.uid);
         if (!key) continue;
@@ -2949,14 +3277,14 @@ async function drawTicket13(forceRedraw) {
   }
 
   if (!participants.length) {
-    box.innerHTML = '<p style="color:#ff8080;">Нет участников — никто не открыл окошко 13.</p>';
+    box.innerHTML = `<p style="color:#ff8080;">Нет участников — никто не открыл окошко ${dayNum}.</p>`;
     return;
   }
 
   const winner = participants[Math.floor(Math.random() * participants.length)];
 
   const payload = {
-    day: 13,
+    day: dayNum,
     winnerUid: winner.uid,
     winnerNormUid: winner.normUid,
     winnerUsername: winner.username,
@@ -2966,7 +3294,7 @@ async function drawTicket13(forceRedraw) {
   };
 
   try {
-    await fetch(`${TICKETS_URL}/day13.json`, {
+    await fetch(`${TICKETS_URL}/day${dayNum}.json`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
@@ -2976,7 +3304,7 @@ async function drawTicket13(forceRedraw) {
     return;
   }
 
-  await loadTicket13();
+  await loadTicketForDay(dayNum);
 }
 
 function buildTicketPost(day, participantsCount, username, name, uid) {
@@ -2988,11 +3316,12 @@ function buildTicketPost(day, participantsCount, username, name, uid) {
 
 Что даёт билет и что это за история — расскажем в финальном видео ✨
 
-Впереди ещё два билета: 20 и 30 декабря. Удачи! 🎁`;
+Впереди ещё ${num === 1 ? 'два билета: 20 и 30' : num === 2 ? 'один билет: 30' : 'финал'} декабря. Удачи! 🎁`;
 }
 
-function copyTicket13Post() {
-  const area = document.getElementById('ticketPostArea');
+function copyTicketPost(dayNum) {
+  const areaId = 'ticketPostArea' + dayNum;
+  const area = document.getElementById(areaId);
   if (!area) return;
   area.select();
   area.setSelectionRange(0, 99999);
