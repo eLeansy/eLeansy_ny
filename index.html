@@ -357,7 +357,29 @@
     font-style: italic;
     line-height: 1.5;
   }
-
+ 
+  /* ===== MEME MODAL (день 15) ===== */
+  .meme-modal-content { max-width: 560px; padding-top: 0; }
+  .meme-top-pad { padding-top: 30px; }
+  .meme-intro { color: #c0e4ff; font-size: 0.92rem; line-height: 1.55;
+    margin-bottom: 14px; text-align: center; }
+  .meme-char-counter { text-align: right; color: #7a9bc0; font-size: 0.78rem;
+    margin-top: -8px; margin-bottom: 12px; }
+  .meme-preview { margin: 16px 0; text-align: center; }
+  .meme-preview canvas { display: block; max-width: 100%; height: auto;
+    border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,0.6);
+    margin: 0 auto; }
+  .meme-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .meme-actions .recipe-pdf-btn { margin-top: 0; }
+  .meme-actions .ta-channel-btn { margin-top: 0; }
+  .meme-secondary-btn { display: inline-flex; align-items: center; justify-content: center;
+    gap: 8px; width: 100%; padding: 13px; border-radius: 30px;
+    background: rgba(74,144,217,0.25); border: 1px solid rgba(150,200,255,0.4);
+    color: #c0e4ff; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+    transition: all 0.25s ease; font-family: inherit; }
+  .meme-secondary-btn:hover { background: rgba(74,144,217,0.45);
+    border-color: #6ab0ff; transform: scale(1.02); }
+ 
   .fallback-screen { position: fixed; inset: 0; z-index: 9000;
     background: radial-gradient(ellipse at top, #1a3a5f 0%, #0a1a2f 100%);
     display: none; align-items: center; justify-content: center; padding: 24px; }
@@ -585,6 +607,18 @@
     </div>
   </div>
 
+  <div class="modal" id="memeModal">
+    <div class="modal-content meme-modal-content">
+      <img src="advent_day15.jpg" alt="" class="ta-atmosphere" onerror="this.style.display='none'">
+      <button class="modal-close" id="memeModalClose" style="top: 6px; right: 12px;">×</button>
+      <div class="meme-top-pad">
+        <div class="modal-day">15 ДЕКАБРЯ</div>
+        <h2 class="modal-title">МЕМ-МАШИНА ТЕЙВАТА</h2>
+        <div id="memeContent"></div>
+      </div>
+    </div>
+  </div>
+ 
 <script>
 /* =====================================================================
    КОНФИГ
@@ -989,9 +1023,9 @@ function initAdvent() {
     if (day.dayNum === 12) { openTestModal(); return; }
     if (day.dayNum === 13) { openDay13Modal(); return; }
     if (day.dayNum === 14) { openRecipeModal(); return; }
+    if (day.dayNum === 15) { openMemeModal(); return; }
 
     openModal(index);
-  }
 
   document.querySelectorAll('.window').forEach((cell, index) => renderWindow(cell, index));
 
@@ -1008,7 +1042,7 @@ function initAdvent() {
   document.getElementById('shareModalClose').addEventListener('click', () => closeModal('shareModal'));
   document.getElementById('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal('modal'); });
   document.getElementById('shareModal').addEventListener('click', (e) => { if (e.target.id === 'shareModal') closeModal('shareModal'); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); closeModal('memeModal'); } });
 
   /* ===================================================================
      TRUTH / ACTION (день 11)
@@ -1387,6 +1421,348 @@ function initAdvent() {
   document.getElementById('recipeModalClose').addEventListener('click', () => closeModal('recipeModal'));
   document.getElementById('recipeModal').addEventListener('click', (e) => { if (e.target.id === 'recipeModal') closeModal('recipeModal'); });
 
+
+  /* ===================================================================
+     ДЕНЬ 15 — МЕМ-МАШИНА ТЕЙВАТА
+     =================================================================== */
+  const MEME_BACKGROUNDS = [
+    'meme_bg_1.jpg',
+    'meme_bg_2.jpg',
+    'meme_bg_3.jpg',
+    'meme_bg_4.jpg',
+    'meme_bg_5.jpg',
+    'meme_bg_6.jpg',
+    'meme_bg_7.jpg',
+    'meme_bg_8.jpg',
+    'meme_bg_9.jpg',
+    'meme_bg_10.jpg',
+    'meme_bg_11.jpg',
+    'meme_bg_12.jpg',
+    'meme_bg_13.jpg',
+    'meme_bg_14.jpg',
+    'meme_bg_15.jpg',
+    'meme_bg_16.jpg',
+    'meme_bg_17.jpg',
+    'meme_bg_18.jpg',
+    'meme_bg_19.jpg',
+    'meme_bg_20.jpg',
+    'meme_bg_21.jpg'
+  ];
+  const MEME_MAX_CHARS = 120;
+
+  function loadImageSafe(src) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error('Не загрузилось: ' + src));
+      img.src = src;
+    });
+  }
+
+  async function preloadMemeBgs() {
+    const result = [];
+    for (const name of MEME_BACKGROUNDS) {
+      try {
+        const img = await loadImageSafe(name);
+        result.push({ name, img });
+      } catch (e) {
+        console.warn('⚠️ Фон мема недоступен:', name);
+      }
+    }
+    return result;
+  }
+
+  function memeWrapText(ctx, text, maxWidth) {
+    const words = String(text).split(/\s+/).filter(Boolean);
+    const lines = [];
+    let current = '';
+    for (const word of words) {
+      const test = current ? current + ' ' + word : word;
+      if (ctx.measureText(test).width > maxWidth && current) {
+        lines.push(current);
+        current = word;
+      } else {
+        current = test;
+      }
+    }
+    if (current) lines.push(current);
+    return lines;
+  }
+
+  async function renderMemeOnCanvas(bgImg, rawText) {
+    // Размер canvas = размер фона, но не больше 1080 по большей стороне
+    let cw = bgImg.naturalWidth || bgImg.width;
+    let ch = bgImg.naturalHeight || bgImg.height;
+    const MAX = 1080;
+    if (cw > MAX || ch > MAX) {
+      const ratio = Math.min(MAX / cw, MAX / ch);
+      cw = Math.round(cw * ratio);
+      ch = Math.round(ch * ratio);
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = cw;
+    canvas.height = ch;
+    const ctx = canvas.getContext('2d');
+
+    // Фон
+    ctx.drawImage(bgImg, 0, 0, cw, ch);
+
+    // Подгружаем шрифт (чтобы Bebas успел загрузиться до отрисовки)
+    try { await document.fonts.load('900 60px "Bebas Neue"'); } catch (e) {}
+
+    // Готовим текст
+    const text = String(rawText || '').trim().toUpperCase();
+    if (!text) return canvas;
+
+    const padX = Math.max(20, Math.round(cw * 0.04));
+    const padY = Math.max(20, Math.round(ch * 0.04));
+    const maxWidth = cw - padX * 2;
+
+    // Стартовый размер шрифта
+    let fontSize = Math.round(Math.min(cw, ch) * 0.09);
+    let lineHeight = Math.round(fontSize * 1.15);
+
+    // Функция для настройки шрифта
+    const setFont = (size) => {
+      ctx.font = `900 ${size}px "Bebas Neue", Impact, Arial Black, sans-serif`;
+    };
+
+    // Подбираем размер: если строк слишком много — уменьшаем
+    setFont(fontSize);
+    let lines = memeWrapText(ctx, text, maxWidth);
+    const maxTotalLines = 8; // не больше 8 строк на мем
+    while (lines.length > maxTotalLines && fontSize > 20) {
+      fontSize = Math.round(fontSize * 0.9);
+      lineHeight = Math.round(fontSize * 1.15);
+      setFont(fontSize);
+      lines = memeWrapText(ctx, text, maxWidth);
+    }
+
+    // Распределяем: 1-2 строки → только снизу; 3+ → пополам
+    let topLines, bottomLines;
+    if (lines.length <= 2) {
+      topLines = [];
+      bottomLines = lines;
+    } else {
+      const half = Math.floor(lines.length / 2);
+      topLines = lines.slice(0, half);
+      bottomLines = lines.slice(half);
+    }
+
+    // Настройки отрисовки
+    setFont(fontSize);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.lineJoin = 'round';
+    ctx.miterLimit = 2;
+    const strokeWidth = Math.max(3, Math.round(fontSize * 0.14));
+
+    function drawLine(line, x, y) {
+      ctx.lineWidth = strokeWidth;
+      ctx.strokeStyle = 'black';
+      ctx.strokeText(line, x, y);
+      ctx.fillStyle = 'white';
+      ctx.fillText(line, x, y);
+    }
+
+    // Верхние строки (сверху вниз)
+    topLines.forEach((line, i) => {
+      const y = padY + i * lineHeight;
+      drawLine(line, cw / 2, y);
+    });
+
+    // Нижние строки (снизу вверх)
+    const bottomBlockHeight = bottomLines.length * lineHeight;
+    const bottomStartY = ch - padY - bottomBlockHeight;
+    bottomLines.forEach((line, i) => {
+      const y = bottomStartY + i * lineHeight;
+      drawLine(line, cw / 2, y);
+    });
+
+    return canvas;
+  }
+
+  async function openMemeModal() {
+    const container = document.getElementById('memeContent');
+    container.innerHTML = '<p style="color:#a0d8ff;text-align:center;padding:30px;">⏳ Загружаю фоны мемов...</p>';
+    document.getElementById('memeModal').classList.add('show');
+
+    const bgs = await preloadMemeBgs();
+
+    if (!bgs.length) {
+      container.innerHTML = `
+        <p style="color:#ff8080;text-align:center;padding:30px 10px;line-height:1.6;">
+          🖼️ Фоны мемов пока не загружены.<br>
+          <small style="color:#7a9bc0;">Файлы meme_bg_1.jpg … meme_bg_21.jpg должны лежать в корне сайта.</small>
+        </p>
+      `;
+      return;
+    }
+
+    const state = {
+      bgs,
+      currentBg: null,
+      currentText: '',
+      currentCanvas: null
+    };
+
+    showMemeEditor(container, state);
+  }
+
+  function showMemeEditor(container, state) {
+    container.innerHTML = `
+      <p class="meme-intro">Введи текст для мема — он появится на картинке капсом.<br>Чем смешнее, тем лучше 💜</p>
+      <textarea class="ta-textarea" id="memeText" maxlength="${MEME_MAX_CHARS}" placeholder="Твой мем..."></textarea>
+      <div class="meme-char-counter"><span id="memeCount">0</span>/${MEME_MAX_CHARS}</div>
+      <button class="ta-send-btn" id="memeGenBtn" disabled>🎲 Сгенерировать мем</button>
+    `;
+
+    const ta = document.getElementById('memeText');
+    const btn = document.getElementById('memeGenBtn');
+    const count = document.getElementById('memeCount');
+
+    ta.addEventListener('input', () => {
+      count.textContent = ta.value.length;
+      btn.disabled = ta.value.trim().length < 3;
+    });
+
+    // Ctrl+Enter или Cmd+Enter — быстрая генерация
+    ta.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && ta.value.trim().length >= 3) {
+        btn.click();
+      }
+    });
+
+    btn.addEventListener('click', async () => {
+      state.currentText = ta.value.trim();
+      await generateAndShowMeme(container, state);
+    });
+  }
+
+  async function generateAndShowMeme(container, state) {
+    container.innerHTML = '<p style="color:#a0d8ff;text-align:center;padding:30px;">🎲 Генерирую мем...</p>';
+
+    // Выбрать фон (не тот же, что сейчас, если есть альтернативы)
+    let bg;
+    if (state.bgs.length === 1) {
+      bg = state.bgs[0];
+    } else {
+      const others = state.bgs.filter(b => b !== state.currentBg);
+      bg = others[Math.floor(Math.random() * others.length)];
+    }
+    state.currentBg = bg;
+
+    try {
+      const canvas = await renderMemeOnCanvas(bg.img, state.currentText);
+      state.currentCanvas = canvas;
+      showMemeResult(container, state);
+    } catch (e) {
+      console.error('Ошибка генерации мема:', e);
+      container.innerHTML = `<p style="color:#ff8080;text-align:center;padding:20px;">⚠️ Не удалось сгенерировать мем: ${escapeHtml(e.message || e)}</p>
+        <button class="admin-refresh-btn" id="memeRetry" style="width:100%;margin-top:10px;">Попробовать снова</button>`;
+      document.getElementById('memeRetry').addEventListener('click', () => showMemeEditor(container, state));
+    }
+  }
+
+  function showMemeResult(container, state) {
+    const canvas = state.currentCanvas;
+    container.innerHTML = '';
+
+    const preview = document.createElement('div');
+    preview.className = 'meme-preview';
+    preview.appendChild(canvas);
+    container.appendChild(preview);
+
+    const actions = document.createElement('div');
+    actions.className = 'meme-actions';
+    actions.innerHTML = `
+      <button class="recipe-pdf-btn" id="memeDownload">
+        <svg viewBox="0 0 24 24"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 4h14v-2H5v2z"/></svg>
+        📥 Скачать PNG
+      </button>
+      <button class="meme-secondary-btn" id="memeShare">
+        📤 Поделиться
+      </button>
+      <button class="meme-secondary-btn" id="memeRegen">
+        🎲 Другой фон
+      </button>
+      <button class="meme-secondary-btn" id="memeNewText">
+        ✏️ Изменить текст
+      </button>
+    `;
+    container.appendChild(actions);
+
+    document.getElementById('memeDownload').addEventListener('click', () => {
+      downloadMemeCanvas(canvas);
+      logEvent('meme_download', { day: 15 });
+    });
+
+    document.getElementById('memeShare').addEventListener('click', async () => {
+      logEvent('meme_share', { day: 15 });
+      await shareMemeCanvas(canvas);
+    });
+
+    document.getElementById('memeRegen').addEventListener('click', () => {
+      generateAndShowMeme(container, state);
+    });
+
+    document.getElementById('memeNewText').addEventListener('click', () => {
+      showMemeEditor(container, state);
+      // Восстановить прошлый текст
+      const ta = document.getElementById('memeText');
+      const count = document.getElementById('memeCount');
+      const btn = document.getElementById('memeGenBtn');
+      if (ta) {
+        ta.value = state.currentText;
+        count.textContent = ta.value.length;
+        btn.disabled = ta.value.trim().length < 3;
+      }
+    });
+  }
+
+  function downloadMemeCanvas(canvas) {
+    try {
+      const link = document.createElement('a');
+      link.download = 'eleansy_meme_' + Date.now() + '.png';
+      link.href = canvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } catch (e) {
+      alert('Не удалось скачать. Попробуй сделать скриншот с превью.');
+    }
+  }
+
+  async function shareMemeCanvas(canvas) {
+    // Пробуем Web Share API (работает на мобилках)
+    if (navigator.share && navigator.canShare) {
+      try {
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        if (blob) {
+          const file = new File([blob], 'meme.png', { type: 'image/png' });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: 'Мой мем', text: 'Мой мем из адвента eLeansy!' });
+            return;
+          }
+        }
+      } catch (e) {
+        // Если пользователь отменил или API не сработал — идём в fallback
+      }
+    }
+    // Fallback: скачать + подсказка
+    downloadMemeCanvas(canvas);
+    setTimeout(() => {
+      if (confirm('Мем сохранён! Открыть чат канала и прикрепить его туда?')) {
+        window.open(CHANNEL_URL, '_blank');
+      }
+    }, 300);
+  }
+
+  document.getElementById('memeModalClose').addEventListener('click', () => closeModal('memeModal'));
+  document.getElementById('memeModal').addEventListener('click', (e) => { if (e.target.id === 'memeModal') closeModal('memeModal'); });
+   
   /* ===================================================================
      ПЕРСОНАЖИ
      =================================================================== */
