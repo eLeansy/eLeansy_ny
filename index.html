@@ -919,6 +919,61 @@
     line-height: 1.6;
     text-align: center;
   }
+
+   /* ===== DAY 24 MODAL ===== */
+  .day24-modal-content { max-width: 540px; padding-top: 0; }
+  .day24-top-pad { padding-top: 30px; }
+  .day24-intro { color: #c0e4ff; font-size: 0.92rem; line-height: 1.55; margin-bottom: 12px; text-align: center; }
+  .day24-char-counter { text-align: right; color: #7a9bc0; font-size: 0.78rem; margin-top: -8px; margin-bottom: 12px; }
+  .day24-preview {
+    margin: 16px 0;
+    text-align: center;
+    background: rgba(10,26,47,0.5);
+    border: 1px solid rgba(150,200,255,0.2);
+    border-radius: 12px;
+    padding: 10px;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .day24-preview canvas {
+    display: block;
+    max-width: 100%;
+    max-height: 50vh;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+  }
+  .day24-preview-empty {
+    color: #7a9bc0;
+    font-size: 0.9rem;
+    font-style: italic;
+    padding: 40px 20px;
+  }
+  .day24-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .day24-secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 13px;
+    border-radius: 30px;
+    background: rgba(74,144,217,0.25);
+    border: 1px solid rgba(150,200,255,0.4);
+    color: #c0e4ff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: inherit;
+  }
+  .day24-secondary-btn:hover {
+    background: rgba(74,144,217,0.45);
+    border-color: #6ab0ff;
+    transform: scale(1.02);
+  }
  
   @media (max-width: 768px) {
     .day20-table { padding: 8px; gap: 5px; }
@@ -1259,6 +1314,18 @@
         <div class="modal-day">23 ДЕКАБРЯ</div>
         <h2 class="modal-title">ХВАСТАЛКА</h2>
         <div id="day23Content"></div>
+      </div>
+    </div>
+  </div>
+
+   <div class="modal" id="day24Modal">
+    <div class="modal-content day24-modal-content">
+      <img src="advent_day24.jpg" alt="" class="ta-atmosphere" onerror="this.style.display='none'">
+      <button class="modal-close" id="day24ModalClose" style="top: 6px; right: 12px;">×</button>
+      <div class="day24-top-pad">
+        <div class="modal-day">24 ДЕКАБРЯ</div>
+        <h2 class="modal-title">НОВОГОДНЯЯ ОТКРЫТКА</h2>
+        <div id="day24Content"></div>
       </div>
     </div>
   </div>
@@ -1688,6 +1755,7 @@ function initAdvent() {
     if (day.dayNum === 21) { openDay21Modal(); return; }
     if (day.dayNum === 22) { openDay22Modal(); return; }
     if (day.dayNum === 23) { openDay23Modal(); return; }
+    if (day.dayNum === 24) { openDay24Modal(); return; }
 
     openModal(index);
   }
@@ -1707,7 +1775,7 @@ function initAdvent() {
   document.getElementById('shareModalClose').addEventListener('click', () => closeModal('shareModal'));
   document.getElementById('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal('modal'); });
   document.getElementById('shareModal').addEventListener('click', (e) => { if (e.target.id === 'shareModal') closeModal('shareModal'); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); closeModal('memeModal'); closeModal('wallpaperModal'); closeModal('matryoshkaModal'); closeModal('paimonComplimentModal'); closeModal('giftAdviceModal'); closeModal('day20Modal'); closeModal('day21Modal'); closeModal('day22Modal'); closeModal('day23Modal'); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); closeModal('memeModal'); closeModal('wallpaperModal'); closeModal('matryoshkaModal'); closeModal('paimonComplimentModal'); closeModal('giftAdviceModal'); closeModal('day20Modal'); closeModal('day21Modal'); closeModal('day22Modal'); closeModal('day23Modal'); closeModal('day24Modal'); } });
 
   /* ===================================================================
      TRUTH / ACTION (день 11)
@@ -3192,6 +3260,297 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMod
 
   document.getElementById('day23ModalClose').addEventListener('click', () => closeModal('day23Modal'));
   document.getElementById('day23Modal').addEventListener('click', (e) => { if (e.target.id === 'day23Modal') closeModal('day23Modal'); });
+
+  /* ===================================================================
+     ДЕНЬ 24 — ОТКРЫТКА С РЕДАКТИРОВАНИЕМ
+     =================================================================== */
+  const DAY24_POSTCARDS = [
+    { file: 'card_1.jpg', zone: { x: 12, y: 23.6, w: 33.8, h: 55.1 } },
+    { file: 'card_2.jpg', zone: { x: 11.4, y: 33.4, w: 42.6, h: 35.8 } },
+    { file: 'card_3.jpg', zone: { x: 11, y: 52.9, w: 46.9, h: 28.6 } },
+    { file: 'card_4.jpg', zone: { x: 54.2, y: 38.3, w: 29.6, h: 23.4 } },
+    { file: 'card_5.jpg', zone: { x: 14.3, y: 51.9, w: 33.8, h: 26.2 } }
+  ];
+  const DAY24_MAX_CHARS = 150;
+
+  let day24State = null;
+
+  function wrapTextCanvas(ctx, text, maxWidth) {
+    const words = String(text).split(/\s+/).filter(Boolean);
+    const lines = [];
+    let current = '';
+    for (const word of words) {
+      const test = current ? current + ' ' + word : word;
+      if (ctx.measureText(test).width > maxWidth && current) {
+        lines.push(current);
+        current = word;
+      } else {
+        current = test;
+      }
+    }
+    if (current) lines.push(current);
+    return lines;
+  }
+
+  function renderPostcardOnCanvas(bgImg, zone, rawText) {
+    let cw = bgImg.naturalWidth || bgImg.width;
+    let ch = bgImg.naturalHeight || bgImg.height;
+    const MAX = 1400;
+    if (cw > MAX || ch > MAX) {
+      const ratio = Math.min(MAX / cw, MAX / ch);
+      cw = Math.round(cw * ratio);
+      ch = Math.round(ch * ratio);
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = cw;
+    canvas.height = ch;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(bgImg, 0, 0, cw, ch);
+
+    const text = String(rawText || '').trim();
+    if (!text) return canvas;
+
+    // Зона в пикселях
+    const zX = cw * zone.x / 100;
+    const zY = ch * zone.y / 100;
+    const zW = cw * zone.w / 100;
+    const zH = ch * zone.h / 100;
+    const cx = zX + zW / 2;
+    const cy = zY + zH / 2;
+
+    // Шрифт — Marck Script (рукописный, красивый, с кириллицей)
+    const setFont = (size) => {
+      ctx.font = `${size}px "Marck Script", "Caveat", cursive`;
+    };
+
+    // Размер шрифта — от высоты зоны
+    let fontSize = Math.min(zH * 0.28, zW * 0.12);
+    fontSize = Math.max(fontSize, 18);
+    let lines;
+    let lineHeight;
+
+    // Подбираем размер, чтобы влезло в зону
+    while (fontSize > 12) {
+      setFont(fontSize);
+      lines = wrapTextCanvas(ctx, text, zW);
+      lineHeight = fontSize * 1.15;
+      const totalH = lines.length * lineHeight;
+      const maxW = Math.max(...lines.map(l => ctx.measureText(l).width));
+      if (totalH <= zH && maxW <= zW) break;
+      fontSize -= 2;
+    }
+
+    setFont(fontSize);
+    lines = wrapTextCanvas(ctx, text, zW);
+    lineHeight = fontSize * 1.15;
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    // Тёмный синий текст с лёгкой тенью (без обводки)
+    ctx.fillStyle = '#1a2a4a';
+    ctx.shadowColor = 'rgba(255,255,255,0.6)';
+    ctx.shadowBlur = Math.max(3, fontSize * 0.15);
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 1;
+
+    const totalHeight = lines.length * lineHeight;
+    const startY = cy - totalHeight / 2 + lineHeight / 2;
+
+    lines.forEach((line, i) => {
+      const y = startY + i * lineHeight;
+      ctx.fillText(line, cx, y);
+    });
+
+    return canvas;
+  }
+
+  async function openDay24Modal() {
+    const container = document.getElementById('day24Content');
+    container.innerHTML = '<p style="color:#a0d8ff;text-align:center;padding:30px;">⏳ Загружаю фоны...</p>';
+    document.getElementById('day24Modal').classList.add('show');
+
+    // Предзагрузка всех фонов
+    const loaded = [];
+    for (const card of DAY24_POSTCARDS) {
+      try {
+        const img = await new Promise((resolve, reject) => {
+          const i = new Image();
+          i.crossOrigin = 'anonymous';
+          i.onload = () => resolve(i);
+          i.onerror = () => reject(new Error('Не загрузилось: ' + card.file));
+          i.src = card.file;
+        });
+        loaded.push({ ...card, img });
+      } catch (e) {
+        console.warn('⚠️ Открытка недоступна:', card.file);
+      }
+    }
+
+    if (!loaded.length) {
+      container.innerHTML = `
+        <p style="color:#ff8080;text-align:center;padding:30px;line-height:1.6;">
+          🖼️ Фоны открыток пока не загружены.<br>
+          <small style="color:#7a9bc0;">Файлы должны лежать в корне сайта.</small>
+        </p>
+      `;
+      return;
+    }
+
+    day24State = {
+      cards: loaded,
+      currentCard: null,
+      currentText: '',
+      currentCanvas: null
+    };
+
+    showDay24Editor(container);
+    logEvent('day24_open', { day: 24 });
+  }
+
+  function showDay24Editor(container) {
+    const state = day24State;
+    container.innerHTML = `
+      <p class="day24-intro">Напиши поздравление — оно появится на открытке.<br>До ${DAY24_MAX_CHARS} символов, переносы — автоматически.</p>
+      <textarea class="ta-textarea" id="day24Text" maxlength="${DAY24_MAX_CHARS}" placeholder="С Новым годом! Пусть крутки будут золотыми, а примогемы — бесконечными 💜"></textarea>
+      <div class="day24-char-counter"><span id="day24Count">0</span>/${DAY24_MAX_CHARS}</div>
+      <button class="ta-send-btn" id="day24GenBtn" disabled>🎨 Создать открытку</button>
+    `;
+
+    const ta = document.getElementById('day24Text');
+    const btn = document.getElementById('day24GenBtn');
+    const count = document.getElementById('day24Count');
+
+    if (state.currentText) {
+      ta.value = state.currentText;
+      count.textContent = ta.value.length;
+      btn.disabled = ta.value.trim().length < 3;
+    }
+
+    ta.addEventListener('input', () => {
+      count.textContent = ta.value.length;
+      btn.disabled = ta.value.trim().length < 3;
+    });
+
+    btn.addEventListener('click', () => {
+      state.currentText = ta.value.trim();
+      generateDay24Postcard(container);
+    });
+  }
+
+  function generateDay24Postcard(container) {
+    const state = day24State;
+    container.innerHTML = '<p style="color:#a0d8ff;text-align:center;padding:30px;">🎨 Создаю открытку...</p>';
+
+    // Случайный фон (не тот же, если есть альтернативы)
+    let card;
+    if (state.cards.length === 1) {
+      card = state.cards[0];
+    } else {
+      const others = state.cards.filter(c => c !== state.currentCard);
+      card = others[Math.floor(Math.random() * others.length)];
+    }
+    state.currentCard = card;
+
+    try {
+      const canvas = renderPostcardOnCanvas(card.img, card.zone, state.currentText);
+      state.currentCanvas = canvas;
+      showDay24Result(container);
+    } catch (e) {
+      console.error('Ошибка генерации открытки:', e);
+      container.innerHTML = `
+        <p style="color:#ff8080;text-align:center;padding:20px;">⚠️ Не удалось создать открытку: ${escapeHtml(e.message || e)}</p>
+        <button class="admin-refresh-btn" id="day24Retry" style="width:100%;margin-top:10px;">Попробовать снова</button>
+      `;
+      document.getElementById('day24Retry').addEventListener('click', () => showDay24Editor(container));
+    }
+  }
+
+  function showDay24Result(container) {
+    const state = day24State;
+    const canvas = state.currentCanvas;
+    container.innerHTML = '';
+
+    const preview = document.createElement('div');
+    preview.className = 'day24-preview';
+    preview.appendChild(canvas);
+    container.appendChild(preview);
+
+    const actions = document.createElement('div');
+    actions.className = 'day24-actions';
+    actions.innerHTML = `
+      <button class="recipe-pdf-btn" id="day24Download">
+        <svg viewBox="0 0 24 24"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 4h14v-2H5v2z"/></svg>
+        📥 Скачать открытку
+      </button>
+      <button class="day24-secondary-btn" id="day24Share">
+        📤 Поделиться
+      </button>
+      <button class="day24-secondary-btn" id="day24Regen">
+        🎲 Другой фон
+      </button>
+      <button class="day24-secondary-btn" id="day24NewText">
+        ✏️ Изменить текст
+      </button>
+    `;
+    container.appendChild(actions);
+
+    document.getElementById('day24Download').addEventListener('click', () => {
+      downloadCanvasAs(canvas, 'eleansy_postcard_' + Date.now() + '.png');
+      logEvent('day24_download', { day: 24 });
+    });
+
+    document.getElementById('day24Share').addEventListener('click', async () => {
+      logEvent('day24_share', { day: 24 });
+      await shareCanvasAs(canvas, 'eleansy_postcard.png');
+    });
+
+    document.getElementById('day24Regen').addEventListener('click', () => {
+      generateDay24Postcard(container);
+    });
+
+    document.getElementById('day24NewText').addEventListener('click', () => {
+      showDay24Editor(container);
+    });
+  }
+
+  function downloadCanvasAs(canvas, filename) {
+    try {
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } catch (e) {
+      alert('Не удалось скачать. Попробуй сделать скриншот.');
+    }
+  }
+
+  async function shareCanvasAs(canvas, filename) {
+    if (navigator.share && navigator.canShare) {
+      try {
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        if (blob) {
+          const file = new File([blob], filename, { type: 'image/png' });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: 'Моя открытка', text: 'Моя новогодняя открытка из адвента eLeansy!' });
+            return;
+          }
+        }
+      } catch (e) {}
+    }
+    downloadCanvasAs(canvas, filename);
+    setTimeout(() => {
+      if (confirm('Открытка сохранена! Открыть чат канала, чтобы отправить её туда?')) {
+        window.open(CHANNEL_URL, '_blank');
+      }
+    }, 300);
+  }
+
+  document.getElementById('day24ModalClose').addEventListener('click', () => closeModal('day24Modal'));
+  document.getElementById('day24Modal').addEventListener('click', (e) => { if (e.target.id === 'day24Modal') closeModal('day24Modal'); });
 
  
   /* ===================================================================
