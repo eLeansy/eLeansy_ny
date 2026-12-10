@@ -159,7 +159,7 @@
   @keyframes popIn { from { transform: scale(0.75); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   .modal-close { position: absolute; top: 6px; right: 12px; font-size: 2rem;
     color: #daa520; background: none; border: none; cursor: pointer; line-height: 1;
-    transition: transform 0.2s, color 0.2s; }
+    transition: transform 0.2s, color 0.2s; z-index: 1; }
   .modal-close:hover { transform: scale(1.2); color: #ffd700; }
   .modal-day { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 0.95rem;
     color: #a0d8ff; letter-spacing: 3px; margin-bottom: 6px; }
@@ -181,6 +181,54 @@
     white-space: nowrap; box-shadow: 0 0 15px rgba(255,215,0,0.5); }
   .copy-btn:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(255,215,0,0.8); }
   .copy-btn.copied { background: linear-gradient(135deg, #4dff88, #2a8f4a); color: #0a1a2f; }
+
+  /* ===== TRUTH/ACTION MODAL ===== */
+  .ta-modal-content { max-width: 520px; }
+   .ta-atmosphere {
+    display: block;
+    width: calc(100% + 48px);
+    margin: -30px -24px 16px -24px;
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 14px 14px 0 0;
+    border-bottom: 2px solid #d4af37;
+  }
+  .ta-intro { color: #c0e4ff; font-size: 0.95rem; line-height: 1.55; margin-bottom: 18px; text-align: center; }
+  .ta-buttons { display: flex; gap: 14px; margin: 20px 0 10px; }
+  .ta-btn { flex: 1; padding: 16px 12px; border-radius: 12px; border: 2px solid;
+    cursor: pointer; font-size: 1.05rem; font-family: 'Bebas Neue', Impact, sans-serif;
+    letter-spacing: 1.5px; transition: all 0.25s ease; line-height: 1.2; }
+  .ta-btn.truth { background: linear-gradient(135deg, #4a90d9, #2a5a8f); border-color: #6ab0ff; color: #fff; box-shadow: 0 0 20px rgba(100,200,255,0.35); }
+  .ta-btn.action { background: linear-gradient(135deg, #ffd700, #daa520); border-color: #ffd700; color: #1a3a5f; box-shadow: 0 0 20px rgba(255,215,0,0.35); }
+  .ta-btn:hover { transform: scale(1.04); }
+  .ta-question { background: rgba(10,26,47,0.75); border: 1px solid rgba(150,200,255,0.35);
+    border-radius: 12px; padding: 16px 18px; margin: 16px 0; color: #e0f0ff;
+    font-size: 1rem; line-height: 1.55; text-align: left; }
+  .ta-category-label { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 0.85rem;
+    letter-spacing: 3px; color: #a0d8ff; margin-bottom: 6px; }
+  .ta-category-label.action-label { color: #ffd700; }
+  .ta-textarea { width: 100%; min-height: 90px; padding: 12px 14px; border-radius: 10px;
+    border: 1px solid rgba(150,200,255,0.35); background: rgba(10,26,47,0.75);
+    color: #e0f0ff; font-size: 0.95rem; font-family: inherit; resize: vertical;
+    margin-bottom: 12px; line-height: 1.4; }
+  .ta-textarea:focus { outline: none; border-color: #ffd700; box-shadow: 0 0 12px rgba(255,215,0,0.3); }
+  .ta-textarea::placeholder { color: #6a8ab0; }
+  .ta-send-btn { width: 100%; padding: 14px; border: none; border-radius: 30px;
+    background: linear-gradient(135deg, #ffd700, #daa520); color: #1a3a5f;
+    font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.25s ease;
+    box-shadow: 0 0 20px rgba(255,215,0,0.5); font-family: inherit; }
+  .ta-send-btn:hover:not(:disabled) { transform: scale(1.02); box-shadow: 0 0 30px rgba(255,215,0,0.75); }
+  .ta-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .ta-success { background: rgba(77,255,136,0.12); border: 1px solid rgba(77,255,136,0.5);
+    border-radius: 12px; padding: 16px; margin: 14px 0; color: #4dff88;
+    font-size: 0.95rem; line-height: 1.5; text-align: center; }
+  .ta-channel-btn { display: inline-flex; align-items: center; justify-content: center;
+    gap: 8px; width: 100%; padding: 14px; border-radius: 30px;
+    background: linear-gradient(135deg, #4a90d9, #2a5a8f); color: #fff;
+    text-decoration: none; font-weight: 700; font-size: 1rem; margin-top: 10px;
+    box-shadow: 0 0 20px rgba(100,200,255,0.5); transition: all 0.25s ease; }
+  .ta-channel-btn:hover { transform: scale(1.02); box-shadow: 0 0 30px rgba(100,200,255,0.8); }
+  .ta-channel-btn svg { width: 20px; height: 20px; fill: #fff; }
 
   .fallback-screen { position: fixed; inset: 0; z-index: 9000;
     background: radial-gradient(ellipse at top, #1a3a5f 0%, #0a1a2f 100%);
@@ -236,6 +284,15 @@
   .admin-warning { background: rgba(255,180,0,0.12); border: 1px solid rgba(255,180,0,0.4);
     border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; color: #ffd700;
     font-size: 0.88rem; line-height: 1.5; }
+  .admin-answer { background: rgba(10,26,47,0.7); border: 1px solid rgba(150,200,255,0.15);
+    border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; }
+  .admin-answer .ans-meta { font-size: 0.82rem; color: #7a9bc0; margin-bottom: 6px; }
+  .admin-answer .ans-q { color: #a0d8ff; font-size: 0.9rem; margin-bottom: 6px; font-style: italic; }
+  .admin-answer .ans-a { color: #e0f0ff; font-size: 0.95rem; line-height: 1.5; word-break: break-word; }
+  .admin-answer .ans-tag { display: inline-block; padding: 1px 8px; border-radius: 8px;
+    font-size: 0.75rem; font-weight: 700; margin-right: 6px; }
+  .admin-answer .ans-tag.truth { background: #4a90d9; color: #fff; }
+  .admin-answer .ans-tag.action { background: #ffd700; color: #1a3a5f; }
 
   body.blocked .site-header,
   body.blocked .char-slot,
@@ -257,6 +314,7 @@
     .socials a svg { width: 17px; height: 17px; }
     .thought-bubble { font-size: 0.95rem; padding: 10px 16px; max-width: 200px; }
     .window .num { -webkit-text-stroke: 1px #0a1a2f; }
+    .ta-btn { padding: 14px 8px; font-size: 0.95rem; }
   }
 </style>
 </head>
@@ -336,15 +394,27 @@
     </div>
   </div>
 
+  <div class="modal" id="taModal">
+    <div class="modal-content ta-modal-content">
+      <button class="modal-close" id="taModalClose">×</button>
+      <div class="modal-day">11 ДЕКАБРЯ</div>
+      <h2 class="modal-title">ПРАВДА ИЛИ ДЕЙСТВИЕ</h2>
+      <img src="advent_day11.jpg" alt="" class="ta-atmosphere" onerror="this.style.display='none'">
+      <div id="taContent"></div>
+    </div>
+  </div>
+
 <script>
 /* =====================================================================
    КОНФИГ
    ===================================================================== */
-const TEST_MODE      = false;
+const TEST_MODE      = true;
 const START_DATE     = new Date(2026, 11, 11);
 const BOT_USERNAME   = 'eLeansy_ny2026_bot';
+const CHANNEL_URL    = 'https://t.me/eLeansytg';
 const ADMIN_SECRET   = 'eleansy_admin_2026';
 const ANALYTICS_URL  = 'https://eleansy-advent-default-rtdb.europe-west1.firebasedatabase.app/events.json';
+const ANSWERS_URL    = 'https://eleansy-advent-default-rtdb.europe-west1.firebasedatabase.app/answers.json';
 
 /* =====================================================================
    TELEGRAM MINI APP
@@ -457,7 +527,7 @@ if (isAdmin) {
 function initAdvent() {
 
   const DAYS = [
-    { dayNum: 11, date: '11 декабря', title: 'Правда или действие', placeholder: 'Бодрый старт — живой движ и шаринг в ТГ.' },
+    { dayNum: 11, date: '11 декабря', title: 'Правда или действие', placeholder: '' },
     { dayNum: 12, date: '12 декабря', title: 'Тест «С кем бы ты подружился в Тейвате»', placeholder: 'Легко заходит и сразу тянет кинуть результат в чат.' },
     { dayNum: 13, date: '13 декабря', title: 'Стикер-пак + Билет №1', placeholder: 'Топовая награда + первый билет.' },
     { dayNum: 14, date: '14 декабря', title: 'Рецепт от eLeansy', placeholder: 'Тёплое, уютное. (Карточка блюда.)' },
@@ -477,6 +547,32 @@ function initAdvent() {
     { dayNum: 28, date: '28 декабря', title: '«Письмо себе в 2027»', placeholder: 'Письмо в будущий год.' },
     { dayNum: 29, date: '29 декабря', title: '«Ёлка комьюнити eLeansy»', placeholder: 'Игрушки с подписями на ёлку.' },
     { dayNum: 30, date: '30 декабря', title: 'Закрытое видео + письмо-благодарность + Билет №3', placeholder: 'Финал.' },
+  ];
+
+   const TRUTHS = [
+    'Твой самый нелепый способ умереть в Тейвате — упал(-а) с обрыва? Утонул(-а)? Сгорел(-а) от собственного костра?',
+    'Признайся: ты бы хотел(а), чтобы Паймон стала играбельной? Какой элемент ей бы дал(а) и почему?',
+    'Какой персонаж тебя бесит, но ты всё равно его качаешь?',
+    'Твой самый позорный момент в кооперативе — что случилось? (мы все падали, не стесняйся)',
+    'Признайся, ты когда-нибудь представлял(а), как празднуешь Новый год с персонажем из Тейвата? С кем именно?',
+    'Признайся: сколько раз ты забывал(а) забрать награду с босса или дерева после победы?',
+    'Ты когда-нибудь удалял(-а) игру?',
+    'Ты когда-нибудь специально проигрывал(а) боссу, чтобы посмотреть, что будет? Признавайся.',
+    'Какого персонажа ты прокачал(-а), но не используешь его?',
+    'Самая странная вещь, которую ты делал(а) в игре просто так, без цели? (Например: «час стоял(а) на скале и смотрел(а) на закат».)'
+  ];
+
+   const ACTIONS = [
+    'Победи любого босса самым слабым отрядом (мин. уровень, без еды) — скинь скрин победы.',
+    'Купи у любого НПС самую странную вещь — скинь скрин покупки.',
+    'Скинь скрин своего самого прокачанного персонажа — вместе с билдом, если не стыдно.',
+    'Найди самого странного НПС в Тейвате и сфоткайся с ним — скрин в студию.',
+    'Покажи скрин самого ужасного артефакта в твоём инвентаре.',
+    'Сделай скрин, где твой персонаж стоит в самой нелепой позе или месте — чем абсурднее, тем лучше.',
+    'Покажи скрин любого НПС, который тебе нравится — и почему именно он?',
+    'Что ты хранишь в инвентаре и не открываешь, потому что жалко?',
+    'Скинь скрин любимой локации в Тейвате — где ты любишь стоять и просто смотреть?',
+    'Скинь скрин карты — где сейчас твой персонаж и что он там делает?'
   ];
 
   function getDayDate(index) {
@@ -594,6 +690,17 @@ function initAdvent() {
     const state = getDayState(index);
     if (state === 'locked') { showThoughtBubble(`Откроется ${day.date}`, cell); return; }
     if (state === 'missed') { showThoughtBubble('Этот день уже прошёл', cell); return; }
+
+    if (day.dayNum === 11) {
+      if (!isOpenedToday(day.dayNum)) {
+        saveUserOpened(day.dayNum);
+        logEvent('window_open', { day: day.dayNum });
+        renderWindow(cell, index);
+      }
+      openTAModal();
+      return;
+    }
+
     if (isOpenedToday(day.dayNum)) {
       openModal(index);
     } else {
@@ -619,8 +726,116 @@ function initAdvent() {
   document.getElementById('shareModalClose').addEventListener('click', () => closeModal('shareModal'));
   document.getElementById('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal('modal'); });
   document.getElementById('shareModal').addEventListener('click', (e) => { if (e.target.id === 'shareModal') closeModal('shareModal'); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); } });
 
+  /* ===================================================================
+     TRUTH / ACTION (день 11)
+     =================================================================== */
+  let taLastTruthIdx = -1;
+  let taLastActionIdx = -1;
+
+  function pickRandom(arr, lastIdx) {
+    if (arr.length === 1) return { idx: 0, text: arr[0] };
+    let idx;
+    do { idx = Math.floor(Math.random() * arr.length); }
+    while (idx === lastIdx);
+    return { idx, text: arr[idx] };
+  }
+
+  function openTAModal() {
+    const container = document.getElementById('taContent');
+    container.innerHTML = `
+      <p class="ta-intro">Выбери свою судьбу. Правда — признайся. Действие — докажи.</p>
+      <div class="ta-buttons">
+        <button class="ta-btn truth" id="taTruthBtn">ПРАВДА</button>
+        <button class="ta-btn action" id="taActionBtn">ДЕЙСТВИЕ</button>
+      </div>
+    `;
+    document.getElementById('taTruthBtn').addEventListener('click', () => showTA('truth'));
+    document.getElementById('taActionBtn').addEventListener('click', () => showTA('action'));
+    document.getElementById('taModal').classList.add('show');
+  }
+
+  function showTA(category) {
+    const container = document.getElementById('taContent');
+    const isTruth = category === 'truth';
+    const picked = isTruth
+      ? (() => { const p = pickRandom(TRUTHS, taLastTruthIdx); taLastTruthIdx = p.idx; return p; })()
+      : (() => { const p = pickRandom(ACTIONS, taLastActionIdx); taLastActionIdx = p.idx; return p; })();
+
+    container.innerHTML = `
+      <div class="ta-category-label ${isTruth ? '' : 'action-label'}">
+        ${isTruth ? '🤔 ПРАВДА' : '😈 ДЕЙСТВИЕ'}
+      </div>
+      <div class="ta-question">${escapeHtml(picked.text)}</div>
+      <textarea class="ta-textarea" id="taAnswer" placeholder="${isTruth ? 'Твой ответ...' : 'Опиши, что сделал(а), или прикрепи ссылку на скрин в чате канала...'}"></textarea>
+      <button class="ta-send-btn" id="taSendBtn" disabled>ОТПРАВИТЬ</button>
+      <p class="modal-hint" style="text-align:center;">Самые смешные ответы и скрины попадут в альбом воспоминаний eLeansy.</p>
+    `;
+
+    const textarea = document.getElementById('taAnswer');
+    const sendBtn = document.getElementById('taSendBtn');
+
+    textarea.addEventListener('input', () => {
+      sendBtn.disabled = textarea.value.trim().length === 0;
+    });
+
+    sendBtn.addEventListener('click', async () => {
+      const answer = textarea.value.trim();
+      if (!answer) return;
+      sendBtn.disabled = true;
+      sendBtn.textContent = '⏳ Отправка...';
+
+      await saveAnswer({
+        day: 11,
+        category,
+        question: picked.text,
+        answer
+      });
+
+      container.innerHTML = `
+        <div class="ta-category-label ${isTruth ? '' : 'action-label'}">
+          ${isTruth ? '🤔 ПРАВДА' : '😈 ДЕЙСТВИЕ'}
+        </div>
+        <div class="ta-question">${escapeHtml(picked.text)}</div>
+        <div class="ta-success">✅ Ответ сохранён! Спасибо 💜</div>
+        <p style="color:#c0e4ff;font-size:0.9rem;line-height:1.5;margin-bottom:6px;text-align:center;">Теперь скинь свой ответ (и скрин, если было действие) в чат канала — самые смешные попадут в альбом воспоминаний!</p>
+        <a href="${CHANNEL_URL}" target="_blank" rel="noopener" class="ta-channel-btn">
+          <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          Открыть чат канала
+        </a>
+      `;
+    });
+  }
+
+  document.getElementById('taModalClose').addEventListener('click', () => closeModal('taModal'));
+  document.getElementById('taModal').addEventListener('click', (e) => { if (e.target.id === 'taModal') closeModal('taModal'); });
+
+  async function saveAnswer(payload) {
+    const data = {
+      ts: Date.now(),
+      uid: userUid,
+      username: userUsername,
+      name: userName,
+      ...payload
+    };
+    logEvent('answer_' + payload.category, { day: payload.day });
+    if (!ANSWERS_URL) return;
+    try {
+      await fetch(ANSWERS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+        keepalive: true
+      });
+    } catch (e) {
+      console.warn('Не удалось сохранить ответ:', e);
+    }
+  }
+
+  /* ===================================================================
+     ПЕРСОНАЖИ
+     =================================================================== */
   (function initCharacters() {
     const charLeft = document.getElementById('charLeft');
     const charRight = document.getElementById('charRight');
@@ -694,7 +909,7 @@ function renderAdmin() {
 
   document.getElementById('adminInner').innerHTML = `
     <h1>АДМИН-ПАНЕЛЬ</h1>
-    <p class="admin-sub">Данные внизу — из Firebase (все пользователи). Секции «Текущий пользователь» и «События» — из этого браузера (localStorage).</p>
+    <p class="admin-sub">Данные внизу — из Firebase. Секции «Текущий пользователь» и «События» — из этого браузера.</p>
 
     <div class="admin-section">
       <h2>👤 Текущий пользователь (этот браузер)</h2>
@@ -702,7 +917,7 @@ function renderAdmin() {
         <li><b>UID:</b> ${escapeHtml(userUid) || '—'}</li>
         <li><b>Username:</b> ${userUsername ? '@' + escapeHtml(userUsername) : '—'}</li>
         <li><b>Имя:</b> ${escapeHtml(userName) || '—'}</li>
-        <li><b>Источник:</b> ${escapeHtml(userSource) || '—'} (telegram / link / saved)</li>
+        <li><b>Источник:</b> ${escapeHtml(userSource) || '—'}</li>
         <li><b>Из Telegram Mini App:</b> ${tg && tg.initData ? 'да' : 'нет'}</li>
       </ul>
     </div>
@@ -710,6 +925,12 @@ function renderAdmin() {
     <div class="admin-section">
       <h2>🎁 Открытые окошки этого браузера (${opened.length} из 20)</h2>
       <p>${opened.length ? escapeHtml(opened.join(', ')) : 'Пока ничего не открыто'}</p>
+    </div>
+
+    <div class="admin-section">
+      <h2>💬 Ответы на Правду/Действие (день 11)</h2>
+      <button class="admin-refresh-btn" onclick="window.__refreshAnswers()">🔄 Обновить ответы</button>
+      <div id="answersList"><p style="color:#7a9bc0;">Загрузка...</p></div>
     </div>
 
     <div class="admin-section">
@@ -734,11 +955,6 @@ function renderAdmin() {
       <button onclick="window.__exportAdmin()">📋 Скопировать JSON</button>
       <button onclick="localStorage.removeItem('eleansy_events_${escapeHtml(uid)}'); location.reload()">🗑 Очистить события</button>
     </div>
-
-    <div class="admin-section admin-note">
-      <h2>📌 Что делает «🧹 Очистить старые записи»</h2>
-      <p>Удаляет из Firebase события, у которых UID — не чистые цифры (например, старые записи с <code>{tg_id}</code>, <code>{username}</code> или HTML-ссылкой <code>&lt;a href=...&gt;</code>). Чистые события не трогает. Действие необратимо.</p>
-    </div>
   `;
 
   window.__exportAdmin = () => {
@@ -753,9 +969,74 @@ function renderAdmin() {
   };
 
   window.__refreshAdmin = loadFirebaseUsers;
+  window.__refreshAnswers = loadAnswers;
   window.__cleanupFirebase = cleanupFirebase;
 
+  loadAnswers();
   loadFirebaseUsers();
+}
+
+async function loadAnswers() {
+  const container = document.getElementById('answersList');
+  if (!container) return;
+  container.innerHTML = '<p style="color:#7a9bc0;">Загрузка ответов...</p>';
+
+  if (!ANSWERS_URL) {
+    container.innerHTML = '<p style="color:#ff8080;">⚠️ ANSWERS_URL не настроен.</p>';
+    return;
+  }
+
+  let raw = [];
+  try {
+    const res = await fetch(ANSWERS_URL, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (data) {
+      for (const [key, val] of Object.entries(data)) {
+        if (val && typeof val === 'object') raw.push({ _key: key, ...val });
+      }
+    }
+  } catch (e) {
+    container.innerHTML = `<p style="color:#ff8080;">⚠️ Не удалось загрузить ответы: ${escapeHtml(e.message || e)}</p>`;
+    return;
+  }
+
+  if (!raw.length) {
+    container.innerHTML = '<p style="color:#7a9bc0;">Пока нет ответов. Как только игроки начнут отвечать — появятся здесь.</p>';
+    return;
+  }
+
+  raw.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+
+  const truthCount = raw.filter(a => a.category === 'truth').length;
+  const actionCount = raw.filter(a => a.category === 'action').length;
+
+  const summary = `
+    <p style="color:#c0e4ff;margin-bottom:14px;line-height:1.7;">
+      📊 Всего ответов: <b style="color:#ffd700;">${raw.length}</b> &nbsp;·&nbsp;
+      🤔 Правда: <b style="color:#4a90d9;">${truthCount}</b> &nbsp;·&nbsp;
+      😈 Действие: <b style="color:#ffd700;">${actionCount}</b>
+    </p>
+  `;
+
+  const cards = raw.map(a => {
+    const catLabel = a.category === 'truth' ? 'ПРАВДА' : 'ДЕЙСТВИЕ';
+    const catClass = a.category === 'truth' ? 'truth' : 'action';
+    const ts = a.ts ? new Date(a.ts).toLocaleString('ru-RU') : '—';
+    const who = a.username ? '@' + a.username : (a.name || a.uid || '—');
+    return `
+      <div class="admin-answer">
+        <div class="ans-meta">
+          <span class="ans-tag ${catClass}">${catLabel}</span>
+          ${escapeHtml(who)} · <small>${escapeHtml(ts)}</small>
+        </div>
+        <div class="ans-q">${escapeHtml(a.question || '')}</div>
+        <div class="ans-a">${escapeHtml(a.answer || '')}</div>
+      </div>
+    `;
+  }).join('');
+
+  container.innerHTML = summary + cards;
 }
 
 async function loadFirebaseUsers() {
@@ -789,7 +1070,7 @@ async function loadFirebaseUsers() {
   }
 
   if (!rawEntries.length) {
-    container.innerHTML = '<p style="color:#7a9bc0;">Пока ни одного события в Firebase. Открой окошко — и оно появится.</p>';
+    container.innerHTML = '<p style="color:#7a9bc0;">Пока ни одного события в Firebase.</p>';
     return;
   }
 
@@ -818,7 +1099,6 @@ async function loadFirebaseUsers() {
       if (e.ts > u.lastSeen)  u.lastSeen  = e.ts;
     }
     if (e.type === 'window_open' && e.day) u.openedDays.add(e.day);
-    // Берём username/name только если чистые (без {})
     if (e.username && !String(e.username).includes('{')) u.username = e.username;
     if (e.name && !String(e.name).includes('{')) u.name = e.name;
     if (e.source) u.source = e.source;
@@ -832,8 +1112,7 @@ async function loadFirebaseUsers() {
   let warningHtml = '';
   if (dirtyCount > 0) {
     warningHtml = `<div class="admin-warning">
-      ⚠️ Найдено <b>${dirtyCount}</b> старых/битых записей в Firebase (UID не чистые цифры).
-      Они объединены с чистыми по цифрам, но лучше нажать <b>«🧹 Очистить старые записи»</b>.
+      ⚠️ Найдено <b>${dirtyCount}</b> старых/битых записей. Нажми <b>«🧹 Очистить старые записи»</b>.
     </div>`;
   }
 
@@ -875,16 +1154,13 @@ async function loadFirebaseUsers() {
 }
 
 async function cleanupFirebase() {
-  if (!confirm('Удалить из Firebase все записи с битыми UID (старые {tg_id}, {username}, HTML-ссылки)? Чистые записи не тронем. Действие необратимо.')) return;
-
+  if (!confirm('Удалить из Firebase все записи с битыми UID? Чистые записи не тронем.')) return;
   const container = document.getElementById('firebaseUsersList');
   if (container) container.innerHTML = '<p style="color:#ffd700;">⏳ Чищу Firebase...</p>';
-
   try {
     const res = await fetch(ANALYTICS_URL, { cache: 'no-store' });
     const data = await res.json();
     const baseUrl = ANALYTICS_URL.replace(/\.json$/, '');
-
     let deleted = 0, kept = 0;
     for (const [key, event] of Object.entries(data || {})) {
       if (!event || typeof event !== 'object') continue;
@@ -900,7 +1176,7 @@ async function cleanupFirebase() {
         kept++;
       }
     }
-    alert(`Готово!\nУдалено битых записей: ${deleted}\nОставлено чистых: ${kept}`);
+    alert(`Готово!\nУдалено битых: ${deleted}\nОставлено чистых: ${kept}`);
   } catch (e) {
     alert('Ошибка: ' + e.message);
   }
@@ -911,8 +1187,8 @@ console.log('%c=== ДИАГНОСТИКА ===', 'color:#ffd700;font-weight:bold;
 console.log('TEST_MODE:', TEST_MODE);
 console.log('Telegram Mini App:', !!(tg && tg.initData));
 console.log('USER UID:', userUid || '(не определён)');
-console.log('Firebase:', ANALYTICS_URL || '(не настроен)');
-console.log('Сброс прогресса: window.resetAdvent()');
+console.log('Firebase events:', ANALYTICS_URL || '(не настроен)');
+console.log('Firebase answers:', ANSWERS_URL || '(не настроен)');
 console.log('Админка: добавь ?admin=' + ADMIN_SECRET + ' к URL');
 </script>
 </body>
