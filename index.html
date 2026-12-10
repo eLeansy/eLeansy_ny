@@ -1181,6 +1181,173 @@
     line-height: 1.5;
     text-align: center;
   }
+
+ 
+  /* ===== DAY 29 MODAL ===== */
+  .day29-modal-content { max-width: 560px; padding-top: 0; }
+  .day29-top-pad { padding-top: 30px; }
+  .day29-intro { color: #c0e4ff; font-size: 0.92rem; line-height: 1.55; margin-bottom: 12px; text-align: center; }
+  .day29-tree-wrap {
+    position: relative;
+    margin: 14px auto;
+    max-width: 100%;
+    display: inline-block;
+    user-select: none;
+  }
+  .day29-tree-img {
+    display: block;
+    max-height: 55vh;
+    width: auto;
+    max-width: 100%;
+    border-radius: 8px;
+    margin: 0 auto;
+  }
+  .day29-tree-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10,26,47,0.5);
+    border: 2px dashed rgba(150,200,255,0.3);
+    border-radius: 12px;
+    min-height: 400px;
+    min-width: 280px;
+    font-size: 18rem;
+    line-height: 1;
+    color: #4dff88;
+  }
+  .day29-tree-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .day29-slot {
+    position: absolute;
+    width: 5%;
+    aspect-ratio: 1/1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: rgba(255,215,0,0.15);
+    border: 1px dashed rgba(255,215,0,0.5);
+    pointer-events: auto;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .day29-slot:hover {
+    background: rgba(255,215,0,0.35);
+    border-color: #ffd700;
+    transform: translate(-50%, -50%) scale(1.3);
+  }
+  .day29-slot.selected {
+    background: rgba(77,255,136,0.5);
+    border: 2px solid #4dff88;
+    transform: translate(-50%, -50%) scale(1.4);
+    box-shadow: 0 0 15px rgba(77,255,136,0.8);
+  }
+  .day29-ornament {
+    position: absolute;
+    width: 7%;
+    aspect-ratio: 1/1;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(14px, 4vw, 28px);
+    cursor: help;
+    z-index: 5;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+    transition: transform 0.2s;
+  }
+  .day29-ornament:hover {
+    transform: translate(-50%, -50%) scale(1.3);
+    z-index: 10;
+  }
+  .day29-ornament img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+  .day29-ornament.mine {
+    filter: drop-shadow(0 0 8px rgba(255,215,0,1)) drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+    animation: day29MinePulse 2s ease-in-out infinite;
+  }
+  @keyframes day29MinePulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.15); }
+  }
+  .day29-toys-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin: 14px 0;
+    max-height: 180px;
+    overflow-y: auto;
+    padding: 8px;
+    background: rgba(10,26,47,0.6);
+    border: 1px solid rgba(150,200,255,0.2);
+    border-radius: 10px;
+  }
+  .day29-toy {
+    aspect-ratio: 1/1;
+    border-radius: 10px;
+    border: 2px solid rgba(150,200,255,0.3);
+    background: rgba(10,26,47,0.7);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(20px, 5vw, 30px);
+    padding: 4px;
+  }
+  .day29-toy:hover { background: rgba(74,144,217,0.3); border-color: #6ab0ff; transform: scale(1.05); }
+  .day29-toy.selected {
+    background: rgba(77,255,136,0.3);
+    border-color: #4dff88;
+    box-shadow: 0 0 12px rgba(77,255,136,0.6);
+  }
+  .day29-toy img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+  .day29-hint { text-align: center; color: #7a9bc0; font-size: 0.82rem; margin: 8px 0; font-style: italic; }
+  .day29-char-counter { text-align: right; color: #7a9bc0; font-size: 0.75rem; margin-top: -6px; margin-bottom: 10px; }
+  .day29-success {
+    background: rgba(77,255,136,0.12);
+    border: 1px solid rgba(77,255,136,0.5);
+    border-radius: 12px;
+    padding: 14px;
+    margin: 12px 0;
+    color: #4dff88;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+  .day29-slot-tip {
+    background: rgba(10,26,47,0.95);
+    color: #e0f0ff;
+    font-size: 0.78rem;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(150,200,255,0.4);
+    position: absolute;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    z-index: 100;
+    pointer-events: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+    display: none;
+  }
+  .day29-ornament:hover .day29-slot-tip { display: block; }
+
+  @media (max-width: 768px) {
+    .day29-toy { font-size: 20px; }
+    .day29-tree-img { max-height: 45vh; }
+  }
  
   @media (max-width: 768px) {
     .day20-table { padding: 8px; gap: 5px; }
@@ -1584,6 +1751,18 @@
       </div>
     </div>
   </div>
+
+  <div class="modal" id="day29Modal">
+    <div class="modal-content day29-modal-content">
+      <img src="advent_day29.jpg" alt="" class="ta-atmosphere" onerror="this.style.display='none'">
+      <button class="modal-close" id="day29ModalClose" style="top: 6px; right: 12px;">×</button>
+      <div class="day29-top-pad">
+        <div class="modal-day">29 ДЕКАБРЯ</div>
+        <h2 class="modal-title">ЁЛКА КОМЬЮНИТИ</h2>
+        <div id="day29Content"></div>
+      </div>
+    </div>
+  </div>
  
 <script>
 /* =====================================================================
@@ -1606,6 +1785,7 @@ const TOAST_BEG_URL  = FB_BASE + '/toast_beginnings.json';
 const TOAST_END_URL  = FB_BASE + '/toast_endings.json';
 const SANTA_WISHES_URL = FB_BASE + '/santa_wishes.json';
 const LETTERS_URL    = FB_BASE + '/letters_2027.json';
+const TREE_URL       = FB_BASE + '/tree_ornaments.json';
 
 /* =====================================================================
    TELEGRAM MINI APP
@@ -1915,6 +2095,7 @@ function initAdvent() {
     localStorage.removeItem('eleansy_day26_' + userUid);
     localStorage.removeItem('eleansy_day27_' + userUid);
     localStorage.removeItem('eleansy_day28_' + userUid);
+    localStorage.removeItem('eleansy_day29_' + userUid);
     location.reload();
   };
 
@@ -2033,6 +2214,7 @@ function initAdvent() {
     if (day.dayNum === 26) { openDay26Modal(); return; }
     if (day.dayNum === 27) { openDay27Modal(); return; }
     if (day.dayNum === 28) { openDay28Modal(); return; }
+    if (day.dayNum === 29) { openDay29Modal(); return; }
 
     openModal(index);
   }
@@ -2052,7 +2234,7 @@ function initAdvent() {
   document.getElementById('shareModalClose').addEventListener('click', () => closeModal('shareModal'));
   document.getElementById('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal('modal'); });
   document.getElementById('shareModal').addEventListener('click', (e) => { if (e.target.id === 'shareModal') closeModal('shareModal'); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); closeModal('memeModal'); closeModal('wallpaperModal'); closeModal('matryoshkaModal'); closeModal('paimonComplimentModal'); closeModal('giftAdviceModal'); closeModal('day20Modal'); closeModal('day21Modal'); closeModal('day22Modal'); closeModal('day23Modal'); closeModal('day24Modal'); closeModal('day25Modal'); closeModal('day26Modal'); closeModal('day27Modal'); closeModal('day28Modal'); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); closeModal('memeModal'); closeModal('wallpaperModal'); closeModal('matryoshkaModal'); closeModal('paimonComplimentModal'); closeModal('giftAdviceModal'); closeModal('day20Modal'); closeModal('day21Modal'); closeModal('day22Modal'); closeModal('day23Modal'); closeModal('day24Modal'); closeModal('day25Modal'); closeModal('day26Modal'); closeModal('day27Modal'); closeModal('day28Modal'); closeModal('day29Modal'); } });
 
   /* ===================================================================
      TRUTH / ACTION (день 11)
@@ -4879,6 +5061,339 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMod
   document.getElementById('day28ModalClose').addEventListener('click', () => closeModal('day28Modal'));
   document.getElementById('day28Modal').addEventListener('click', (e) => { if (e.target.id === 'day28Modal') closeModal('day28Modal'); });
 
+   /* ===================================================================
+     ДЕНЬ 29 — ЁЛКА КОМЬЮНИТИ
+     =================================================================== */
+  const DAY29_SLOTS = [
+    { i: 0, x: 44.6, y: 20.9 }, { i: 1, x: 47.6, y: 20.9 },
+    { i: 2, x: 42.4, y: 25.9 }, { i: 3, x: 46.4, y: 25.9 }, { i: 4, x: 50.4, y: 25.9 },
+    { i: 5, x: 40, y: 30.9 }, { i: 6, x: 44.5, y: 30.9 }, { i: 7, x: 48.9, y: 30.9 }, { i: 8, x: 53.4, y: 30.9 },
+    { i: 9, x: 37.5, y: 35.9 }, { i: 10, x: 42.2, y: 35.9 }, { i: 11, x: 47, y: 35.9 }, { i: 12, x: 51.7, y: 35.9 }, { i: 13, x: 56.5, y: 35.9 },
+    { i: 14, x: 34.9, y: 41 }, { i: 15, x: 39.8, y: 41 }, { i: 16, x: 44.8, y: 41 }, { i: 17, x: 49.7, y: 41 }, { i: 18, x: 54.7, y: 41 }, { i: 19, x: 59.6, y: 41 },
+    { i: 20, x: 32.3, y: 46 }, { i: 21, x: 37.3, y: 46 }, { i: 22, x: 42.4, y: 46 }, { i: 23, x: 47.5, y: 46 }, { i: 24, x: 52.6, y: 46 }, { i: 25, x: 57.7, y: 46 }, { i: 26, x: 62.8, y: 46 },
+    { i: 27, x: 29.6, y: 51 }, { i: 28, x: 34.8, y: 51 }, { i: 29, x: 40, y: 51 }, { i: 30, x: 45.2, y: 51 }, { i: 31, x: 50.4, y: 51 }, { i: 32, x: 55.6, y: 51 }, { i: 33, x: 60.8, y: 51 }, { i: 34, x: 66, y: 51 },
+    { i: 35, x: 27, y: 56 }, { i: 36, x: 32.3, y: 56 }, { i: 37, x: 37.5, y: 56 }, { i: 38, x: 42.8, y: 56 }, { i: 39, x: 48.1, y: 56 }, { i: 40, x: 53.4, y: 56 }, { i: 41, x: 58.6, y: 56 }, { i: 42, x: 63.9, y: 56 }, { i: 43, x: 69.2, y: 56 },
+    { i: 44, x: 24.3, y: 61 }, { i: 45, x: 29.7, y: 61 }, { i: 46, x: 35, y: 61 }, { i: 47, x: 40.4, y: 61 }, { i: 48, x: 45.7, y: 61 }, { i: 49, x: 51, y: 61 }, { i: 50, x: 56.4, y: 61 }, { i: 51, x: 61.7, y: 61 }, { i: 52, x: 67.1, y: 61 }, { i: 53, x: 72.4, y: 61 },
+    { i: 54, x: 21.7, y: 66 }, { i: 55, x: 27.1, y: 66 }, { i: 56, x: 32.5, y: 66 }, { i: 57, x: 37.9, y: 66 }, { i: 58, x: 43.3, y: 66 }, { i: 59, x: 48.7, y: 66 }, { i: 60, x: 54, y: 66 }, { i: 61, x: 59.4, y: 66 }, { i: 62, x: 64.8, y: 66 }, { i: 63, x: 70.2, y: 66 }, { i: 64, x: 75.6, y: 66 },
+    { i: 65, x: 19, y: 71 }, { i: 66, x: 24.4, y: 71 }, { i: 67, x: 29.9, y: 71 }, { i: 68, x: 35.3, y: 71 }, { i: 69, x: 40.8, y: 71 }, { i: 70, x: 46.2, y: 71 }, { i: 71, x: 51.7, y: 71 }, { i: 72, x: 57.1, y: 71 }, { i: 73, x: 62.5, y: 71 }, { i: 74, x: 68, y: 71 }, { i: 75, x: 73.4, y: 71 }, { i: 76, x: 78.9, y: 71 }
+  ];
+
+  const DAY29_TOYS = [
+    { id: 0, emoji: '🎄', img: 'toy_1.png' },
+    { id: 1, emoji: '🎅', img: 'toy_2.png' },
+    { id: 2, emoji: '⭐', img: 'toy_3.png' },
+    { id: 3, emoji: '🎁', img: 'toy_4.png' },
+    { id: 4, emoji: '🔔', img: 'toy_5.png' },
+    { id: 5, emoji: '❄️', img: 'toy_6.png' },
+    { id: 6, emoji: '🕯️', img: 'toy_7.png' },
+    { id: 7, emoji: '🍬', img: 'toy_8.png' },
+    { id: 8, emoji: '🧸', img: 'toy_9.png' },
+    { id: 9, emoji: '🎀', img: 'toy_10.png' },
+    { id: 10, emoji: '🎉', img: 'toy_11.png' },
+    { id: 11, emoji: '🍭', img: 'toy_12.png' },
+    { id: 12, emoji: '🧦', img: 'toy_13.png' },
+    { id: 13, emoji: '🌟', img: 'toy_14.png' },
+    { id: 14, emoji: '⛄', img: 'toy_15.png' },
+    { id: 15, emoji: '🦌', img: 'toy_16.png' },
+    { id: 16, emoji: '🎊', img: 'toy_17.png' },
+    { id: 17, emoji: '🍪', img: 'toy_18.png' },
+    { id: 18, emoji: '🥂', img: 'toy_19.png' },
+    { id: 19, emoji: '☃️', img: 'toy_20.png' }
+  ];
+  const DAY29_MAX_TEXT = 50;
+
+  let day29State = null;
+
+  async function loadOrnaments() {
+    try {
+      const res = await fetch(TREE_URL, { cache: 'no-store' });
+      if (!res.ok) return {};
+      const data = await res.json();
+      return data || {};
+    } catch { return {}; }
+  }
+
+  function findMySlot(ornaments) {
+    for (const [slotId, o] of Object.entries(ornaments)) {
+      if (o && String(o.uid) === String(userUid)) return parseInt(slotId, 10);
+    }
+    return null;
+  }
+
+  function renderTreeImage(container) {
+    const wrap = document.createElement('div');
+    wrap.className = 'day29-tree-wrap';
+    wrap.id = 'day29TreeWrap';
+
+    const img = document.createElement('img');
+    img.src = 'tree.png';
+    img.alt = 'Ёлка';
+    img.className = 'day29-tree-img';
+    img.id = 'day29TreeImg';
+    img.style.display = 'none';
+
+    const fallback = document.createElement('div');
+    fallback.className = 'day29-tree-fallback';
+    fallback.id = 'day29TreeFallback';
+    fallback.textContent = '🎄';
+
+    const overlay = document.createElement('div');
+    overlay.className = 'day29-tree-overlay';
+    overlay.id = 'day29Overlay';
+
+    wrap.appendChild(img);
+    wrap.appendChild(fallback);
+    wrap.appendChild(overlay);
+    container.appendChild(wrap);
+
+    img.addEventListener('load', () => {
+      img.style.display = 'block';
+      fallback.style.display = 'none';
+    });
+    img.addEventListener('error', () => {
+      img.style.display = 'none';
+      fallback.style.display = 'flex';
+    });
+  }
+
+  async function openDay29Modal() {
+    const container = document.getElementById('day29Content');
+    const modal = document.getElementById('day29Modal');
+    container.innerHTML = '<p style="color:#a0d8ff;text-align:center;padding:30px;">⏳ Загружаю ёлку...</p>';
+    modal.classList.add('show');
+
+    const ornaments = await loadOrnaments();
+    const mySlot = findMySlot(ornaments);
+
+    day29State = {
+      ornaments,
+      mySlot,
+      selectedSlot: null,
+      selectedToy: null,
+      selectedText: ''
+    };
+
+    renderDay29(container);
+  }
+
+  function renderDay29(container) {
+    container.innerHTML = '';
+    renderTreeImage(container);
+
+    const wrap = document.getElementById('day29TreeWrap');
+    const overlay = document.getElementById('day29Overlay');
+
+    // Отрисовка всех занятых игрушек
+    Object.entries(day29State.ornaments).forEach(([slotId, o]) => {
+      if (!o) return;
+      const slotData = DAY29_SLOTS.find(s => s.i === parseInt(slotId, 10));
+      if (!slotData) return;
+
+      const toy = DAY29_TOYS.find(t => t.id === o.toyId) || DAY29_TOYS[0];
+      const el = document.createElement('div');
+      el.className = 'day29-ornament' + (String(o.uid) === String(userUid) ? ' mine' : '');
+      el.style.left = slotData.x + '%';
+      el.style.top = slotData.y + '%';
+
+      const inner = document.createElement('span');
+      inner.textContent = toy.emoji;
+      el.appendChild(inner);
+
+      // Пробуем загрузить картинку
+      if (toy.img) {
+        const im = document.createElement('img');
+        im.src = toy.img;
+        im.alt = '';
+        im.onload = () => { inner.style.display = 'none'; el.innerHTML = ''; el.appendChild(im); };
+        im.onerror = () => {};
+        el.appendChild(im);
+      }
+
+      // Подсказка с подписью
+      if (o.text) {
+        const tip = document.createElement('div');
+        tip.className = 'day29-slot-tip';
+        tip.textContent = '🎁 ' + o.text;
+        el.appendChild(tip);
+      }
+
+      overlay.appendChild(el);
+    });
+
+    // Если игрок уже повесил игрушку
+    if (day29State.mySlot !== null) {
+      const info = document.createElement('p');
+      info.className = 'day29-success';
+      info.innerHTML = `✅ Твоя игрушка уже на ёлке (слот ${day29State.mySlot + 1} из ${DAY29_SLOTS.length})`;
+      container.appendChild(info);
+
+      const hint = document.createElement('p');
+      hint.style.cssText = 'color:#c0e4ff;font-size:0.9rem;line-height:1.55;margin:12px 0;text-align:center;';
+      hint.textContent = 'Загляни в чат канала — там можно обсудить ёлку и угадать, чьи игрушки на ней 💜';
+      container.appendChild(hint);
+
+      const ch = document.createElement('a');
+      ch.href = CHANNEL_URL;
+      ch.target = '_blank';
+      ch.rel = 'noopener';
+      ch.className = 'ta-channel-btn';
+      ch.innerHTML = `<svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg> 📤 Открыть чат канала`;
+      container.appendChild(ch);
+
+      const tw = document.createElement('p');
+      tw.className = 'test-tomorrow';
+      tw.textContent = 'Возвращайся завтра — откроется новое окошко 🎁';
+      container.appendChild(tw);
+      return;
+    }
+
+    // Игрок ещё не повесил — показываем выбор
+    const intro = document.createElement('p');
+    intro.className = 'day29-intro';
+    intro.innerHTML = 'Выбери свободный слот на ёлке, игрушку и напиши пару слов (если хочешь).<br>Твоя игрушка останется на ёлке до конца адвента 💜';
+    container.insertBefore(intro, wrap);
+
+    // Отрисовка свободных слотов
+    const occupied = new Set(Object.keys(day29State.ornaments).filter(k => day29State.ornaments[k]).map(Number));
+    DAY29_SLOTS.forEach(slot => {
+      if (occupied.has(slot.i)) return;
+      const el = document.createElement('div');
+      el.className = 'day29-slot';
+      el.dataset.slot = slot.i;
+      el.style.left = slot.x + '%';
+      el.style.top = slot.y + '%';
+      el.addEventListener('click', () => {
+        overlay.querySelectorAll('.day29-slot').forEach(s => s.classList.remove('selected'));
+        el.classList.add('selected');
+        day29State.selectedSlot = slot.i;
+        updateHangBtn();
+      });
+      overlay.appendChild(el);
+    });
+
+    // Выбор игрушки
+    const toysTitle = document.createElement('p');
+    toysTitle.style.cssText = 'color:#a0d8ff;font-size:0.88rem;margin:14px 0 6px;text-align:left;font-weight:600;';
+    toysTitle.textContent = '2. Выбери игрушку:';
+    container.appendChild(toysTitle);
+
+    const toysGrid = document.createElement('div');
+    toysGrid.className = 'day29-toys-grid';
+    toysGrid.id = 'day29ToysGrid';
+    DAY29_TOYS.forEach(toy => {
+      const btn = document.createElement('button');
+      btn.className = 'day29-toy';
+      btn.dataset.toy = toy.id;
+      const em = document.createElement('span');
+      em.textContent = toy.emoji;
+      btn.appendChild(em);
+      if (toy.img) {
+        const im = document.createElement('img');
+        im.src = toy.img;
+        im.alt = '';
+        im.onload = () => { em.style.display = 'none'; };
+        im.onerror = () => { im.remove(); em.style.display = ''; };
+        btn.appendChild(im);
+      }
+      btn.addEventListener('click', () => {
+        toysGrid.querySelectorAll('.day29-toy').forEach(t => t.classList.remove('selected'));
+        btn.classList.add('selected');
+        day29State.selectedToy = toy.id;
+        updateHangBtn();
+      });
+      toysGrid.appendChild(btn);
+    });
+    container.appendChild(toysGrid);
+
+    // Подпись
+    const textTitle = document.createElement('p');
+    textTitle.style.cssText = 'color:#a0d8ff;font-size:0.88rem;margin:14px 0 6px;text-align:left;font-weight:600;';
+    textTitle.textContent = '3. Пара слов (необязательно):';
+    container.appendChild(textTitle);
+
+    const ta = document.createElement('textarea');
+    ta.className = 'ta-textarea';
+    ta.id = 'day29Text';
+    ta.maxLength = DAY29_MAX_TEXT;
+    ta.placeholder = 'Например: С Новым годом!';
+    ta.style.minHeight = '60px';
+    container.appendChild(ta);
+
+    const counter = document.createElement('div');
+    counter.className = 'day29-char-counter';
+    counter.innerHTML = '<span id="day29Count">0</span>/' + DAY29_MAX_TEXT;
+    container.appendChild(counter);
+
+    ta.addEventListener('input', () => {
+      document.getElementById('day29Count').textContent = ta.value.length;
+      day29State.selectedText = ta.value.trim();
+    });
+
+    // Кнопка
+    const hangBtn = document.createElement('button');
+    hangBtn.className = 'ta-send-btn';
+    hangBtn.id = 'day29HangBtn';
+    hangBtn.textContent = '🎄 Повесить на ёлку';
+    hangBtn.disabled = true;
+    hangBtn.style.marginTop = '14px';
+    hangBtn.addEventListener('click', () => submitDay29());
+    container.appendChild(hangBtn);
+
+    function updateHangBtn() {
+      hangBtn.disabled = !(day29State.selectedSlot !== null && day29State.selectedToy !== null);
+    }
+  }
+
+  async function submitDay29() {
+    if (day29State.selectedSlot === null || day29State.selectedToy === null) return;
+
+    const btn = document.getElementById('day29HangBtn');
+    btn.disabled = true;
+    btn.textContent = '⏳ Вешаю игрушку...';
+
+    // Проверка: слот свободен?
+    try {
+      const checkRes = await fetch(`${TREE_URL.replace(/\.json$/, '')}/${day29State.selectedSlot}.json`, { cache: 'no-store' });
+      const existing = await checkRes.json();
+      if (existing) {
+        alert('Этот слот только что заняли! Выбери другой.');
+        await openDay29Modal();
+        return;
+      }
+    } catch (e) {}
+
+    const payload = {
+      ts: Date.now(),
+      uid: userUid,
+      username: userUsername,
+      name: userName,
+      toyId: day29State.selectedToy,
+      text: day29State.selectedText || ''
+    };
+
+    try {
+      await fetch(`${TREE_URL.replace(/\.json$/, '')}/${day29State.selectedSlot}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    } catch (e) {
+      console.warn('Не удалось сохранить игрушку:', e);
+      alert('Не удалось сохранить игрушку. Попробуй ещё раз.');
+      btn.disabled = false;
+      btn.textContent = '🎄 Повесить на ёлку';
+      return;
+    }
+
+    logEvent('day29_hang', { day: 29, slot: day29State.selectedSlot, toy: day29State.selectedToy });
+
+    // Перезагрузка состояния
+    await openDay29Modal();
+  }
+
+  document.getElementById('day29ModalClose').addEventListener('click', () => closeModal('day29Modal'));
+  document.getElementById('day29Modal').addEventListener('click', (e) => { if (e.target.id === 'day29Modal') closeModal('day29Modal'); });
+
  
   /* ===================================================================
      ПЕРСОНАЖИ
@@ -5021,6 +5536,12 @@ function renderAdmin() {
       <button class="admin-refresh-btn" onclick="window.__copyLettersAll()">📋 Скопировать все письма</button>
       <div id="lettersList"><p style="color:#7a9bc0;">Загрузка...</p></div>
     </div>
+    
+    <div class="admin-section">
+      <h2>🎄 Ёлка комьюнити (день 29)</h2>
+      <button class="admin-refresh-btn" onclick="window.__refreshTree()">🔄 Обновить ёлку</button>
+      <div id="treeList"><p style="color:#7a9bc0;">Загрузка...</p></div>
+    </div>
 
     <div class="admin-section">
       <h2>🌐 Все пользователи из Firebase</h2>
@@ -5071,6 +5592,8 @@ function renderAdmin() {
   window.__deleteSantaWish = deleteSantaWish;
   window.__refreshLetters = loadLetters;
   window.__copyLettersAll = copyLettersAll;
+  window.__refreshTree = loadTreeOrnaments;
+  window.__deleteTreeOrnament = deleteTreeOrnament;
 
   loadAnswers();
   loadTestResults();
@@ -5080,6 +5603,7 @@ function renderAdmin() {
   loadToasts();
   loadSantaWishes();
   loadLetters();
+  loadTreeOrnaments();
   loadFirebaseUsers();
 }
 
@@ -5502,6 +6026,65 @@ function copyLettersAll() {
     navigator.clipboard.writeText(text).then(() => alert('Все письма скопированы!')).catch(() => fallbackCopySanta(text));
   } else {
     fallbackCopySanta(text);
+  }
+}
+
+ 
+async function loadTreeOrnaments() {
+  const container = document.getElementById('treeList');
+  if (!container) return;
+  container.innerHTML = '<p style="color:#7a9bc0;">Загрузка ёлки...</p>';
+
+  let data = {};
+  try {
+    const res = await fetch(TREE_URL, { cache: 'no-store' });
+    if (res.ok) {
+      data = await res.json() || {};
+    }
+  } catch (e) {
+    container.innerHTML = `<p style="color:#ff8080;">⚠️ Не удалось загрузить ёлку: ${escapeHtml(e.message || e)}</p>`;
+    return;
+  }
+
+  const entries = Object.entries(data).filter(([k, v]) => v && v.uid);
+  entries.sort((a, b) => parseInt(a[0], 10) - parseInt(b[0], 10));
+
+  if (!entries.length) {
+    container.innerHTML = '<p style="color:#7a9bc0;">Ёлка пока пуста — никто не повесил игрушку.</p>';
+    return;
+  }
+
+  const summary = `
+    <p style="color:#c0e4ff;margin-bottom:14px;line-height:1.7;">
+      🎄 Игрушек на ёлке: <b style="color:#ffd700;">${entries.length}</b> из ${DAY29_SLOTS.length}
+    </p>
+  `;
+
+  const cards = entries.map(([slotId, o]) => {
+    const toy = DAY29_TOYS.find(t => t.id === o.toyId);
+    const toyLabel = toy ? toy.emoji + ' #' + (o.toyId + 1) : '#' + (o.toyId + 1);
+    const who = o.username ? '@' + escapeHtml(o.username) : (o.name ? escapeHtml(o.name) : 'UID ' + escapeHtml(String(o.uid || '?')));
+    const ts = o.ts ? new Date(o.ts).toLocaleString('ru-RU') : '—';
+    const text = o.text ? `«${escapeHtml(o.text)}»` : '<i style="color:#7a9bc0;">без подписи</i>';
+    return `<div class="admin-answer" style="display:flex;justify-content:space-between;align-items:start;gap:10px;">
+      <div style="flex:1;min-width:0;">
+        <div class="ans-meta">Слот ${parseInt(slotId, 10) + 1} · ${toyLabel} · ${who} · <small>${escapeHtml(ts)}</small></div>
+        <div class="ans-a">${text}</div>
+      </div>
+      <button onclick="window.__deleteTreeOrnament(${parseInt(slotId, 10)})" style="background:rgba(255,80,80,0.2);border:1px solid rgba(255,80,80,0.5);color:#ff8080;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:0.78rem;flex-shrink:0;">🗑</button>
+    </div>`;
+  }).join('');
+
+  container.innerHTML = summary + cards;
+}
+
+async function deleteTreeOrnament(slotId) {
+  if (!confirm(`Удалить игрушку из слота ${slotId + 1}?`)) return;
+  try {
+    await fetch(`${TREE_URL.replace(/\.json$/, '')}/${slotId}.json`, { method: 'DELETE' });
+    await loadTreeOrnaments();
+  } catch (e) {
+    alert('Не удалось удалить: ' + e.message);
   }
 }
  
