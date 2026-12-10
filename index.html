@@ -1698,6 +1698,15 @@ const QUESTIONS = [
       { key: 'G', text: '💬 Прямой и простой — без лишних слов' }
     ]}
 ];
+ 
+const SANTA_CATEGORIES = [
+  { id: 'help',    emoji: '🎮', name: 'Помощь в игре' },
+  { id: 'coop',    emoji: '🏃', name: 'Совместная игра' },
+  { id: 'advice',  emoji: '💡', name: 'Совет / подсказка' },
+  { id: 'chat',    emoji: '💬', name: 'Компания / поболтать' },
+  { id: 'trade',   emoji: '🔄', name: 'Обмен ресурсами в Снежной' },
+  { id: 'other',   emoji: '🎁', name: 'Другое' }
+];
 
 /* =====================================================================
    РАЗВИЛКА
@@ -4273,14 +4282,6 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMod
   /* ===================================================================
      ДЕНЬ 27 — ТАЙНЫЙ САНТА ПО-ТЕЙВАТСКИ
      =================================================================== */
-  const SANTA_CATEGORIES = [
-    { id: 'help',    emoji: '🎮', name: 'Помощь в игре' },
-    { id: 'coop',    emoji: '🏃', name: 'Совместная игра' },
-    { id: 'advice',  emoji: '💡', name: 'Совет / подсказка' },
-    { id: 'chat',    emoji: '💬', name: 'Компания / поболтать' },
-    { id: 'trade',   emoji: '🔄', name: 'Обмен ресурсами в Снежной' },
-    { id: 'other',   emoji: '🎁', name: 'Другое' }
-  ];
   const SANTA_MIN_CHARS = 10;
   const SANTA_MAX_CHARS = 150;
 
