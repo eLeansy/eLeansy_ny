@@ -1807,4 +1807,204 @@ async function drawTicket13(forceRedraw) {
     winnerNormUid: winner.normUid,
     winnerUsername: winner.username,
     winnerName: winner.name,
-   
+    participantsCount: participants.length,
+    rolledAt: Date.now()
+  };
+
+  try {
+    await fetch(`${TICKETS_URL}/day13.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+  } catch (e) {
+    box.innerHTML = `<p style="color:#ff8080;">⚠️ Не удалось сохранить победителя в Firebase: ${escapeHtml(e.message || e)}</p>`;
+    return;
+  }
+
+  await loadTicket13();
+}
+
+function buildTicketPost(day, participantsCount, username, name, uid) {
+  const winner = username ? '@' + username : (name || 'UID ' + uid);
+  const num = day === 13 ? 1 : day === 20 ? 2 : 3;
+  return `🎫 Билет №${num} нашёл своего героя!
+
+Сегодня, ${day} декабря, окошко открыли ${participantsCount} человек. По воле случая Билет №${num} отправляется к ${winner}! 🎉
+
+Что даёт билет и что это за история — расскажем в финальном видео ✨
+
+Впереди ещё два билета: 20 и 30 декабря. Удачи! 🎁`;
+}
+
+function copyTicket13Post() {
+  const area = document.getElementById('ticketPostArea');
+  if (!area) return;
+  area.select();
+  area.setSelectionRange(0, 99999);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch {}
+  if (!ok && navigator.clipboard) {
+    navigator.clipboard.writeText(area.value).then(() => {
+      alert('Текст поста скопирован!');
+    }).catch(() => alert('Не удалось скопировать — выдели вручную.'));
+  } else if (ok) {
+    alert('Текст поста скопирован!');
+  }
+}
+
+async function loadFirebaseUsers() {
+  const container = document.getElementById('firebaseUsersList');
+  if (!container) return;
+  container.innerHTML = '<p style="color:#7a9bc0;">Загрузка из Firebase...</p>';
+
+  if (!ANALYTICS_URL) {
+    container.innerHTML = '<p style="color:#ff8080;">⚠️ ANALYTICS_URL не настроен в коде.</p>';
+    return;
+  }
+
+  let rawEntries = [];
+  try {
+    const res = await fetch(ANALYTICS_URL, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (data) {
+      for (const [key, event] of Object.entries(data)) {
+        if (event && typeof event === 'object') {
+          rawEntries.push({ _key: key, ...event });
+        }
+      }
+    }
+  } catch (e) {
+    container.innerHTML = `
+      <p style="color:#ff8080;">⚠️ Не удалось загрузить из Firebase: ${escapeHtml(e.message || e)}</p>
+    `;
+    return;
+  }
+
+  if (!rawEntries.length) {
+    container.innerHTML = '<p style="color:#7a9bc0;">Пока ни одного события в Firebase.</p>';
+    return;
+  }
+
+  let dirtyCount = 0;
+  const usersMap = {};
+  for (const e of rawEntries) {
+    if (!e.uid) { dirtyCount++; continue; }
+    const cleanUid = sanitizeUid(e.uid);
+    if (!cleanUid) { dirtyCount++; continue; }
+    if (String(e.uid) !== cleanUid) dirtyCount++;
+
+    if (!usersMap[cleanUid]) {
+      usersMap[cleanUid] = {
+        uid: cleanUid,
+        username: null, name: null, source: null,
+        firstSeen: e.ts || 0, lastSeen: e.ts || 0,
+        totalEvents: 0, openedDays: new Set(),
+        hadDirtyUid: false
+      };
+    }
+    const u = usersMap[cleanUid];
+    u.totalEvents++;
+    if (String(e.uid) !== cleanUid) u.hadDirtyUid = true;
+    if (e.ts) {
+      if (e.ts < u.firstSeen) u.firstSeen = e.ts;
+      if (e.ts > u.lastSeen)  u.lastSeen  = e.ts;
+    }
+    if (e.type === 'window_open' && e.day) u.openedDays.add(e.day);
+    if (e.username && !String(e.username).includes('{')) u.username = e.username;
+    if (e.name && !String(e.name).includes('{')) u.name = e.name;
+    if (e.source) u.source = e.source;
+  }
+
+  const users = Object.values(usersMap).sort((a,b) => b.lastSeen - a.lastSeen);
+  const todayStart = new Date(); todayStart.setHours(0,0,0,0);
+  const todayTs = todayStart.getTime();
+  const activeToday = users.filter(u => u.lastSeen >= todayTs).length;
+
+  let warningHtml = '';
+  if (dirtyCount > 0) {
+    warningHtml = `<div class="admin-warning">
+      ⚠️ Найдено <b>${dirtyCount}</b> старых/битых записей. Нажми <b>«🧹 Очистить старые записи»</b>.
+    </div>`;
+  }
+
+  const summary = `
+    <p style="color:#c0e4ff;margin-bottom:14px;line-height:1.7;">
+      👥 Всего пользователей: <b style="color:#ffd700;">${users.length}</b> &nbsp;·&nbsp;
+      🎁 Событий: <b style="color:#ffd700;">${rawEntries.length}</b> &nbsp;·&nbsp;
+      🟢 Активны сегодня: <b style="color:#ffd700;">${activeToday}</b>
+    </p>
+  `;
+
+  const cards = users.map(u => {
+    const openedList = Array.from(u.openedDays).sort((a,b)=>a-b).join(', ') || '—';
+    const lastSeen = u.lastSeen ? new Date(u.lastSeen).toLocaleString('ru-RU') : '—';
+    const initialSource = String(u.name || u.username || u.uid || '?').slice(0,2).toUpperCase();
+    const initials = escapeHtml(initialSource);
+    const dirtyBadge = u.hadDirtyUid
+      ? ' <span style="background:#d4af37;color:#0a1a2f;padding:1px 6px;border-radius:6px;font-size:0.75rem;font-weight:700;">был битый uid</span>'
+      : '';
+    return `
+      <div style="background:rgba(10,26,47,0.6);border:1px solid rgba(150,200,255,0.15);border-radius:10px;padding:12px 16px;margin-bottom:10px;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#4a90d9,#2a5a8f);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex-shrink:0;font-size:0.9rem;">${initials}</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:600;color:#ffd700;">${u.name ? escapeHtml(u.name) : '—'} ${u.username ? '<span style="color:#a0d8ff;">@' + escapeHtml(u.username) + '</span>' : ''}${dirtyBadge}</div>
+            <div style="font-size:0.85rem;color:#7a9bc0;word-break:break-all;">UID: <code style="color:#c0e4ff;">${escapeHtml(u.uid)}</code> · источник: ${escapeHtml(u.source) || '—'}</div>
+          </div>
+        </div>
+        <div style="font-size:0.88rem;color:#c0e4ff;line-height:1.6;">
+          🎁 Открыто окон: <b>${u.openedDays.size}/20</b> &nbsp;·&nbsp; событий: ${u.totalEvents}<br>
+          📅 Дни: ${escapeHtml(openedList)}<br>
+          🕐 Последняя активность: ${escapeHtml(lastSeen)}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  container.innerHTML = warningHtml + summary + cards;
+}
+
+async function cleanupFirebase() {
+  if (!confirm('Удалить из Firebase все записи с битыми UID? Чистые записи не тронем.')) return;
+  const container = document.getElementById('firebaseUsersList');
+  if (container) container.innerHTML = '<p style="color:#ffd700;">⏳ Чищу Firebase...</p>';
+  try {
+    const res = await fetch(ANALYTICS_URL, { cache: 'no-store' });
+    const data = await res.json();
+    const baseUrl = ANALYTICS_URL.replace(/\.json$/, '');
+    let deleted = 0, kept = 0;
+    for (const [key, event] of Object.entries(data || {})) {
+      if (!event || typeof event !== 'object') continue;
+      const rawUid = event.uid ? String(event.uid) : '';
+      const cleanUid = sanitizeUid(rawUid);
+      const isDirty = !cleanUid || rawUid !== cleanUid || !/^\d+$/.test(rawUid);
+      if (isDirty) {
+        try {
+          await fetch(`${baseUrl}/${key}.json`, { method: 'DELETE' });
+          deleted++;
+        } catch {}
+      } else {
+        kept++;
+      }
+    }
+    alert(`Готово!\nУдалено битых: ${deleted}\nОставлено чистых: ${kept}`);
+  } catch (e) {
+    alert('Ошибка: ' + e.message);
+  }
+  loadFirebaseUsers();
+}
+
+console.log('%c=== ДИАГНОСТИКА ===', 'color:#ffd700;font-weight:bold;');
+console.log('TEST_MODE:', TEST_MODE);
+console.log('Telegram Mini App:', !!(tg && tg.initData));
+console.log('USER UID:', userUid || '(не определён)');
+console.log('Firebase events:', ANALYTICS_URL || '(не настроен)');
+console.log('Firebase answers:', ANSWERS_URL || '(не настроен)');
+console.log('Firebase test:', TEST_RESULTS_URL || '(не настроен)');
+console.log('Firebase tickets:', TICKETS_URL || '(не настроен)');
+console.log('Админка: добавь ?admin=' + ADMIN_SECRET + ' к URL');
+</script>
+</body>
+</html>
