@@ -379,6 +379,73 @@
     transition: all 0.25s ease; font-family: inherit; }
   .meme-secondary-btn:hover { background: rgba(74,144,217,0.45);
     border-color: #6ab0ff; transform: scale(1.02); }
+   /* ===== WALLPAPER MODAL (день 16) ===== */
+  .wallpaper-modal-content { max-width: 560px; padding-top: 0; }
+  .wallpaper-top-pad { padding-top: 30px; }
+  .wallpaper-intro { color: #c0e4ff; font-size: 0.92rem; line-height: 1.55;
+    margin-bottom: 16px; text-align: center; }
+  .wallpaper-grid { display: flex; flex-direction: column; gap: 14px; margin: 14px 0; }
+  .wallpaper-card {
+    background: rgba(10,26,47,0.7);
+    border: 1px solid rgba(150,200,255,0.25);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .wallpaper-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(100,200,255,0.2);
+    border-color: rgba(150,200,255,0.5);
+  }
+  .wallpaper-preview {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    cursor: zoom-in;
+    background: rgba(10,26,47,0.5);
+    transition: filter 0.2s ease;
+  }
+  .wallpaper-preview:hover { filter: brightness(1.1); }
+  .wallpaper-card-info {
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .wallpaper-name {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    color: #a0d8ff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .wallpaper-download-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #ffd700, #daa520);
+    color: #1a3a5f;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.82rem;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(255,215,0,0.4);
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .wallpaper-download-btn:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(255,215,0,0.7); }
+  .wallpaper-download-btn svg { width: 15px; height: 15px; fill: #1a3a5f; }
+  .wallpaper-empty { color: #7a9bc0; text-align: center; padding: 30px 16px;
+    font-style: italic; font-size: 0.92rem; line-height: 1.6; }
  
   .fallback-screen { position: fixed; inset: 0; z-index: 9000;
     background: radial-gradient(ellipse at top, #1a3a5f 0%, #0a1a2f 100%);
@@ -615,6 +682,18 @@
         <div class="modal-day">15 ДЕКАБРЯ</div>
         <h2 class="modal-title">МЕМ-МАШИНА ТЕЙВАТА</h2>
         <div id="memeContent"></div>
+      </div>
+    </div>
+  </div>
+
+   <div class="modal" id="wallpaperModal">
+    <div class="modal-content wallpaper-modal-content">
+      <img src="advent_day16.jpg" alt="" class="ta-atmosphere" onerror="this.style.display='none'">
+      <button class="modal-close" id="wallpaperModalClose" style="top: 6px; right: 12px;">×</button>
+      <div class="wallpaper-top-pad">
+        <div class="modal-day">16 ДЕКАБРЯ</div>
+        <h2 class="modal-title">НОВОГОДНИЕ ОБОИ</h2>
+        <div id="wallpaperContent"></div>
       </div>
     </div>
   </div>
@@ -1024,6 +1103,7 @@ function initAdvent() {
     if (day.dayNum === 13) { openDay13Modal(); return; }
     if (day.dayNum === 14) { openRecipeModal(); return; }
     if (day.dayNum === 15) { openMemeModal(); return; }
+    if (day.dayNum === 16) { openWallpaperModal(); return; }
 
     openModal(index);
   }
@@ -1043,7 +1123,7 @@ function initAdvent() {
   document.getElementById('shareModalClose').addEventListener('click', () => closeModal('shareModal'));
   document.getElementById('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal('modal'); });
   document.getElementById('shareModal').addEventListener('click', (e) => { if (e.target.id === 'shareModal') closeModal('shareModal'); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); closeModal('memeModal'); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); closeModal('memeModal'); closeModal('wallpaperModal'); } });
 
   /* ===================================================================
      TRUTH / ACTION (день 11)
@@ -1763,7 +1843,87 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMod
 
   document.getElementById('memeModalClose').addEventListener('click', () => closeModal('memeModal'));
   document.getElementById('memeModal').addEventListener('click', (e) => { if (e.target.id === 'memeModal') closeModal('memeModal'); });
-   
+
+
+  /* ===================================================================
+     ДЕНЬ 16 — НОВОГОДНИЕ ОБОИ
+     =================================================================== */
+  const WALLPAPERS = [
+    { name: 'Снежная',    file: 'oboi_1.jpg' },
+    { name: 'Ли Юэ',      file: 'oboi_2.jpg' },
+    { name: 'Мондштадт',  file: 'oboi_3.jpg' },
+    { name: 'Инадзума',   file: 'oboi_4.jpg' },
+    { name: 'Сумеру',     file: 'oboi_5.jpg' },
+    { name: 'Фонтейн',    file: 'oboi_6.jpg' },
+    { name: 'Натлан',     file: 'oboi_7.jpg' },
+    { name: 'Нод-Край',   file: 'oboi_8.jpg' }
+  ];
+
+  function openWallpaperModal() {
+    const container = document.getElementById('wallpaperContent');
+    container.innerHTML = `
+      <p class="wallpaper-intro">Атмосферные обои в стиле «Тихий Тейват».<br>Скачай и поставь на телефон или компьютер 🌙</p>
+      <div class="wallpaper-grid" id="wallpaperGrid"></div>
+      <p style="color:#c0e4ff;font-size:0.88rem;line-height:1.55;margin-top:16px;text-align:center;">
+        Поделись в чате канала — какими пользуешься 💜
+      </p>
+      <a href="${CHANNEL_URL}" target="_blank" rel="noopener" class="ta-channel-btn">
+        <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        📤 Открыть чат канала
+      </a>
+      <p class="test-tomorrow">Возвращайся завтра — откроется новое окошко 🎁</p>
+    `;
+
+    const grid = document.getElementById('wallpaperGrid');
+    let visibleCount = 0;
+
+    WALLPAPERS.forEach((wp) => {
+      const card = document.createElement('div');
+      card.className = 'wallpaper-card';
+      card.innerHTML = `
+        <img src="${wp.file}" alt="${escapeHtml(wp.name)}" class="wallpaper-preview" data-file="${wp.file}" loading="lazy">
+        <div class="wallpaper-card-info">
+          <span class="wallpaper-name">${escapeHtml(wp.name)}</span>
+          <a href="${wp.file}" download class="wallpaper-download-btn" data-file="${wp.file}">
+            <svg viewBox="0 0 24 24"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 4h14v-2H5v2z"/></svg>
+            Скачать
+          </a>
+        </div>
+      `;
+
+      const img = card.querySelector('.wallpaper-preview');
+      const btn = card.querySelector('.wallpaper-download-btn');
+
+      img.addEventListener('error', () => {
+        card.style.display = 'none';
+      });
+      img.addEventListener('load', () => {
+        card.style.display = '';
+        visibleCount++;
+      });
+      img.addEventListener('click', () => {
+        window.open(wp.file, '_blank');
+      });
+      btn.addEventListener('click', (e) => {
+        logEvent('wallpaper_download', { day: 16, file: wp.file, name: wp.name });
+      });
+
+      grid.appendChild(card);
+    });
+
+    // Через 2 секунды проверяем: если ни одного обоя не загрузилось — заглушка
+    setTimeout(() => {
+      if (visibleCount === 0) {
+        grid.innerHTML = '<p class="wallpaper-empty">🖼️ Обои скоро появятся — загляни попозже</p>';
+      }
+    }, 2000);
+
+    document.getElementById('wallpaperModal').classList.add('show');
+  }
+
+  document.getElementById('wallpaperModalClose').addEventListener('click', () => closeModal('wallpaperModal'));
+  document.getElementById('wallpaperModal').addEventListener('click', (e) => { if (e.target.id === 'wallpaperModal') closeModal('wallpaperModal'); });
+ 
   /* ===================================================================
      ПЕРСОНАЖИ
      =================================================================== */
