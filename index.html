@@ -669,6 +669,39 @@
     margin-top: 8px;
     opacity: 0.85;
   }
+
+   /* ===== GIFT ADVICE MODAL (день 19) ===== */
+  .gift-advice-modal-content { max-width: 520px; padding-top: 0; }
+  .gift-advice-top-pad { padding-top: 30px; }
+  .gift-advice-card {
+    text-align: center;
+    padding: 20px 10px;
+  }
+  .gift-advice-icon {
+    font-size: 5rem;
+    margin-bottom: 16px;
+    filter: drop-shadow(0 0 20px rgba(255,215,0,0.5));
+    animation: giftBounce 2s ease-in-out infinite;
+    display: inline-block;
+  }
+  @keyframes giftBounce {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-6px) rotate(2deg); }
+  }
+  .gift-advice-text {
+    color: #c0e4ff;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .gift-advice-desc {
+    color: #a0d8ff;
+    font-size: 0.85rem;
+    font-style: italic;
+    line-height: 1.5;
+    margin-top: 10px;
+    text-align: center;
+  }
  
   .fallback-screen { position: fixed; inset: 0; z-index: 9000;
     background: radial-gradient(ellipse at top, #1a3a5f 0%, #0a1a2f 100%);
@@ -941,6 +974,18 @@
         <div class="modal-day">18 ДЕКАБРЯ</div>
         <h2 class="modal-title">КОМПЛИМЕНТ ОТ ПАЙМОН</h2>
         <div id="paimonComplimentContent"></div>
+      </div>
+    </div>
+  </div>
+
+   <div class="modal" id="giftAdviceModal">
+    <div class="modal-content gift-advice-modal-content">
+      <img src="advent_day19.jpg" alt="" class="ta-atmosphere" onerror="this.style.display='none'">
+      <button class="modal-close" id="giftAdviceModalClose" style="top: 6px; right: 12px;">×</button>
+      <div class="gift-advice-top-pad">
+        <div class="modal-day">19 ДЕКАБРЯ</div>
+        <h2 class="modal-title">СОВЕТ ПОДАРКА</h2>
+        <div id="giftAdviceContent"></div>
       </div>
     </div>
   </div>
@@ -1364,6 +1409,7 @@ function initAdvent() {
     if (day.dayNum === 16) { openWallpaperModal(); return; }
     if (day.dayNum === 17) { openMatryoshkaModal(); return; }
     if (day.dayNum === 18) { openPaimonComplimentModal(); return; }
+    if (day.dayNum === 19) { openGiftAdviceModal(); return; }
 
     openModal(index);
   }
@@ -1383,7 +1429,7 @@ function initAdvent() {
   document.getElementById('shareModalClose').addEventListener('click', () => closeModal('shareModal'));
   document.getElementById('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal('modal'); });
   document.getElementById('shareModal').addEventListener('click', (e) => { if (e.target.id === 'shareModal') closeModal('shareModal'); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); closeModal('memeModal'); closeModal('wallpaperModal'); closeModal('matryoshkaModal'); closeModal('paimonComplimentModal'); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); closeModal('memeModal'); closeModal('wallpaperModal'); closeModal('matryoshkaModal'); closeModal('paimonComplimentModal'); closeModal('giftAdviceModal'); } });
 
   /* ===================================================================
      TRUTH / ACTION (день 11)
@@ -2441,6 +2487,58 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMod
 
   document.getElementById('paimonComplimentModalClose').addEventListener('click', () => closeModal('paimonComplimentModal'));
   document.getElementById('paimonComplimentModal').addEventListener('click', (e) => { if (e.target.id === 'paimonComplimentModal') closeModal('paimonComplimentModal'); });
+
+   /* ===================================================================
+     ДЕНЬ 19 — СОВЕТ ПОДАРКА (PDF)
+     =================================================================== */
+    function openGiftAdviceModal() {
+    const container = document.getElementById('giftAdviceContent');
+    container.innerHTML = `
+      <div class="recipe-card-wrapper">
+        <img src="sovety_card.jpg" alt="Советы по подаркам" class="recipe-card-img" id="giftAdviceCardImg">
+      </div>
+
+      <a href="sovety_podarki.pdf" download class="recipe-pdf-btn" id="giftAdvicePdfBtn">
+        <svg viewBox="0 0 24 24"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 4h14v-2H5v2z"/></svg>
+        📥 Скачать полный список советов (PDF)
+      </a>
+      <p class="recipe-hint">Идеи подарков на любой бюджет — в формате PDF</p>
+
+      <p style="color:#c0e4ff;font-size:0.9rem;line-height:1.55;margin:18px 0 10px;text-align:center;">
+        Что выберешь в этом году? Поделись в чате канала 💜
+      </p>
+      <a href="${CHANNEL_URL}" target="_blank" rel="noopener" class="ta-channel-btn">
+        <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        📤 Открыть чат канала
+      </a>
+      <p class="test-tomorrow">Возвращайся завтра — откроется новое окошко 🎁</p>
+    `;
+
+    const cardImg = document.getElementById('giftAdviceCardImg');
+    if (cardImg) {
+      cardImg.addEventListener('error', function() {
+        const wrap = this.parentNode;
+        if (wrap) {
+          wrap.innerHTML = '<div class="recipe-card-placeholder">🖼️ Карточка советов скоро появится</div>';
+        }
+      });
+      cardImg.addEventListener('click', () => {
+        window.open('sovety_card.jpg', '_blank');
+      });
+    }
+
+    const pdfBtn = document.getElementById('giftAdvicePdfBtn');
+    if (pdfBtn) {
+      pdfBtn.addEventListener('click', () => {
+        logEvent('gift_advice_download', { day: 19 });
+      });
+    }
+
+    document.getElementById('giftAdviceModal').classList.add('show');
+  }
+
+  document.getElementById('giftAdviceModalClose').addEventListener('click', () => closeModal('giftAdviceModal'));
+  document.getElementById('giftAdviceModal').addEventListener('click', (e) => { if (e.target.id === 'giftAdviceModal') closeModal('giftAdviceModal'); });
 
  
   /* ===================================================================
