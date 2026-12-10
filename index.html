@@ -2716,35 +2716,45 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMod
      ДЕНЬ 20 — СТОЛ ДЛЯ ПАЙМОН + БИЛЕТ №2
      =================================================================== */
   const DAY20_DISHES = [
-    { name: 'Цыплёнок в тандыре', emoji: '🍗', good: true, tip: 'Сочный цыплёнок, запечённый в тандыре до золотистой корочки. Паймон обожает!' },
-    { name: 'Суши с тунцом', emoji: '🍣', good: true, tip: 'Свежие суши с нежным тунцом. Паймон уплетает за обе щеки.' },
-    { name: 'Солянка', emoji: '🍲', good: true, tip: 'Наваристый суп с мясом и солёностями. Согревает и радует Паймон.' },
-    { name: 'Медовик', emoji: '🍰', good: true, tip: 'Нежный медовый торт со сметанным кремом. Любимый десерт Паймон.' },
-    { name: 'Лазанья', emoji: '🍝', good: true, tip: 'Слоёная паста с мясом и сыром. Паймон в восторге!' },
-    { name: 'Угольная лепёшка аджиленах', emoji: '🫓', good: false, tip: 'Лепёшка, обугленная дочерна. Паймон даже не притронется.' },
-    { name: 'Копчёный в чайных листьях голубь', emoji: '🐦', good: false, tip: 'Голубь, закопчённый в чайных листьях. Звучит и выглядит странно.' },
-    { name: 'Камни на пару', emoji: '🪨', good: false, tip: 'Буквально камни, приготовленные на пару. Паймон не оценит.' },
-    { name: 'Бодрящее кошачье лакомство', emoji: '🐱', good: false, tip: 'Лакомство для кошек с бодрящим эффектом. Паймон не станет это есть.' },
-    { name: 'Блевотина', emoji: '🤢', good: false, tip: 'Название говорит само за себя. Паймон в ужасе.' }
+    { name: 'Цыплёнок в тандыре', emoji: '🍗', good: true, tip: 'Сочный цыплёнок, запечённый в тандыре до золотистой корочки с ароматными специями.' },
+    { name: 'Суши с тунцом', emoji: '🍣', good: true, tip: 'Свежие суши с нежным тунцом и рисом.' },
+    { name: 'Солянка', emoji: '🍲', good: true, tip: 'Наваристый суп с мясом, солёностями и лёгкой кислинкой.' },
+    { name: 'Медовик', emoji: '🍰', good: true, tip: 'Нежный медовый торт со сметанным кремом.' },
+    { name: 'Лазанья', emoji: '🍝', good: true, tip: 'Слоёная паста с мясом, томатами и расплавленным сыром.' },
+    { name: 'Угольная лепёшка аджиленах', emoji: '🫓', good: false, tip: 'Лепёшка, обугленная дочерна — хрустит, но не от корочки.' },
+    { name: 'Копчёный в чайных листьях голубь', emoji: '🐦', good: false, tip: 'Голубь, закопчённый в чайных листьях. Пахнет дымом и чаем.' },
+    { name: 'Камни на пару', emoji: '🪨', good: false, tip: 'Буквально камни, приготовленные на пару.' },
+    { name: 'Бодрящее кошачье лакомство', emoji: '🐱', good: false, tip: 'Лакомство для кошек с бодрящим эффектом.' },
+    { name: 'Блевотина', emoji: '🤢', good: false, tip: 'Название говорит само за себя.' }
   ];
   const DAY20_REQUIRED = 5;
+
+  function shuffleArray(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
 
   function openDay20Modal() {
     const container = document.getElementById('day20Content');
     let selected = [];
+    const shuffled = shuffleArray(DAY20_DISHES);
 
     function render() {
       const tableSlots = [];
       for (let i = 0; i < DAY20_REQUIRED; i++) {
         if (selected[i] !== undefined) {
-          const d = DAY20_DISHES[selected[i]];
+          const d = shuffled[selected[i]];
           tableSlots.push(`<div class="day20-slot filled" data-slot="${i}"><span class="day20-slot-emoji">${d.emoji}</span><span class="day20-slot-name">${escapeHtml(d.name)}</span></div>`);
         } else {
           tableSlots.push(`<div class="day20-slot"><span class="day20-slot-plus">+</span></div>`);
         }
       }
 
-      const dishes = DAY20_DISHES.map((d, i) => {
+      const dishes = shuffled.map((d, i) => {
         const isSelected = selected.includes(i);
         return `<button class="day20-dish${isSelected ? ' selected' : ''}" data-idx="${i}" ${isSelected ? 'disabled' : ''} title="${escapeHtml(d.tip)}">
           <span class="day20-dish-emoji">${d.emoji}</span>
@@ -2785,7 +2795,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMod
 
       const ready = document.getElementById('day20ReadyBtn');
       if (ready) {
-        ready.addEventListener('click', () => showDay20Result(container, selected));
+        ready.addEventListener('click', () => showDay20Result(container, selected, shuffled));
       }
     }
 
@@ -2793,8 +2803,8 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMod
     document.getElementById('day20Modal').classList.add('show');
   }
 
-  function showDay20Result(container, selected) {
-    const goodCount = selected.filter(i => DAY20_DISHES[i].good).length;
+  function showDay20Result(container, selected, dishes) {
+    const goodCount = selected.filter(i => dishes[i].good).length;
     const badCount = selected.length - goodCount;
 
     const isHappy = goodCount >= 3;
