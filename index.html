@@ -883,6 +883,42 @@
     text-align: center;
     word-break: break-word;
   }
+
+   /* ===== DAY 23 MODAL ===== */
+  .day23-steps {
+    text-align: left;
+    background: rgba(10,26,47,0.7);
+    border: 1px solid rgba(150,200,255,0.3);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    color: #c0e4ff;
+    font-size: 0.92rem;
+    line-height: 1.9;
+  }
+  .day23-steps b { color: #ffd700; }
+  .day23-tag {
+    display: inline-block;
+    background: rgba(255,215,0,0.15);
+    border: 1px dashed #ffd700;
+    color: #ffd700;
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    letter-spacing: 2px;
+    font-size: 0.95rem;
+  }
+  .day23-album {
+    background: rgba(255,215,0,0.08);
+    border: 1px dashed rgba(255,215,0,0.5);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    color: #ffd700;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    text-align: center;
+  }
  
   @media (max-width: 768px) {
     .day20-table { padding: 8px; gap: 5px; }
@@ -1211,6 +1247,18 @@
         <div class="modal-day">22 ДЕКАБРЯ</div>
         <h2 class="modal-title">ЗИМНИЙ БАМБЛ ОТ ELEANSY</h2>
         <div id="day22Content"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="day23Modal">
+    <div class="modal-content day21-modal-content">
+      <img src="advent_day23.jpg" alt="" class="ta-atmosphere" onerror="this.style.display='none'">
+      <button class="modal-close" id="day23ModalClose" style="top: 6px; right: 12px;">×</button>
+      <div class="day21-top-pad">
+        <div class="modal-day">23 ДЕКАБРЯ</div>
+        <h2 class="modal-title">ХВАСТАЛКА</h2>
+        <div id="day23Content"></div>
       </div>
     </div>
   </div>
@@ -1639,6 +1687,7 @@ function initAdvent() {
     if (day.dayNum === 20) { openDay20Modal(); return; }
     if (day.dayNum === 21) { openDay21Modal(); return; }
     if (day.dayNum === 22) { openDay22Modal(); return; }
+    if (day.dayNum === 23) { openDay23Modal(); return; }
 
     openModal(index);
   }
@@ -1658,7 +1707,7 @@ function initAdvent() {
   document.getElementById('shareModalClose').addEventListener('click', () => closeModal('shareModal'));
   document.getElementById('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal('modal'); });
   document.getElementById('shareModal').addEventListener('click', (e) => { if (e.target.id === 'shareModal') closeModal('shareModal'); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); closeModal('memeModal'); closeModal('wallpaperModal'); closeModal('matryoshkaModal'); closeModal('paimonComplimentModal'); closeModal('giftAdviceModal'); closeModal('day20Modal'); closeModal('day21Modal'); closeModal('day22Modal'); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); closeModal('memeModal'); closeModal('wallpaperModal'); closeModal('matryoshkaModal'); closeModal('paimonComplimentModal'); closeModal('giftAdviceModal'); closeModal('day20Modal'); closeModal('day21Modal'); closeModal('day22Modal'); closeModal('day23Modal'); } });
 
   /* ===================================================================
      TRUTH / ACTION (день 11)
@@ -3098,6 +3147,51 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMod
 
   document.getElementById('day22ModalClose').addEventListener('click', () => closeModal('day22Modal'));
   document.getElementById('day22Modal').addEventListener('click', (e) => { if (e.target.id === 'day22Modal') closeModal('day22Modal'); });
+
+   /* ===================================================================
+     ДЕНЬ 23 — ХВАСТАЛКА «МОЙ ЛУЧШИЙ ПЕРСОНАЖ»
+     =================================================================== */
+  function openDay23Modal() {
+    const container = document.getElementById('day23Content');
+    container.innerHTML = `
+      <p class="day21-intro">Покажи своего лучшего персонажа! 🎉<br>Самое гордое достижение в Тейвате — персонаж, билд, крутой момент.</p>
+
+      <div class="day23-steps">
+        <b>📸 Как участвовать:</b><br>
+        1️⃣ Сделай скрин своего лучшего персонажа (можно несколько)<br>
+        2️⃣ Зайди в чат канала — там новогодний пост для хвасталки<br>
+        3️⃣ Прикрепи скрин в комментах с подписью <b>@username</b> и хэштегом ниже
+      </div>
+
+      <div style="text-align:center; margin: 14px 0;">
+        <span class="day23-tag">#хвасталкаeLeansy</span>
+      </div>
+
+      <div class="day23-album">
+        🏆 Лучшие скрины попадут в <b>альбом воспоминаний eLeansy</b> и будут упомянуты в финальном видео!
+      </div>
+
+      <a href="${CHANNEL_URL}" target="_blank" rel="noopener" class="ta-channel-btn" id="day23ChannelBtn">
+        <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        📤 Открыть чат канала
+      </a>
+
+      <p class="test-tomorrow">Возвращайся завтра — откроется новое окошко 🎁</p>
+    `;
+
+    const channelBtn = document.getElementById('day23ChannelBtn');
+    if (channelBtn) {
+      channelBtn.addEventListener('click', () => {
+        logEvent('day23_channel_click', { day: 23 });
+      });
+    }
+
+    logEvent('day23_open', { day: 23 });
+    document.getElementById('day23Modal').classList.add('show');
+  }
+
+  document.getElementById('day23ModalClose').addEventListener('click', () => closeModal('day23Modal'));
+  document.getElementById('day23Modal').addEventListener('click', (e) => { if (e.target.id === 'day23Modal') closeModal('day23Modal'); });
 
  
   /* ===================================================================
