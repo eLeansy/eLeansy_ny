@@ -1036,6 +1036,66 @@
   .day25-legend .partner { color: #a0d8ff; font-weight: 700; }
   .day25-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
   .day25-actions .ta-channel-btn { margin-top: 0; }
+
+   /* ===== DAY 27 MODAL ===== */
+  .day27-modal-content { max-width: 540px; padding-top: 0; }
+  .day27-top-pad { padding-top: 30px; }
+  .day27-intro { color: #c0e4ff; font-size: 0.92rem; line-height: 1.55; margin-bottom: 16px; text-align: center; }
+  .day27-categories {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .day27-cat-btn {
+    padding: 12px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(150,200,255,0.3);
+    background: rgba(10,26,47,0.7);
+    color: #c0e4ff;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    font-family: inherit;
+    line-height: 1.3;
+  }
+  .day27-cat-btn:hover {
+    background: rgba(74,144,217,0.3);
+    border-color: #6ab0ff;
+  }
+  .day27-cat-btn.active {
+    background: linear-gradient(135deg, #4a90d9, #2a5a8f);
+    border-color: #6ab0ff;
+    color: #fff;
+    box-shadow: 0 0 15px rgba(100,200,255,0.4);
+  }
+  .day27-cat-emoji { font-size: 1.3rem; display: block; margin-bottom: 4px; }
+  .day27-char-counter { text-align: right; color: #7a9bc0; font-size: 0.78rem; margin-top: -8px; margin-bottom: 12px; }
+  .day27-success {
+    background: rgba(77,255,136,0.12);
+    border: 1px solid rgba(77,255,136,0.5);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 14px 0;
+    color: #4dff88;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: center;
+    word-break: break-word;
+  }
+  .day27-wish-preview {
+    background: rgba(10,26,47,0.7);
+    border-left: 3px solid #ffd700;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    color: #c0e4ff;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    text-align: left;
+  }
+  .day27-wish-preview .cat { color: #ffd700; font-weight: 700; display: block; margin-bottom: 4px; font-size: 0.85rem; }
  
   @media (max-width: 768px) {
     .day20-table { padding: 8px; gap: 5px; }
@@ -1415,6 +1475,18 @@
       </div>
     </div>
   </div>
+
+  <div class="modal" id="day27Modal">
+    <div class="modal-content day27-modal-content">
+      <img src="advent_day27.jpg" alt="" class="ta-atmosphere" onerror="this.style.display='none'">
+      <button class="modal-close" id="day27ModalClose" style="top: 6px; right: 12px;">×</button>
+      <div class="day27-top-pad">
+        <div class="modal-day">27 ДЕКАБРЯ</div>
+        <h2 class="modal-title">ТАЙНЫЙ САНТА</h2>
+        <div id="day27Content"></div>
+      </div>
+    </div>
+  </div>
  
 <script>
 /* =====================================================================
@@ -1435,6 +1507,7 @@ const TICKETS_URL    = FB_BASE + '/tickets';
 const IDEAS_URL      = FB_BASE + '/ideas.json';
 const TOAST_BEG_URL  = FB_BASE + '/toast_beginnings.json';
 const TOAST_END_URL  = FB_BASE + '/toast_endings.json';
+const SANTA_WISHES_URL = FB_BASE + '/santa_wishes.json';
 
 /* =====================================================================
    TELEGRAM MINI APP
@@ -1733,6 +1806,7 @@ function initAdvent() {
     localStorage.removeItem('eleansy_day21_' + userUid);
     localStorage.removeItem('eleansy_day25_' + userUid);
     localStorage.removeItem('eleansy_day26_' + userUid);
+    localStorage.removeItem('eleansy_day27_' + userUid);
     location.reload();
   };
 
@@ -1849,6 +1923,7 @@ function initAdvent() {
     if (day.dayNum === 24) { openDay24Modal(); return; }
     if (day.dayNum === 25) { openDay25Modal(); return; }
     if (day.dayNum === 26) { openDay26Modal(); return; }
+    if (day.dayNum === 27) { openDay27Modal(); return; }
 
     openModal(index);
   }
@@ -1868,7 +1943,7 @@ function initAdvent() {
   document.getElementById('shareModalClose').addEventListener('click', () => closeModal('shareModal'));
   document.getElementById('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal('modal'); });
   document.getElementById('shareModal').addEventListener('click', (e) => { if (e.target.id === 'shareModal') closeModal('shareModal'); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); closeModal('memeModal'); closeModal('wallpaperModal'); closeModal('matryoshkaModal'); closeModal('paimonComplimentModal'); closeModal('giftAdviceModal'); closeModal('day20Modal'); closeModal('day21Modal'); closeModal('day22Modal'); closeModal('day23Modal'); closeModal('day24Modal'); closeModal('day25Modal'); closeModal('day26Modal'); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); closeModal('memeModal'); closeModal('wallpaperModal'); closeModal('matryoshkaModal'); closeModal('paimonComplimentModal'); closeModal('giftAdviceModal'); closeModal('day20Modal'); closeModal('day21Modal'); closeModal('day22Modal'); closeModal('day23Modal'); closeModal('day24Modal'); closeModal('day25Modal'); closeModal('day26Modal'); closeModal('day27Modal'); } });
 
   /* ===================================================================
      TRUTH / ACTION (день 11)
@@ -4195,6 +4270,164 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMod
   document.getElementById('day26ModalClose').addEventListener('click', () => closeModal('day26Modal'));
   document.getElementById('day26Modal').addEventListener('click', (e) => { if (e.target.id === 'day26Modal') closeModal('day26Modal'); });
 
+  /* ===================================================================
+     ДЕНЬ 27 — ТАЙНЫЙ САНТА ПО-ТЕЙВАТСКИ
+     =================================================================== */
+  const SANTA_CATEGORIES = [
+    { id: 'help',    emoji: '🎮', name: 'Помощь в игре' },
+    { id: 'coop',    emoji: '🏃', name: 'Совместная игра' },
+    { id: 'advice',  emoji: '💡', name: 'Совет / подсказка' },
+    { id: 'chat',    emoji: '💬', name: 'Компания / поболтать' },
+    { id: 'trade',   emoji: '🔄', name: 'Обмен ресурсами в Снежной' },
+    { id: 'other',   emoji: '🎁', name: 'Другое' }
+  ];
+  const SANTA_MIN_CHARS = 10;
+  const SANTA_MAX_CHARS = 150;
+
+  function getDay27Wish() {
+    try {
+      const raw = localStorage.getItem('eleansy_day27_' + userUid);
+      return raw ? JSON.parse(raw) : null;
+    } catch { return null; }
+  }
+  function saveDay27Wish(wish) {
+    try {
+      localStorage.setItem('eleansy_day27_' + userUid, JSON.stringify(wish));
+    } catch {}
+  }
+
+  function openDay27Modal() {
+    const container = document.getElementById('day27Content');
+    const existing = getDay27Wish();
+
+    if (existing && existing.text) {
+      const cat = SANTA_CATEGORIES.find(c => c.id === existing.category);
+      container.innerHTML = `
+        <p class="day27-intro">Ты уже написал(а) желание Тайному Санте! 🎅</p>
+        <div class="day27-wish-preview">
+          <span class="cat">${cat ? cat.emoji + ' ' + cat.name : '🎁'}</span>
+          ${escapeHtml(existing.text)}
+        </div>
+        <p style="color:#c0e4ff;font-size:0.9rem;line-height:1.55;margin:14px 0 10px;text-align:center;">
+          Завтра твоё желание появится в канале — другие игроки смогут тебе помочь. Следи за постом! 💜
+        </p>
+        <a href="${CHANNEL_URL}" target="_blank" rel="noopener" class="ta-channel-btn">
+          <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          📤 Открыть чат канала
+        </a>
+        <p class="test-tomorrow">Возвращайся завтра — откроется новое окошко 🎁</p>
+      `;
+      document.getElementById('day27Modal').classList.add('show');
+      return;
+    }
+
+    showDay27Form(container);
+    document.getElementById('day27Modal').classList.add('show');
+  }
+
+  function showDay27Form(container) {
+    const state = { category: null };
+
+    container.innerHTML = `
+      <p class="day27-intro">Напиши, чего бы тебе хотелось. Это может быть помощь в игре, совместный забег, совет или обмен ресурсами — что угодно, что не требует денег.<br>Завтра твоё желание появится в канале, и другие игроки смогут помочь 💜</p>
+
+      <p style="color:#a0d8ff;font-size:0.85rem;text-align:left;margin-bottom:8px;font-weight:600;">1. Выбери категорию:</p>
+      <div class="day27-categories" id="day27Cats"></div>
+
+      <p style="color:#a0d8ff;font-size:0.85rem;text-align:left;margin:14px 0 8px;font-weight:600;">2. Напиши пожелание:</p>
+      <textarea class="ta-textarea" id="day27Text" maxlength="${SANTA_MAX_CHARS}" placeholder="Например: помогите закрыть Бездну 12-3 вечером..."></textarea>
+      <div class="day27-char-counter"><span id="day27Count">0</span>/${SANTA_MAX_CHARS}</div>
+      <button class="ta-send-btn" id="day27SendBtn" disabled>🎅 Отправить Санте</button>
+      <p class="modal-hint" style="text-align:center;">Одна попытка на игрока. В канале будет видно твой @username — чтобы смогли связаться.</p>
+    `;
+
+    const catsBox = document.getElementById('day27Cats');
+    SANTA_CATEGORIES.forEach(cat => {
+      const btn = document.createElement('button');
+      btn.className = 'day27-cat-btn';
+      btn.dataset.cat = cat.id;
+      btn.innerHTML = `<span class="day27-cat-emoji">${cat.emoji}</span>${cat.name}`;
+      btn.addEventListener('click', () => {
+        catsBox.querySelectorAll('.day27-cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.category = cat.id;
+        updateSendBtn();
+      });
+      catsBox.appendChild(btn);
+    });
+
+    const ta = document.getElementById('day27Text');
+    const sendBtn = document.getElementById('day27SendBtn');
+    const count = document.getElementById('day27Count');
+
+    function updateSendBtn() {
+      const okText = ta.value.trim().length >= SANTA_MIN_CHARS;
+      const okCat = !!state.category;
+      sendBtn.disabled = !(okText && okCat);
+    }
+
+    ta.addEventListener('input', () => {
+      count.textContent = ta.value.length;
+      updateSendBtn();
+    });
+
+    sendBtn.addEventListener('click', async () => {
+      const text = ta.value.trim();
+      if (text.length < SANTA_MIN_CHARS || !state.category) return;
+      sendBtn.disabled = true;
+      sendBtn.textContent = '⏳ Отправка...';
+
+      await submitDay27Wish(state.category, text);
+    });
+  }
+
+  async function submitDay27Wish(category, text) {
+    const container = document.getElementById('day27Content');
+    const cat = SANTA_CATEGORIES.find(c => c.id === category);
+
+    const payload = {
+      ts: Date.now(),
+      uid: userUid,
+      username: userUsername,
+      name: userName,
+      category,
+      text
+    };
+
+    try {
+      await fetch(SANTA_WISHES_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        keepalive: true
+      });
+    } catch (e) {
+      console.warn('Не удалось сохранить желание:', e);
+    }
+
+    saveDay27Wish({ category, text, ts: Date.now() });
+    logEvent('day27_wish', { day: 27, category });
+
+    container.innerHTML = `
+      <div class="day27-success">✅ Твоё желание записано!</div>
+      <div class="day27-wish-preview">
+        <span class="cat">${cat ? cat.emoji + ' ' + cat.name : '🎁'}</span>
+        ${escapeHtml(text)}
+      </div>
+      <p style="color:#c0e4ff;font-size:0.9rem;line-height:1.55;margin:14px 0 10px;text-align:center;">
+        Завтра твоё желание появится в канале — другие игроки смогут тебе помочь. А ты — загляни, может, кому-то помощь нужна от тебя! 💜
+      </p>
+      <a href="${CHANNEL_URL}" target="_blank" rel="noopener" class="ta-channel-btn">
+        <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        📤 Открыть чат канала
+      </a>
+      <p class="test-tomorrow">Возвращайся завтра — откроется новое окошко 🎁</p>
+    `;
+  }
+
+  document.getElementById('day27ModalClose').addEventListener('click', () => closeModal('day27Modal'));
+  document.getElementById('day27Modal').addEventListener('click', (e) => { if (e.target.id === 'day27Modal') closeModal('day27Modal'); });
+
  
   /* ===================================================================
      ПЕРСОНАЖИ
@@ -4325,6 +4558,13 @@ function renderAdmin() {
     </div>
 
     <div class="admin-section">
+      <h2>🎅 Тайный Санта (день 27)</h2>
+      <button class="admin-refresh-btn" onclick="window.__refreshSanta()">🔄 Обновить желания</button>
+      <button class="admin-refresh-btn" onclick="window.__copySantaPost()">📋 Скопировать пост для канала</button>
+      <div id="santaList"><p style="color:#7a9bc0;">Загрузка...</p></div>
+    </div>
+
+    <div class="admin-section">
       <h2>🌐 Все пользователи из Firebase</h2>
       <button class="admin-refresh-btn" onclick="window.__refreshAdmin()">🔄 Обновить данные</button>
       <button class="admin-danger-btn" onclick="window.__cleanupFirebase()">🧹 Очистить старые записи</button>
@@ -4368,6 +4608,9 @@ function renderAdmin() {
   window.__copyTicketPost = (d) => copyTicketPost(d);
   window.__refreshIdeas = loadIdeas;
   window.__refreshToasts = loadToasts;
+  window.__refreshSanta = loadSantaWishes;
+  window.__copySantaPost = copySantaPost;
+  window.__deleteSantaWish = deleteSantaWish;
 
   loadAnswers();
   loadTestResults();
@@ -4375,6 +4618,7 @@ function renderAdmin() {
   loadTicketForDay(20);
   loadIdeas();
   loadToasts();
+  loadSantaWishes();
   loadFirebaseUsers();
 }
 
@@ -4606,6 +4850,134 @@ async function loadIdeas() {
   `;
 
   container.innerHTML = summary + renderList(beginnings, '✍️ Начала', '#4a90d9') + renderList(endings, '✍️ Концы', '#ffd700');
+}
+
+ let santaWishesCache = [];
+
+async function loadSantaWishes() {
+  const container = document.getElementById('santaList');
+  if (!container) return;
+  container.innerHTML = '<p style="color:#7a9bc0;">Загрузка желаний...</p>';
+
+  let raw = [];
+  try {
+    const res = await fetch(SANTA_WISHES_URL, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (data) {
+      for (const [key, val] of Object.entries(data)) {
+        if (val && typeof val === 'object') raw.push({ _key: key, ...val });
+      }
+    }
+  } catch (e) {
+    container.innerHTML = `<p style="color:#ff8080;">⚠️ Не удалось загрузить желания: ${escapeHtml(e.message || e)}</p>`;
+    return;
+  }
+
+  santaWishesCache = raw;
+  raw.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+
+  if (!raw.length) {
+    container.innerHTML = '<p style="color:#7a9bc0;">Пока никто не написал желание. Как только игроки начнут — появятся здесь.</p>';
+    return;
+  }
+
+  const summary = `
+    <p style="color:#c0e4ff;margin-bottom:14px;line-height:1.7;">
+      🎅 Всего желаний: <b style="color:#ffd700;">${raw.length}</b>
+    </p>
+    <p style="color:#7a9bc0;font-size:0.82rem;margin-bottom:14px;line-height:1.5;">
+      ⚠️ Проверь список, при необходимости удали неприемлемые — они не попадут в пост.
+    </p>
+  `;
+
+  const grouped = {};
+  SANTA_CATEGORIES.forEach(c => grouped[c.id] = []);
+  raw.forEach(w => {
+    const catId = w.category || 'other';
+    if (!grouped[catId]) grouped[catId] = [];
+    grouped[catId].push(w);
+  });
+
+  const sections = SANTA_CATEGORIES.map(cat => {
+    const items = grouped[cat.id] || [];
+    if (!items.length) return '';
+    const lis = items.map(w => {
+      const who = w.username ? '@' + escapeHtml(w.username) : (w.name ? escapeHtml(w.name) : 'UID ' + escapeHtml(String(w.uid || '?')));
+      const ts = w.ts ? new Date(w.ts).toLocaleString('ru-RU') : '—';
+      return `<div style="background:rgba(10,26,47,0.5);border-left:3px solid #ffd700;border-radius:6px;padding:8px 12px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:start;gap:10px;">
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:0.78rem;color:#7a9bc0;margin-bottom:3px;">${who} · ${escapeHtml(ts)}</div>
+          <div style="font-size:0.9rem;color:#c0e4ff;line-height:1.4;word-break:break-word;">${escapeHtml(w.text || '')}</div>
+        </div>
+        <button onclick="window.__deleteSantaWish('${escapeHtml(w._key)}')" style="background:rgba(255,80,80,0.2);border:1px solid rgba(255,80,80,0.5);color:#ff8080;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:0.78rem;flex-shrink:0;">🗑</button>
+      </div>`;
+    }).join('');
+    return `<p style="color:#a0d8ff;font-weight:700;margin:14px 0 8px;">${cat.emoji} ${cat.name} (${items.length}):</p>${lis}`;
+  }).join('');
+
+  container.innerHTML = summary + sections;
+}
+
+async function deleteSantaWish(key) {
+  if (!confirm('Удалить это желание? Оно не попадёт в пост для канала.')) return;
+  try {
+    await fetch(`${FB_BASE}/santa_wishes/${key}.json`, { method: 'DELETE' });
+    await loadSantaWishes();
+  } catch (e) {
+    alert('Не удалось удалить: ' + e.message);
+  }
+}
+
+function copySantaPost() {
+  if (!santaWishesCache.length) {
+    alert('Нет желаний — нечего копировать.');
+    return;
+  }
+
+  const grouped = {};
+  SANTA_CATEGORIES.forEach(c => grouped[c.id] = []);
+  santaWishesCache.forEach(w => {
+    const catId = w.category || 'other';
+    if (!grouped[catId]) grouped[catId] = [];
+    grouped[catId].push(w);
+  });
+
+  let post = '🎅 ТАЙНЫЙ САНТА ПО-ТЕЙВАТСКИ\n\n';
+  post += 'Вы написали, чего бы вам хотелось. Помогите друг другу — без денег, только временем и советом 💜\n\n';
+
+  SANTA_CATEGORIES.forEach(cat => {
+    const items = grouped[cat.id] || [];
+    if (!items.length) return;
+    post += `${cat.emoji} ${cat.name.toUpperCase()}:\n`;
+    items.forEach(w => {
+      const who = w.username ? '@' + w.username : (w.name || 'Игрок');
+      post += `• ${who} — ${w.text || ''}\n`;
+    });
+    post += '\n';
+  });
+
+  post += 'Если вам помогли — напишите в комментах, кому и чем! Самые тёплые истории попадут в альбом воспоминаний eLeansy 💜';
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(post).then(() => {
+      alert('Пост скопирован в буфер обмена!\n\nТеперь вставь его в канал.');
+    }).catch(() => fallbackCopySanta(post));
+  } else {
+    fallbackCopySanta(post);
+  }
+}
+
+function fallbackCopySanta(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); alert('Пост скопирован!'); }
+  catch(e) { alert('Не удалось скопировать. Выдели текст вручную — открой консоль и найди post.'); console.log(text); }
+  document.body.removeChild(ta);
 }
 
  
