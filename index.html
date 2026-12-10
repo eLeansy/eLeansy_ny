@@ -2,218 +2,121 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Новогодний адвент eLeansy</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+<!-- ⬇️ ВАЖНО: скрипт Telegram Mini App -->
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { background: #0a1a2f; }
+  html, body { width: 100%; height: 100%; overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #fff; }
 
-  html {
-    background: #0a1a2f;
-  }
-
-  html, body {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: #fff;
-  }
-
-  /* ============================================================
-     ФОН — теперь точно видно картинку
-     ============================================================ */
-  .bg {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background-color: #0a1a2f;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    filter: brightness(0.85);
-  }
-  .bg-desktop {
-    background-image:
+  /* ===== ФОН ===== */
+  .bg { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-color: #0a1a2f; background-size: cover;
+    background-position: center; background-repeat: no-repeat;
+    filter: brightness(0.85); }
+  .bg-desktop { background-image:
       radial-gradient(ellipse 70% 50% at 50% 0%, rgba(100,180,255,0.25), transparent 70%),
       radial-gradient(ellipse 60% 45% at 15% 100%, rgba(150,90,220,0.22), transparent 70%),
-      url('domik_desktop.jpg');
-  }
-  .bg-mobile {
-    background-image:
+      url('domik_desktop.jpg'); }
+  .bg-mobile { background-image:
       radial-gradient(ellipse 70% 50% at 50% 0%, rgba(100,180,255,0.25), transparent 70%),
-      url('domik_mobile.jpg');
-    display: none;
-  }
-  .bg::after {
-    content: '';
-    position: absolute;
-    inset: 0;
+      url('domik_mobile.jpg'); display: none; }
+  .bg::after { content: ''; position: absolute; inset: 0;
     background: linear-gradient(180deg, rgba(10,26,47,0.45) 0%, rgba(10,26,47,0.15) 50%, rgba(10,26,47,0.55) 100%);
-    pointer-events: none;
-  }
+    pointer-events: none; }
   @media (max-width: 768px) {
-    .bg-desktop { display: none; }
-    .bg-mobile { display: block; }
+    .bg-desktop { display: none; } .bg-mobile { display: block; }
   }
 
-  /* ============================================================
-     БАЗОВАЯ FLEX-КОЛОНКА
-     ============================================================ */
-  body {
-    display: flex;
-    flex-direction: column;
-  }
+  body { display: flex; flex-direction: column; }
 
   /* ===== СНЕЖИНКИ ===== */
   .snow-container { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
-  .snowflake {
-    position: absolute; top: -50px; color: #fff;
-    animation: fall linear infinite;
-    text-shadow: 0 0 8px rgba(200,230,255,0.9);
-    user-select: none; pointer-events: auto; cursor: pointer;
-    transition: transform 0.2s;
-  }
+  .snowflake { position: absolute; top: -50px; color: #fff; animation: fall linear infinite;
+    text-shadow: 0 0 8px rgba(200,230,255,0.9); user-select: none; pointer-events: auto;
+    cursor: pointer; transition: transform 0.2s; }
   .snowflake:hover { transform: scale(1.4); }
   .snowflake.burst { animation: snowBurst 0.4s ease-out forwards; pointer-events: none; }
   @keyframes fall {
-    0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
-    10%  { opacity: 1; }
-    90%  { opacity: 1; }
-    100% { transform: translateY(105vh) translateX(30px) rotate(360deg); opacity: 0; }
-  }
+    0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; } 90% { opacity: 1; }
+    100% { transform: translateY(105vh) translateX(30px) rotate(360deg); opacity: 0; } }
   @keyframes snowBurst {
-    0%   { transform: scale(1) rotate(0deg); opacity: 1; }
-    100% { transform: scale(3) rotate(180deg); opacity: 0; }
-  }
+    0% { transform: scale(1) rotate(0deg); opacity: 1; }
+    100% { transform: scale(3) rotate(180deg); opacity: 0; } }
 
-  /* ============================================================
-     ШАПКА
-     ============================================================ */
+  /* ===== ШАПКА (исправлено для мобилки) ===== */
   .site-header {
-    flex-shrink: 0;
-    text-align: center;
-    z-index: 5;
-    padding: 2.5vh 20px 1vh;
+    position: relative;           /* ⬅️ КЛЮЧЕВОЙ ФИКС */
+    z-index: 100;                 /* ⬅️ выше фона */
+    flex-shrink: 0; text-align: center; padding: 2.5vh 20px 1vh;
     pointer-events: none;
   }
-  .site-header h1 {
-    font-family: 'Bebas Neue', Impact, sans-serif;
+  .site-header h1 { font-family: 'Bebas Neue', Impact, sans-serif;
     font-size: clamp(1.7rem, min(4.5vw, 6.2vh), 4.6rem);
-    line-height: 1;
-    letter-spacing: 2px;
-    white-space: nowrap;
-    text-shadow:
-      0 0 28px rgba(100,200,255,0.95),
-      2px 3px 0 #1a3a5f,
-      0 6px 18px rgba(0,0,0,1);
-  }
+    line-height: 1; letter-spacing: 2px; white-space: nowrap;
+    text-shadow: 0 0 28px rgba(100,200,255,0.95), 2px 3px 0 #1a3a5f, 0 6px 18px rgba(0,0,0,1); }
   .site-header h1 .accent { color: #ffd700; }
-  .site-header .subtitle {
-    font-family: 'Caveat', cursive;
-    font-weight: 700;
+  .site-header .subtitle { font-family: 'Caveat', cursive; font-weight: 700;
     font-size: clamp(1.1rem, min(2.8vw, 3.6vh), 2.4rem);
-    line-height: 1.1;
-    color: #e0f0ff;
-    margin-top: 1vh;
-    white-space: nowrap;
-    text-shadow:
-      0 0 20px rgba(100,200,255,0.85),
-      0 3px 10px rgba(0,0,0,0.95);
-  }
-  @media (max-width: 640px) {
-    .site-header h1, .site-header .subtitle { white-space: normal; }
+    line-height: 1.1; color: #e0f0ff; margin-top: 1vh; white-space: nowrap;
+    text-shadow: 0 0 20px rgba(100,200,255,0.85), 0 3px 10px rgba(0,0,0,0.95); }
+  @media (max-width: 768px) {
+    .site-header {
+      padding: 22px 16px 14px;
+      background: linear-gradient(180deg, rgba(10,26,47,0.75) 0%, rgba(10,26,47,0.35) 70%, transparent 100%);
+    }
+    .site-header h1 {
+      font-size: clamp(1.5rem, 6.2vw, 2.1rem);
+      white-space: normal; line-height: 1.05;
+    }
+    .site-header .subtitle {
+      font-size: clamp(1rem, 4vw, 1.35rem);
+      white-space: normal;
+    }
   }
 
-  /* ============================================================
-     ПЕРСОНАЖИ
-     ============================================================ */
-  .char-slot {
-    position: fixed;
-    bottom: 0;
-    z-index: 7;
-    transform: translateX(-50%);
-    pointer-events: none;
-  }
-  .char-slot.left  { left: 16.67%; }
-  .char-slot.right { left: 83.33%; bottom: 16vh; }
-
+  /* ===== ПЕРСОНАЖИ ===== */
+  .char-slot { position: fixed; bottom: 0; z-index: 7; transform: translateX(-50%); pointer-events: none; }
+  .char-slot.left { left: 16.67%; } .char-slot.right { left: 83.33%; bottom: 16vh; }
   .character { cursor: pointer; transition: filter 0.3s ease; pointer-events: auto; }
   .character img { display: block; width: auto; pointer-events: none; }
-
-  .char-slot.left  .character img { height: min(68vh, 68vw); }
+  .char-slot.left .character img { height: min(68vh, 68vw); }
   .char-slot.right .character img { height: min(38vh, 38vw); }
-
-  .char-slot.left  .character { animation: breathe 4s ease-in-out infinite; transform-origin: center bottom; }
+  .char-slot.left .character { animation: breathe 4s ease-in-out infinite; transform-origin: center bottom; }
   .char-slot.right .character { animation: floatY 3s ease-in-out infinite; transform-origin: center bottom; }
-
   .character:hover { filter: drop-shadow(0 0 28px rgba(150,220,255,0.95)); }
   .character.clicked { filter: drop-shadow(0 0 35px rgba(255,255,255,1)) brightness(1.08); }
+  @keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+  @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
-  @keyframes breathe {
-    0%, 100% { transform: scale(1); }
-    50%      { transform: scale(1.02); }
-  }
-  @keyframes floatY {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-10px); }
-  }
-
-  /* ============================================================
-     СЕТКА ОКОШЕК
-     ============================================================ */
+  /* ===== СЕТКА ===== */
   .windows-grid {
+    position: relative;            /* ⬅️ страховка, чтобы z-index работал и на мобилке */
+    z-index: 3;
     margin: auto;
     width: min(760px, 72vw, 75vh);
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    display: grid; grid-template-columns: repeat(5, 1fr);
     gap: clamp(6px, 1.4vh, 14px);
-    z-index: 3;
     container-type: inline-size;
   }
-  .window {
-    position: relative;
-    aspect-ratio: 1 / 1;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.25s ease, filter 0.25s ease;
-    user-select: none;
-  }
-  .window img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    pointer-events: none;
-    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.55));
-    transition: filter 0.25s ease, opacity 0.25s ease;
-  }
-  .window .num {
-    position: absolute;
-    font-family: 'Bebas Neue', Impact, sans-serif;
-    font-size: clamp(1.4rem, 11cqw, 3.5rem);
-    color: #ffeb3b;
-    -webkit-text-stroke: 1.5px #0a1a2f;
-    paint-order: stroke fill;
-    text-shadow:
-      0 0 8px rgba(0,0,0,1),
-      0 0 16px rgba(0,0,0,0.9),
-      0 0 26px rgba(255,215,0,0.75),
-      0 4px 5px rgba(0,0,0,1);
-    z-index: 2;
-    pointer-events: none;
-    letter-spacing: 1px;
-    line-height: 1;
-    transition: opacity 0.2s ease;
-    transform: translateY(2px);
-  }
-  .window.available:hover {
-    transform: scale(1.1);
-    filter: drop-shadow(0 0 20px rgba(255,215,0,0.9));
-    z-index: 4;
-  }
+  .window { position: relative; aspect-ratio: 1/1; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.25s ease, filter 0.25s ease; user-select: none; }
+  .window img { width: 100%; height: 100%; object-fit: contain; pointer-events: none;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.55)); transition: filter 0.25s ease, opacity 0.25s ease; }
+  .window .num { position: absolute; font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: clamp(1.4rem, 11cqw, 3.5rem); color: #ffeb3b;
+    -webkit-text-stroke: 1.5px #0a1a2f; paint-order: stroke fill;
+    text-shadow: 0 0 8px rgba(0,0,0,1), 0 0 16px rgba(0,0,0,0.9),
+      0 0 26px rgba(255,215,0,0.75), 0 4px 5px rgba(0,0,0,1);
+    z-index: 2; pointer-events: none; letter-spacing: 1px; line-height: 1;
+    transition: opacity 0.2s ease; transform: translateY(2px); }
+  .window.available:hover { transform: scale(1.1); filter: drop-shadow(0 0 20px rgba(255,215,0,0.9)); z-index: 4; }
   .window.opened .num { display: none; }
   .window.opened img { filter: drop-shadow(0 0 20px rgba(255,215,0,0.9)); }
   .window.locked { cursor: not-allowed; }
@@ -223,182 +126,134 @@
   .window.missed img { opacity: 0.35; filter: grayscale(0.7) drop-shadow(0 4px 8px rgba(0,0,0,0.35)); }
   .window.missed .num { color: #8a9ab8; -webkit-text-stroke: 1.2px #0a1a2f; opacity: 0.7; }
 
-  /* ============================================================
-     НИЖНЯЯ ПАНЕЛЬ
-     ============================================================ */
-  .bottom-bar {
-    flex-shrink: 0;
-    align-self: center;
-    margin: 1vh 0 1.5vh;
-    display: flex;
-    gap: 14px;
-    align-items: center;
-    z-index: 50;
-    padding: 8px 14px;
-    background: rgba(10,26,47,0.55);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-radius: 50px;
-    border: 1px solid rgba(150,200,255,0.2);
-    box-shadow: 0 4px 20px rgba(0,0,0,0.35);
-    width: fit-content;
-  }
-  .share-btn {
-    background: linear-gradient(135deg, #4a90d9, #2a5a8f);
-    color: #fff;
-    border: none;
-    padding: 10px 22px;
-    font-size: 0.92rem;
-    border-radius: 30px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 0 15px rgba(100,200,255,0.4);
-    white-space: nowrap;
-  }
+  /* ===== НИЗ ===== */
+  .bottom-bar { flex-shrink: 0; align-self: center; margin: 1vh 0 1.5vh;
+    display: flex; gap: 14px; align-items: center; z-index: 50;
+    padding: 8px 14px; background: rgba(10,26,47,0.55);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-radius: 50px; border: 1px solid rgba(150,200,255,0.2);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.35); width: fit-content; }
+  .share-btn { background: linear-gradient(135deg, #4a90d9, #2a5a8f); color: #fff;
+    border: none; padding: 10px 22px; font-size: 0.92rem; border-radius: 30px;
+    cursor: pointer; transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(100,200,255,0.4); white-space: nowrap; }
   .share-btn:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(100,200,255,0.7); }
   .socials { display: flex; gap: 10px; align-items: center; }
-  .socials a {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 38px; height: 38px; border-radius: 50%;
-    background: rgba(255,255,255,0.08); transition: all 0.3s ease;
-  }
+  .socials a { display: inline-flex; align-items: center; justify-content: center;
+    width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.08);
+    transition: all 0.3s ease; }
   .socials a:hover { background: rgba(100,200,255,0.25); transform: scale(1.12); }
   .socials a svg { width: 20px; height: 20px; fill: #a0d8ff; transition: fill 0.3s ease; }
   .socials a:hover svg { fill: #fff; }
 
   /* ===== ОБЛАЧКО ===== */
-  .thought-bubble {
-    position: fixed;
-    background: rgba(255,255,255,0.97);
-    color: #2a4a6f;
-    font-family: 'Caveat', cursive;
-    font-weight: 700;
-    font-size: clamp(1rem, 1.4vw, 1.3rem);
-    padding: 14px 22px;
-    border-radius: 30px;
-    box-shadow: 0 6px 24px rgba(0,0,0,0.35);
-    max-width: 260px;
-    text-align: center;
-    pointer-events: none;
-    z-index: 1500;
-    opacity: 0;
-    transform: translate(-50%, -100%) scale(0.5);
-    transform-origin: bottom center;
-    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    line-height: 1.25;
-  }
+  .thought-bubble { position: fixed; background: rgba(255,255,255,0.97);
+    color: #2a4a6f; font-family: 'Caveat', cursive; font-weight: 700;
+    font-size: clamp(1rem, 1.4vw, 1.3rem); padding: 14px 22px; border-radius: 30px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.35); max-width: 260px; text-align: center;
+    pointer-events: none; z-index: 1500; opacity: 0;
+    transform: translate(-50%, -100%) scale(0.5); transform-origin: bottom center;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); line-height: 1.25; }
   .thought-bubble.show { opacity: 1; transform: translate(-50%, -100%) scale(1); }
-  .thought-bubble::before,
-  .thought-bubble::after {
-    content: ''; position: absolute; background: rgba(255,255,255,0.97); border-radius: 50%; left: 50%;
-  }
+  .thought-bubble::before, .thought-bubble::after {
+    content: ''; position: absolute; background: rgba(255,255,255,0.97);
+    border-radius: 50%; left: 50%; }
   .thought-bubble::before { bottom: -8px; margin-left: -8px; width: 14px; height: 14px; }
-  .thought-bubble::after  { bottom: -20px; margin-left: -11px; width: 7px; height: 7px; }
+  .thought-bubble::after { bottom: -20px; margin-left: -11px; width: 7px; height: 7px; }
 
   /* ===== МОДАЛКИ ===== */
-  .modal {
-    position: fixed; inset: 0;
-    background: rgba(5,15,30,0.88);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    z-index: 2000;
-    display: none;
-    align-items: center; justify-content: center;
-    padding: 20px;
-  }
+  .modal { position: fixed; inset: 0; background: rgba(5,15,30,0.88);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px; }
   .modal.show { display: flex; animation: fadeIn 0.3s ease; }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-  .modal-content {
-    background: linear-gradient(180deg, #152b50 0%, #0a1a35 100%);
-    border: 2px solid #d4af37; border-radius: 16px;
-    padding: 30px 24px 22px;
+  .modal-content { background: linear-gradient(180deg, #152b50 0%, #0a1a35 100%);
+    border: 2px solid #d4af37; border-radius: 16px; padding: 30px 24px 22px;
     max-width: 500px; width: 100%; max-height: 85vh; overflow-y: auto;
     color: #e0f0ff; text-align: center; position: relative;
     box-shadow: inset 0 0 0 1px rgba(255,215,0,0.15), 0 0 60px rgba(100,180,255,0.3);
-    animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  @keyframes popIn {
-    from { transform: scale(0.75); opacity: 0; }
-    to   { transform: scale(1); opacity: 1; }
-  }
-  .modal-close {
-    position: absolute; top: 6px; right: 12px;
-    font-size: 2rem; color: #daa520;
-    background: none; border: none; cursor: pointer; line-height: 1;
-    transition: transform 0.2s, color 0.2s;
-  }
+    animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  @keyframes popIn { from { transform: scale(0.75); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal-close { position: absolute; top: 6px; right: 12px; font-size: 2rem;
+    color: #daa520; background: none; border: none; cursor: pointer; line-height: 1;
+    transition: transform 0.2s, color 0.2s; }
   .modal-close:hover { transform: scale(1.2); color: #ffd700; }
-  .modal-day {
-    font-family: 'Bebas Neue', Impact, sans-serif;
-    font-size: 0.95rem; color: #a0d8ff; letter-spacing: 3px; margin-bottom: 6px;
-  }
-  .modal-title {
-    font-family: 'Bebas Neue', Impact, sans-serif;
-    font-size: clamp(1.3rem, 2vw, 1.7rem);
-    color: #ffd700; letter-spacing: 2px; margin-bottom: 16px;
-    text-shadow: 0 0 14px rgba(255,215,0,0.6);
-  }
+  .modal-day { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 0.95rem;
+    color: #a0d8ff; letter-spacing: 3px; margin-bottom: 6px; }
+  .modal-title { font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: clamp(1.3rem, 2vw, 1.7rem); color: #ffd700; letter-spacing: 2px;
+    margin-bottom: 16px; text-shadow: 0 0 14px rgba(255,215,0,0.6); }
   .modal-body { font-size: 1rem; line-height: 1.55; color: #c0e4ff; text-align: left; }
-  .modal-hint {
-    margin-top: 18px; padding-top: 14px;
-    border-top: 1px solid rgba(150,200,255,0.2);
-    font-size: 0.82rem; color: #7a9bc0; font-style: italic; text-align: center;
-  }
+  .modal-hint { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(150,200,255,0.2);
+    font-size: 0.82rem; color: #7a9bc0; font-style: italic; text-align: center; }
   .share-modal-content { max-width: 420px; }
   .share-url-row { display: flex; gap: 8px; margin-bottom: 12px; margin-top: 10px; }
-  .share-url-row input {
-    flex: 1; min-width: 0; padding: 10px 14px;
+  .share-url-row input { flex: 1; min-width: 0; padding: 10px 14px;
     border-radius: 30px; border: 1px solid rgba(150,200,255,0.3);
-    background: rgba(10,26,47,0.7); color: #a0d8ff;
-    font-size: 0.85rem; outline: none;
-  }
+    background: rgba(10,26,47,0.7); color: #a0d8ff; font-size: 0.85rem; outline: none; }
   .share-url-row input:focus { border-color: #ffd700; }
-  .copy-btn {
-    background: linear-gradient(135deg, #ffd700, #daa520);
-    color: #1a3a5f; border: none; padding: 10px 18px; border-radius: 30px;
-    font-weight: 700; font-size: 0.85rem; cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s; white-space: nowrap;
-    box-shadow: 0 0 15px rgba(255,215,0,0.5);
-  }
+  .copy-btn { background: linear-gradient(135deg, #ffd700, #daa520); color: #1a3a5f;
+    border: none; padding: 10px 18px; border-radius: 30px; font-weight: 700;
+    font-size: 0.85rem; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+    white-space: nowrap; box-shadow: 0 0 15px rgba(255,215,0,0.5); }
   .copy-btn:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(255,215,0,0.8); }
   .copy-btn.copied { background: linear-gradient(135deg, #4dff88, #2a8f4a); color: #0a1a2f; }
 
-  /* ============================================================
-     МОБИЛЬНАЯ ВЕРСИЯ
-     ============================================================ */
+  /* ===== ЭКРАН "ЗАЙДИ ЧЕРЕЗ БОТА" ===== */
+  .fallback-screen { position: fixed; inset: 0; z-index: 9000;
+    background: radial-gradient(ellipse at top, #1a3a5f 0%, #0a1a2f 100%);
+    display: none; align-items: center; justify-content: center; padding: 24px; }
+  .fallback-screen.show { display: flex; }
+  .fallback-card { max-width: 480px; text-align: center;
+    background: linear-gradient(180deg, rgba(21,43,80,0.9), rgba(10,26,53,0.9));
+    border: 2px solid #d4af37; border-radius: 20px; padding: 36px 28px;
+    box-shadow: 0 0 60px rgba(100,180,255,0.3), inset 0 0 0 1px rgba(255,215,0,0.15); }
+  .fallback-icon { font-size: 3.5rem; margin-bottom: 8px; }
+  .fallback-card h1 { font-family: 'Bebas Neue', Impact, sans-serif;
+    color: #ffd700; font-size: 2rem; letter-spacing: 2px; margin-bottom: 14px;
+    text-shadow: 0 0 20px rgba(255,215,0,0.5); }
+  .fallback-card p { color: #c0e4ff; font-size: 1rem; line-height: 1.6; margin-bottom: 22px; }
+  .fallback-btn { display: inline-flex; align-items: center; justify-content: center;
+    gap: 10px; background: linear-gradient(135deg, #4a90d9, #2a5a8f); color: #fff;
+    text-decoration: none; padding: 14px 28px; border-radius: 40px; font-weight: 600;
+    font-size: 1rem; transition: all 0.3s ease;
+    box-shadow: 0 0 25px rgba(100,200,255,0.5); }
+  .fallback-btn:hover { transform: scale(1.05); box-shadow: 0 0 40px rgba(100,200,255,0.8); }
+  .fallback-btn svg { width: 22px; height: 22px; fill: #fff; }
+  .fallback-hint { font-size: 0.85rem !important; color: #7a9bc0 !important;
+    margin-top: 20px !important; margin-bottom: 0 !important; font-style: italic; }
+
+  /* ===== АДМИН-ПАНЕЛЬ ===== */
+  .admin-screen { position: fixed; inset: 0; z-index: 9500; overflow-y: auto;
+    background: #0a1a2f; padding: 24px; display: none; }
+  .admin-screen.show { display: block; }
+  .admin-inner { max-width: 900px; margin: 0 auto; color: #e0f0ff; }
+  .admin-inner h1 { font-family: 'Bebas Neue', sans-serif; color: #ffd700;
+    font-size: 2rem; letter-spacing: 3px; margin-bottom: 4px; }
+  .admin-sub { color: #7a9bc0; margin-bottom: 22px; font-size: 0.9rem; }
+  .admin-section { background: rgba(21,43,80,0.6); border: 1px solid rgba(150,200,255,0.2);
+    border-radius: 12px; padding: 16px 20px; margin-bottom: 16px; }
+  .admin-section h2 { font-family: 'Bebas Neue', sans-serif; color: #a0d8ff;
+    font-size: 1.1rem; letter-spacing: 1.5px; margin-bottom: 10px; }
+  .admin-section ul, .admin-section ol { padding-left: 20px; line-height: 1.8; }
+  .admin-section li small { color: #7a9bc0; }
+  .admin-note { border-color: #d4af37; }
+  .admin-note button { background: #d4af37; color: #0a1a2f; border: none;
+    padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: 700; margin-top: 8px; }
+
+  /* ===== МОБИЛКА ===== */
   @media (max-width: 768px) {
     html, body { height: auto; overflow: visible; overflow-x: hidden; }
     body { display: block; }
-
-    .site-header { padding-top: 24px; }
-
-    .windows-grid {
-      width: 92vw;
-      max-width: 480px;
-      margin: 24px auto 110px;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-
+    .windows-grid { width: 92vw; max-width: 480px; margin: 24px auto 110px;
+      grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .char-slot { display: none; }
-
-    .bottom-bar {
-      display: flex;
-      position: fixed;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      margin: 0;
-      padding: 6px 10px;
-      gap: 8px;
-      max-width: 95vw;
-      z-index: 100;
-    }
+    .bottom-bar { display: flex; position: fixed; bottom: 10px; left: 50%;
+      transform: translateX(-50%); margin: 0; padding: 6px 10px; gap: 8px;
+      max-width: 95vw; z-index: 100; }
     .share-btn { padding: 8px 16px; font-size: 0.82rem; }
-    .socials { gap: 6px; }
-    .socials a { width: 34px; height: 34px; }
+    .socials { gap: 6px; } .socials a { width: 34px; height: 34px; }
     .socials a svg { width: 17px; height: 17px; }
-
     .thought-bubble { font-size: 0.95rem; padding: 10px 16px; max-width: 200px; }
     .window .num { -webkit-text-stroke: 1px #0a1a2f; }
   }
@@ -410,36 +265,54 @@
   <div class="bg bg-mobile"></div>
   <div class="snow-container" id="snowContainer"></div>
 
-  <header class="site-header">
-    <h1>НОВОГОДНИЙ АДВЕНТ <span class="accent">ТЕЙВАТА</span></h1>
-    <p class="subtitle">с любовью для моих зрителей от eLeansy</p>
-  </header>
-
-  <div class="char-slot left">
-    <div class="character" id="charLeft">
-      <img id="charLeftImg" alt="">
-    </div>
-  </div>
-  <div class="char-slot right">
-    <div class="character" id="charRight">
-      <img id="paimonImg" alt="">
-    </div>
-  </div>
-
-  <div class="windows-grid" id="windowsGrid"></div>
-
-  <div class="bottom-bar">
-    <button class="share-btn" id="shareBtn">Поделиться</button>
-    <div class="socials">
-      <a href="https://t.me/eLeansytg" target="_blank" aria-label="Telegram">
+  <!-- ⬇️ ЭКРАН, ЕСЛИ НЕ ИЗ БОТА/ТГ -->
+  <div class="fallback-screen" id="fallbackScreen">
+    <div class="fallback-card">
+      <div class="fallback-icon">🎄</div>
+      <h1>Открой адвент через бота</h1>
+      <p>Чтобы получить награды и сохранить прогресс, открой адвент из нашего Telegram-бота.</p>
+      <a href="https://t.me/eLeansy_ny2026_bot" class="fallback-btn" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        @eLeansy_ny2026_bot
       </a>
-      <a href="https://www.youtube.com/@eLeansy" target="_blank" aria-label="YouTube">
-        <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-      </a>
-      <a href="http://tiktok.com/@eleansy3" target="_blank" aria-label="TikTok">
-        <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
-      </a>
+      <p class="fallback-hint">Если ты уже в Telegram — просто нажми кнопку выше.<br>Если открыл в браузере — тоже жми, бот пришлёт ссылку.</p>
+    </div>
+  </div>
+
+  <!-- ⬇️ АДМИН-ПАНЕЛЬ -->
+  <div class="admin-screen" id="adminScreen">
+    <div class="admin-inner" id="adminInner"></div>
+  </div>
+
+  <!-- ⬇️ ОСНОВНОЙ КОНТЕНТ -->
+  <div id="mainContent">
+    <header class="site-header">
+      <h1>НОВОГОДНИЙ АДВЕНТ <span class="accent">ТЕЙВАТА</span></h1>
+      <p class="subtitle">с любовью для моих зрителей от eLeansy</p>
+    </header>
+
+    <div class="char-slot left">
+      <div class="character" id="charLeft"><img id="charLeftImg" alt=""></div>
+    </div>
+    <div class="char-slot right">
+      <div class="character" id="charRight"><img id="paimonImg" alt=""></div>
+    </div>
+
+    <div class="windows-grid" id="windowsGrid"></div>
+
+    <div class="bottom-bar">
+      <button class="share-btn" id="shareBtn">Поделиться</button>
+      <div class="socials">
+        <a href="https://t.me/eLeansytg" target="_blank" aria-label="Telegram">
+          <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@eLeansy" target="_blank" aria-label="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <a href="http://tiktok.com/@eleansy3" target="_blank" aria-label="TikTok">
+          <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+        </a>
+      </div>
     </div>
   </div>
 
@@ -467,303 +340,422 @@
     </div>
   </div>
 
-  <script>
-    const TEST_MODE = true;
-    const START_DATE = new Date(2025, 11, 11);
+<script>
+/* =====================================================================
+   1. КОНФИГ
+   ===================================================================== */
+const TEST_MODE          = true;
+const START_DATE         = new Date(2025, 11, 11);
+const BOT_USERNAME       = 'eLeansy_ny2026_bot';
+const ADMIN_SECRET       = 'eleansy_admin_2026';   // 👈 поменяй на свой секрет
+const ANALYTICS_URL      = '';  // опционально: сюда POST'ятся события (Firebase / Apps Script)
 
-    // ===== ПРОВЕРКА UID =====
-    let userUid = null;
-    const urlParams = new URLSearchParams(window.location.search);
-    const uidFromUrl = urlParams.get('uid');
+/* =====================================================================
+   2. TELEGRAM MINI APP — детект и инициализация
+   ===================================================================== */
+const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+if (tg) {
+  try {
+    tg.ready();
+    tg.expand();
+    tg.setHeaderColor && tg.setHeaderColor('#0a1a2f');
+    tg.setBackgroundColor && tg.setBackgroundColor('#0a1a2f');
+  } catch (e) { console.warn('TG init:', e); }
+}
+const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
 
-    if (uidFromUrl) {
-      userUid = uidFromUrl;
-      localStorage.setItem('eleansy_uid', userUid);
-      console.log('✅ UID получен из ссылки:', userUid);
+/* =====================================================================
+   3. ОПРЕДЕЛЕНИЕ ПОЛЬЗОВАТЕЛЯ
+   Приоритет: Telegram → URL ?uid → localStorage
+   ===================================================================== */
+const urlParams = new URLSearchParams(window.location.search);
+let userUid = null, userUsername = null, userName = null, userSource = null;
+
+if (tgUser) {
+  // В Mini App — самый надёжный источник
+  userUid      = 'tg_' + tgUser.id;
+  userUsername = tgUser.username || null;
+  userName     = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') || null;
+  userSource   = 'telegram';
+} else if (urlParams.get('uid')) {
+  // Пришёл по ссылке от бота
+  userUid      = urlParams.get('uid');
+  userUsername = urlParams.get('username') || null;
+  userName     = urlParams.get('name') || null;
+  userSource   = 'link';
+} else {
+  // Возвращающийся юзер
+  const saved = localStorage.getItem('eleansy_uid');
+  if (saved) {
+    userUid      = saved;
+    userUsername = localStorage.getItem('eleansy_username');
+    userName     = localStorage.getItem('eleansy_name');
+    userSource   = 'saved';
+  }
+}
+
+// Сохраняем
+if (userUid) {
+  localStorage.setItem('eleansy_uid', userUid);
+  if (userUsername) localStorage.setItem('eleansy_username', userUsername);
+  if (userName)     localStorage.setItem('eleansy_name', userName);
+}
+
+// Админ-режим: ?admin=eleansy_admin_2026
+const isAdmin = urlParams.get('admin') === ADMIN_SECRET;
+
+if (isAdmin) {
+  document.getElementById('mainContent').style.display = 'none';
+  document.getElementById('adminScreen').classList.add('show');
+  renderAdmin();
+} else if (!userUid) {
+  // Не узнали — показываем экран с ботом
+  document.getElementById('mainContent').style.display = 'none';
+  document.getElementById('fallbackScreen').classList.add('show');
+} else {
+  console.log('✅ Пользователь:', { uid: userUid, username: userUsername, source: userSource });
+  logEvent('page_open');
+  initAdvent();   // весь остальной рендер
+}
+
+/* =====================================================================
+   4. ЛОГИРОВАНИЕ
+   ===================================================================== */
+function logEvent(type, data = {}) {
+  const event = {
+    ts: Date.now(),
+    type,
+    uid: userUid,
+    username: userUsername,
+    name: userName,
+    source: userSource,
+    ...data
+  };
+  // Локально
+  try {
+    const key = 'eleansy_events_' + (userUid || 'anon');
+    const arr = JSON.parse(localStorage.getItem(key) || '[]');
+    arr.push(event);
+    // Храним последние 500 событий
+    if (arr.length > 500) arr.splice(0, arr.length - 500);
+    localStorage.setItem(key, JSON.stringify(arr));
+  } catch {}
+  // Удалённо (если настроено)
+  if (ANALYTICS_URL) {
+    fetch(ANALYTICS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(event),
+      keepalive: true
+    }).catch(() => {});
+  }
+}
+
+/* =====================================================================
+   5. ОСНОВНОЙ КОД АДВЕНТА (вызывается после определения юзера)
+   ===================================================================== */
+function initAdvent() {
+  const DAYS = [
+    { dayNum: 11, date: '11 декабря', title: 'Правда или действие', placeholder: 'Бодрый старт — живой движ и шаринг в ТГ.' },
+    { dayNum: 12, date: '12 декабря', title: 'Тест «С кем бы ты подружился в Тейвате»', placeholder: 'Легко заходит и сразу тянет кинуть результат в чат.' },
+    { dayNum: 13, date: '13 декабря', title: 'Стикер-пак + Билет №1', placeholder: 'Топовая награда + первый билет.' },
+    { dayNum: 14, date: '14 декабря', title: 'Рецепт от eLeansy', placeholder: 'Тёплое, уютное. (Карточка блюда.)' },
+    { dayNum: 15, date: '15 декабря', title: 'Мем-машина Тейвата', placeholder: 'Фановый интерактив.' },
+    { dayNum: 16, date: '16 декабря', title: 'Новогодние обои', placeholder: 'Забрал за пару секунд и в игру.' },
+    { dayNum: 17, date: '17 декабря', title: '«Матрёшка» №1 (ключ от пропуска)', placeholder: 'Быстрый интерактив.' },
+    { dayNum: 18, date: '18 декабря', title: '«Новогодний комплимент от Паймон»', placeholder: 'Мгновенно и тепло.' },
+    { dayNum: 19, date: '19 декабря', title: '«Совет подарка»', placeholder: 'Быстрый генератор.' },
+    { dayNum: 20, date: '20 декабря', title: '«Собери праздничный стол для Паймон» + Билет №2', placeholder: 'Блюда + реакция Паймон + второй билет.' },
+    { dayNum: 21, date: '21 декабря', title: 'Влияние на контент', placeholder: 'Shorts или пост в ТГ.' },
+    { dayNum: 22, date: '22 декабря', title: 'Рецепт чая/какао', placeholder: 'Зимний уют.' },
+    { dayNum: 23, date: '23 декабря', title: '«Хвасталка: мой лучший персонаж»', placeholder: 'Гордость аккаунта.' },
+    { dayNum: 24, date: '24 декабря', title: 'Открытка с редактированием', placeholder: 'Свой текст + отправка.' },
+    { dayNum: 25, date: '25 декабря', title: '«Две половинки одного тоста»', placeholder: 'Совместные тосты.' },
+    { dayNum: 26, date: '26 декабря', title: '«Матрёшка» №2 (ключ от пропуска)', placeholder: 'Вторая матрёшка.' },
+    { dayNum: 27, date: '27 декабря', title: '«Тайный Санта по-тейватски»', placeholder: 'Анонимный обмен пожеланиями.' },
+    { dayNum: 28, date: '28 декабря', title: '«Письмо себе в 2027»', placeholder: 'Письмо в будущий год.' },
+    { dayNum: 29, date: '29 декабря', title: '«Ёлка комьюнити eLeansy»', placeholder: 'Игрушки с подписями на ёлку.' },
+    { dayNum: 30, date: '30 декабря', title: 'Закрытое видео + письмо-благодарность + Билет №3', placeholder: 'Финал.' },
+  ];
+
+  function getDayDate(index) {
+    const d = new Date(START_DATE);
+    d.setDate(d.getDate() + index);
+    d.setHours(0,0,0,0);
+    return d;
+  }
+  function getDayState(index) {
+    if (TEST_MODE) return 'available';
+    const today = new Date(); today.setHours(0,0,0,0);
+    const target = getDayDate(index);
+    const diff = Math.round((today - target) / 86400000);
+    if (diff < 0) return 'locked';
+    if (diff > 0) return 'missed';
+    return 'available';
+  }
+
+  function getUserOpened() {
+    try { return JSON.parse(localStorage.getItem('eleansy_opened_' + userUid) || '[]'); }
+    catch { return []; }
+  }
+  function saveUserOpened(dayNum) {
+    const opened = getUserOpened();
+    if (!opened.includes(dayNum)) {
+      opened.push(dayNum);
+      localStorage.setItem('eleansy_opened_' + userUid, JSON.stringify(opened));
+    }
+  }
+  function isOpenedToday(dayNum) { return getUserOpened().includes(dayNum); }
+  window.resetAdvent = () => {
+    localStorage.removeItem('eleansy_opened_' + userUid);
+    location.reload();
+  };
+
+  function tryLoadImg(imgEl, variants, label) {
+    let i = 0;
+    imgEl.onerror = () => { i++; if (i < variants.length) imgEl.src = variants[i]; };
+    imgEl.onload  = () => console.log('✅', label, '→', variants[i]);
+    imgEl.src = variants[0];
+  }
+  tryLoadImg(document.getElementById('charLeftImg'),
+    ['eLeansy.png','eLenasy.png','eleansy.png','elenasy.png'], 'eLeansy');
+  tryLoadImg(document.getElementById('paimonImg'),
+    ['paimon.png','Paimon.png','paimon.PNG'], 'Паймон');
+
+  // Снежинки
+  (function initSnow() {
+    const container = document.getElementById('snowContainer');
+    const symbols = ['❄','❅','❆','✻','✼'];
+    for (let i = 0; i < 50; i++) {
+      const f = document.createElement('div');
+      f.className = 'snowflake';
+      f.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+      f.style.left = Math.random()*100 + '%';
+      f.style.fontSize = (Math.random()*15+10) + 'px';
+      f.style.animationDuration = (Math.random()*8+6) + 's';
+      f.style.animationDelay = (Math.random()*8) + 's';
+      f.style.opacity = Math.random()*0.5 + 0.3;
+      f.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (f.classList.contains('burst')) return;
+        f.classList.add('burst');
+        setTimeout(() => f.remove(), 400);
+      });
+      container.appendChild(f);
+    }
+  })();
+
+  // Сетка
+  const windowsGrid = document.getElementById('windowsGrid');
+  DAYS.forEach((day, index) => {
+    const cell = document.createElement('div');
+    cell.className = 'window';
+    cell.dataset.index = index;
+    const img = document.createElement('img');
+    img.alt = '';
+    img.src = 'window_closed.png';
+    cell.appendChild(img);
+    const num = document.createElement('span');
+    num.className = 'num';
+    num.textContent = day.dayNum;
+    cell.appendChild(num);
+    cell.addEventListener('click', () => handleWindowClick(cell, index));
+    windowsGrid.appendChild(cell);
+  });
+
+  function renderWindow(cell, index) {
+    const day = DAYS[index];
+    const state = getDayState(index);
+    const opened = (state === 'available') && isOpenedToday(day.dayNum);
+    const img = cell.querySelector('img');
+    const num = cell.querySelector('.num');
+    cell.classList.remove('opened','locked','missed','available');
+    if (opened) {
+      img.src = 'window_open.png';
+      num.style.display = 'none';
+      cell.classList.add('opened');
     } else {
-      const savedUid = localStorage.getItem('eleansy_uid');
-      if (savedUid) {
-        userUid = savedUid;
-        console.log('✅ UID взят из памяти:', userUid);
-      }
-    }
-
-    if (!userUid) {
-      document.body.innerHTML = `
-        <div style="display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0a1a2f;color:#fff;text-align:center;padding:24px;font-family:'Segoe UI',sans-serif;">
-          <div style="max-width:480px;">
-            <h1 style="font-family:'Bebas Neue',Impact,sans-serif;color:#ffd700;font-size:2rem;margin-bottom:16px;letter-spacing:2px;">ОТКРОЙ АДВЕНТ ЧЕРЕЗ БОТА</h1>
-            <p style="color:#c0e4ff;font-size:1rem;line-height:1.6;">Чтобы получить награды, зайди через нашего Telegram-бота и нажми кнопку «Открыть адвент».</p>
-          </div>
-        </div>
-      `;
-      throw new Error('UID not found — показываем заглушку');
-    }
-
-    console.log('🎄 USER UID:', userUid);
-
-    const DAYS = [
-      { dayNum: 11, date: '11 декабря', title: 'Правда или действие',        placeholder: 'Бодрый старт — живой движ и шаринг в ТГ.' },
-      { dayNum: 12, date: '12 декабря', title: 'Тест «С кем бы ты подружился в Тейвате»', placeholder: 'Легко заходит и сразу тянет кинуть результат в чат.' },
-      { dayNum: 13, date: '13 декабря', title: 'Стикер-пак + Билет №1',       placeholder: 'Топовая награда + первый билет.' },
-      { dayNum: 14, date: '14 декабря', title: 'Рецепт от eLeansy',           placeholder: 'Тёплое, уютное. (Карточка блюда.)' },
-      { dayNum: 15, date: '15 декабря', title: 'Мем-машина Тейвата',          placeholder: 'Фановый интерактив.' },
-      { dayNum: 16, date: '16 декабря', title: 'Новогодние обои',             placeholder: 'Забрал за пару секунд и в игру.' },
-      { dayNum: 17, date: '17 декабря', title: '«Матрёшка» №1 (ключ от пропуска)', placeholder: 'Быстрый интерактив.' },
-      { dayNum: 18, date: '18 декабря', title: '«Новогодний комплимент от Паймон»', placeholder: 'Мгновенно и тепло.' },
-      { dayNum: 19, date: '19 декабря', title: '«Совет подарка»',             placeholder: 'Быстрый генератор.' },
-      { dayNum: 20, date: '20 декабря', title: '«Собери праздничный стол для Паймон» + Билет №2', placeholder: 'Блюда + реакция Паймон + второй билет.' },
-      { dayNum: 21, date: '21 декабря', title: 'Влияние на контент',          placeholder: 'Shorts или пост в ТГ.' },
-      { dayNum: 22, date: '22 декабря', title: 'Рецепт чая/какао',            placeholder: 'Зимний уют.' },
-      { dayNum: 23, date: '23 декабря', title: '«Хвасталка: мой лучший персонаж»', placeholder: 'Гордость аккаунта.' },
-      { dayNum: 24, date: '24 декабря', title: 'Открытка с редактированием',  placeholder: 'Свой текст + отправка.' },
-      { dayNum: 25, date: '25 декабря', title: '«Две половинки одного тоста»', placeholder: 'Совместные тосты.' },
-      { dayNum: 26, date: '26 декабря', title: '«Матрёшка» №2 (ключ от пропуска)', placeholder: 'Вторая матрёшка.' },
-      { dayNum: 27, date: '27 декабря', title: '«Тайный Санта по-тейватски»', placeholder: 'Анонимный обмен пожеланиями.' },
-      { dayNum: 28, date: '28 декабря', title: '«Письмо себе в 2027»',        placeholder: 'Письмо в будущий год.' },
-      { dayNum: 29, date: '29 декабря', title: '«Ёлка комьюнити eLeansy»',    placeholder: 'Игрушки с подписями на ёлку.' },
-      { dayNum: 30, date: '30 декабря', title: 'Закрытое видео + письмо-благодарность + Билет №3', placeholder: 'Финал.' },
-    ];
-
-    function getTodayStr() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-    }
-    function getDayDate(index) {
-      const d = new Date(START_DATE);
-      d.setDate(d.getDate() + index);
-      d.setHours(0,0,0,0);
-      return d;
-    }
-    function getDayState(index) {
-      if (TEST_MODE) return 'available';
-      const today = new Date(); today.setHours(0,0,0,0);
-      const target = getDayDate(index);
-      const diff = Math.round((today - target) / 86400000);
-      if (diff < 0) return 'locked';
-      if (diff > 0) return 'missed';
-      return 'available';
-    }
-
-    // ===== ЗАПОМИНАНИЕ ОКОШЕК ДЛЯ ЭТОГО UID =====
-    function getUserOpened() {
-      if (!userUid) return [];
-      try {
-        return JSON.parse(localStorage.getItem('eleansy_opened_' + userUid) || '[]');
-      } catch { return []; }
-    }
-    function saveUserOpened(dayNum) {
-      if (!userUid) return;
-      const opened = getUserOpened();
-      if (!opened.includes(dayNum)) {
-        opened.push(dayNum);
-        localStorage.setItem('eleansy_opened_' + userUid, JSON.stringify(opened));
-      }
-    }
-    function isOpenedByUser(dayNum) {
-      return getUserOpened().includes(dayNum);
-    }
-    function markOpened(dayNum) {
-      saveUserOpened(dayNum);
-    }
-    function isOpenedToday(dayNum) {
-      return isOpenedByUser(dayNum);
-    }
-    window.resetAdvent = () => {
-      if (userUid) {
-        localStorage.removeItem('eleansy_opened_' + userUid);
-      }
-      location.reload();
-    };
-
-    function tryLoadImg(imgEl, variants, label) {
-      let i = 0;
-      function next() {
-        if (i >= variants.length) { console.warn('❌ Не загружен:', label, '| Пробовал:', variants.join(', ')); return; }
-        imgEl.src = variants[i];
-      }
-      imgEl.onerror = () => { i++; next(); };
-      imgEl.onload = () => console.log('✅ Загружен:', label, '→', variants[i]);
-      next();
-    }
-    tryLoadImg(document.getElementById('charLeftImg'),
-      ['eLeansy.png', 'eLenasy.png', 'eleansy.png', 'elenasy.png'],
-      'персонаж eLeansy');
-    tryLoadImg(document.getElementById('paimonImg'),
-      ['paimon.png', 'Paimon.png', 'paimon.PNG'],
-      'персонаж Паймон');
-
-    (function initSnow() {
-      const container = document.getElementById('snowContainer');
-      const symbols = ['❄', '❅', '❆', '✻', '✼'];
-      for (let i = 0; i < 50; i++) {
-        const f = document.createElement('div');
-        f.className = 'snowflake';
-        f.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-        f.style.left = Math.random() * 100 + '%';
-        f.style.fontSize = (Math.random() * 15 + 10) + 'px';
-        f.style.animationDuration = (Math.random() * 8 + 6) + 's';
-        f.style.animationDelay = (Math.random() * 8) + 's';
-        f.style.opacity = Math.random() * 0.5 + 0.3;
-        f.addEventListener('click', (e) => {
-          e.stopPropagation();
-          if (f.classList.contains('burst')) return;
-          f.classList.add('burst');
-          setTimeout(() => f.remove(), 400);
-        });
-        container.appendChild(f);
-      }
-    })();
-
-    const windowsGrid = document.getElementById('windowsGrid');
-
-    DAYS.forEach((day, index) => {
-      const cell = document.createElement('div');
-      cell.className = 'window';
-      cell.dataset.index = index;
-
-      const img = document.createElement('img');
-      img.alt = '';
       img.src = 'window_closed.png';
-      img.onerror = function () {
-        console.warn('❌ window_closed.png не найден');
-        this.onerror = null;
-      };
-      cell.appendChild(img);
-
-      const num = document.createElement('span');
-      num.className = 'num';
-      num.textContent = day.dayNum;
-      cell.appendChild(num);
-
-      cell.addEventListener('click', () => handleWindowClick(cell, index));
-      windowsGrid.appendChild(cell);
-    });
-
-    function renderWindow(cell, index) {
-      const day = DAYS[index];
-      const state = getDayState(index);
-      const opened = (state === 'available') && isOpenedToday(day.dayNum);
-
-      const img = cell.querySelector('img');
-      const num = cell.querySelector('.num');
-
-      cell.classList.remove('opened', 'locked', 'missed', 'available');
-
-      if (opened) {
-        img.src = 'window_open.png';
-        img.onerror = function () { this.onerror = null; console.warn('❌ window_open.png не найден'); };
-        num.style.display = 'none';
-        cell.classList.add('opened');
-      } else {
-        img.src = 'window_closed.png';
-        num.style.display = '';
-        if (state === 'locked') cell.classList.add('locked');
-        else if (state === 'missed') cell.classList.add('missed');
-        else cell.classList.add('available');
-      }
+      num.style.display = '';
+      if (state === 'locked') cell.classList.add('locked');
+      else if (state === 'missed') cell.classList.add('missed');
+      else cell.classList.add('available');
     }
+  }
 
-    function handleWindowClick(cell, index) {
-      const day = DAYS[index];
-      const state = getDayState(index);
-
-      if (state === 'locked') { showThoughtBubble(`Откроется ${day.date}`, cell); return; }
-      if (state === 'missed') { showThoughtBubble('Этот день уже прошёл', cell); return; }
-
-      if (isOpenedToday(day.dayNum)) openModal(index);
-      else { markOpened(day.dayNum); renderWindow(cell, index); openModal(index); }
+  function handleWindowClick(cell, index) {
+    const day = DAYS[index];
+    const state = getDayState(index);
+    if (state === 'locked') { showThoughtBubble(`Откроется ${day.date}`, cell); return; }
+    if (state === 'missed') { showThoughtBubble('Этот день уже прошёл', cell); return; }
+    if (isOpenedToday(day.dayNum)) {
+      openModal(index);
+    } else {
+      saveUserOpened(day.dayNum);
+      logEvent('window_open', { day: day.dayNum });
+      renderWindow(cell, index);
+      openModal(index);
     }
+  }
 
-    document.querySelectorAll('.window').forEach((cell, index) => renderWindow(cell, index));
+  document.querySelectorAll('.window').forEach((cell, index) => renderWindow(cell, index));
 
-    function openModal(index) {
-      const day = DAYS[index];
-      document.getElementById('modalDay').textContent = day.date;
-      document.getElementById('modalTitle').textContent = day.title;
-      document.getElementById('modalBody').innerHTML = '<p>' + day.placeholder + '</p>';
-      document.getElementById('modal').classList.add('show');
+  function openModal(index) {
+    const day = DAYS[index];
+    document.getElementById('modalDay').textContent = day.date;
+    document.getElementById('modalTitle').textContent = day.title;
+    document.getElementById('modalBody').innerHTML = '<p>' + day.placeholder + '</p>';
+    document.getElementById('modal').classList.add('show');
+  }
+  function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+  document.getElementById('modalClose').addEventListener('click', () => closeModal('modal'));
+  document.getElementById('shareModalClose').addEventListener('click', () => closeModal('shareModal'));
+  document.getElementById('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal('modal'); });
+  document.getElementById('shareModal').addEventListener('click', (e) => { if (e.target.id === 'shareModal') closeModal('shareModal'); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); } });
+
+  // Персонажи
+  (function initCharacters() {
+    const charLeft = document.getElementById('charLeft');
+    const charRight = document.getElementById('charRight');
+    const leftPhrases  = ['С Новым годом!','С наступающим!','Пусть крутки будут золотыми','Тёплых вечеров в Тейвате','Пусть всё задуманное сбудется'];
+    const rightPhrases = ['Паймон говорит: с Новым годом!','Паймон желает тебе 5⭐!','Паймон уже нарядила ёлку!','Паймон хочет много сладкого!','Паймон верит в тебя!'];
+    function bind(el, phrases) {
+      if (!el) return;
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        el.classList.remove('clicked'); void el.offsetWidth; el.classList.add('clicked');
+        setTimeout(() => el.classList.remove('clicked'), 400);
+        showThoughtBubble(phrases[Math.floor(Math.random()*phrases.length)], el);
+      });
     }
-    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+    bind(charLeft, leftPhrases); bind(charRight, rightPhrases);
+  })();
 
-    document.getElementById('modalClose').addEventListener('click', () => closeModal('modal'));
-    document.getElementById('shareModalClose').addEventListener('click', () => closeModal('shareModal'));
-    document.getElementById('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal('modal'); });
-    document.getElementById('shareModal').addEventListener('click', (e) => { if (e.target.id === 'shareModal') closeModal('shareModal'); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); } });
+  const thoughtBubble = document.getElementById('thoughtBubble');
+  let bubbleTimer;
+  function showThoughtBubble(text, anchorEl) {
+    const rect = anchorEl.getBoundingClientRect();
+    thoughtBubble.textContent = text;
+    thoughtBubble.classList.remove('show');
+    thoughtBubble.style.left = (rect.left + rect.width/2) + 'px';
+    thoughtBubble.style.top  = (rect.top - 12) + 'px';
+    void thoughtBubble.offsetWidth;
+    thoughtBubble.classList.add('show');
+    clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(() => thoughtBubble.classList.remove('show'), 2200);
+  }
 
-    (function initCharacters() {
-      const charLeft  = document.getElementById('charLeft');
-      const charRight = document.getElementById('charRight');
-      const leftPhrases  = ['С Новым годом!', 'С наступающим!', 'Пусть крутки будут золотыми', 'Тёплых вечеров в Тейвате', 'Пусть всё задуманное сбудется'];
-      const rightPhrases = ['Паймон говорит: с Новым годом!', 'Паймон желает тебе 5⭐!', 'Паймон уже нарядила ёлку!', 'Паймон хочет много сладкого!', 'Паймон верит в тебя!'];
+  // Шаринг
+  const shareBtn = document.getElementById('shareBtn');
+  const shareModal = document.getElementById('shareModal');
+  const shareUrlInput = document.getElementById('shareUrlInput');
+  const copyUrlBtn = document.getElementById('copyUrlBtn');
 
-      function bind(el, phrases) {
-        if (!el) return;
-        el.addEventListener('click', (e) => {
-          e.stopPropagation();
-          el.classList.remove('clicked');
-          void el.offsetWidth;
-          el.classList.add('clicked');
-          setTimeout(() => el.classList.remove('clicked'), 400);
-          showThoughtBubble(phrases[Math.floor(Math.random() * phrases.length)], el);
-        });
-      }
-      bind(charLeft, leftPhrases);
-      bind(charRight, rightPhrases);
-    })();
-
-    const thoughtBubble = document.getElementById('thoughtBubble');
-    let bubbleTimer;
-    function showThoughtBubble(text, anchorEl) {
-      const rect = anchorEl.getBoundingClientRect();
-      thoughtBubble.textContent = text;
-      thoughtBubble.classList.remove('show');
-      thoughtBubble.style.left = (rect.left + rect.width / 2) + 'px';
-      thoughtBubble.style.top  = (rect.top - 12) + 'px';
-      void thoughtBubble.offsetWidth;
-      thoughtBubble.classList.add('show');
-      clearTimeout(bubbleTimer);
-      bubbleTimer = setTimeout(() => thoughtBubble.classList.remove('show'), 2200);
+  shareBtn.addEventListener('click', () => {
+    logEvent('share_click');
+    // В Telegram Mini App используем нативный шаринг
+    const shareUrl = 'https://t.me/' + BOT_USERNAME;
+    if (tg && tg.openTelegramLink) {
+      // Открываем шаринг через Telegram
+      const text = encodeURIComponent('Загляни в новогодний адвент от eLeansy! 🎄');
+      tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${text}`);
+      return;
     }
+    shareUrlInput.value = shareUrl;
+    shareModal.classList.add('show');
+  });
 
-    const shareBtn = document.getElementById('shareBtn');
-    const shareModal = document.getElementById('shareModal');
-    const shareUrlInput = document.getElementById('shareUrlInput');
-    const copyUrlBtn = document.getElementById('copyUrlBtn');
+  copyUrlBtn.addEventListener('click', async () => {
+    const url = shareUrlInput.value;
+    let ok = false;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { await navigator.clipboard.writeText(url); ok = true; } catch {}
+    }
+    if (!ok) {
+      try { shareUrlInput.select(); shareUrlInput.setSelectionRange(0,99999);
+        ok = document.execCommand('copy'); } catch {}
+    }
+    copyUrlBtn.textContent = ok ? '✓ Скопировано' : 'Ошибка';
+    copyUrlBtn.classList.add('copied');
+    setTimeout(() => {
+      copyUrlBtn.textContent = 'Скопировать';
+      copyUrlBtn.classList.remove('copied');
+    }, 1800);
+  });
+  shareUrlInput.addEventListener('focus', () => shareUrlInput.select());
+}
 
-    shareBtn.addEventListener('click', () => {
-      shareUrlInput.value = window.location.href;
-      shareModal.classList.add('show');
-    });
+/* =====================================================================
+   6. АДМИН-ПАНЕЛЬ
+   ===================================================================== */
+function renderAdmin() {
+  const uid = userUid || 'anon';
+  const events = JSON.parse(localStorage.getItem('eleansy_events_' + uid) || '[]');
+  const opened = JSON.parse(localStorage.getItem('eleansy_opened_' + uid) || '[]');
 
-    copyUrlBtn.addEventListener('click', async () => {
-      const url = shareUrlInput.value;
-      let ok = false;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        try { await navigator.clipboard.writeText(url); ok = true; } catch {}
-      }
-      if (!ok) {
-        try {
-          shareUrlInput.select();
-          shareUrlInput.setSelectionRange(0, 99999);
-          ok = document.execCommand('copy');
-        } catch {}
-      }
-      copyUrlBtn.textContent = ok ? '✓ Скопировано' : 'Ошибка';
-      copyUrlBtn.classList.add('copied');
-      setTimeout(() => {
-        copyUrlBtn.textContent = 'Скопировать';
-        copyUrlBtn.classList.remove('copied');
-      }, 1800);
-    });
+  document.getElementById('adminInner').innerHTML = `
+    <h1>АДМИН-ПАНЕЛЬ</h1>
+    <p class="admin-sub">Локальные данные этого браузера. Для сбора статистики по ВСЕМ пользователям нужно подключить бэкенд (см. ниже).</p>
 
-    shareUrlInput.addEventListener('focus', () => shareUrlInput.select());
+    <div class="admin-section">
+      <h2>👤 Пользователь</h2>
+      <ul>
+        <li><b>UID:</b> ${userUid || '—'}</li>
+        <li><b>Username:</b> ${userUsername ? '@' + userUsername : '—'}</li>
+        <li><b>Имя:</b> ${userName || '—'}</li>
+        <li><b>Источник входа:</b> ${userSource || '—'}</li>
+        <li><b>В Telegram Mini App:</b> ${tg && tg.initData ? 'да' : 'нет'}</li>
+      </ul>
+    </div>
 
-    console.log('%c=== ДИАГНОСТИКА ===', 'color:#ffd700;font-weight:bold;');
-    console.log('TEST_MODE:', TEST_MODE);
-    console.log('USER UID:', userUid);
-    console.log('Сброс: window.resetAdvent()');
-  </script>
+    <div class="admin-section">
+      <h2>🎁 Открытые окошки (${opened.length} из 20)</h2>
+      <p>${opened.length ? opened.join(', ') : 'Пока ничего не открыто'}</p>
+    </div>
+
+    <div class="admin-section">
+      <h2>📋 События (${events.length})</h2>
+      <ol>
+        ${events.slice().reverse().slice(0, 100).map(e => `
+          <li>
+            <small>${new Date(e.ts).toLocaleString('ru-RU')}</small>
+            — <b>${e.type}</b>${e.day ? ' (день ' + e.day + ')' : ''}
+          </li>
+        `).join('') || '<li>Пусто</li>'}
+      </ol>
+    </div>
+
+    <div class="admin-section admin-note">
+      <h2>💾 Экспорт / сброс</h2>
+      <p>Скопируй JSON всех данных этого браузера:</p>
+      <button onclick="window.__exportAdmin()">📋 Скопировать JSON</button>
+      <button onclick="localStorage.removeItem('eleansy_events_${uid}'); location.reload()">🗑 Очистить события</button>
+    </div>
+  `;
+
+  window.__exportAdmin = () => {
+    const data = {
+      uid: userUid, username: userUsername, name: userName, source: userSource,
+      opened, events,
+      isTelegram: !!(tg && tg.initData),
+      userAgent: navigator.userAgent,
+      exportedAt: new Date().toISOString()
+    };
+    navigator.clipboard.writeText(JSON.stringify(data, null, 2))
+      .then(() => alert('JSON скопирован в буфер обмена!'))
+      .catch(() => alert('Не удалось скопировать — открой консоль.'));
+    console.log(data);
+  };
+}
+
+console.log('%c=== ДИАГНОСТИКА ===', 'color:#ffd700;font-weight:bold;');
+console.log('TEST_MODE:', TEST_MODE);
+console.log('Telegram Mini App:', !!(tg && tg.initData));
+console.log('USER UID:', userUid || '(не определён)');
+console.log('Сброс прогресса: window.resetAdvent()');
+console.log('Админка: добавь ?admin=' + ADMIN_SECRET + ' к URL');
+</script>
 </body>
 </html>
