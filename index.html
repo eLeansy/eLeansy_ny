@@ -230,6 +230,8 @@
     box-shadow: 0 0 20px rgba(100,200,255,0.5); transition: all 0.25s ease; }
   .ta-channel-btn:hover { transform: scale(1.02); box-shadow: 0 0 30px rgba(100,200,255,0.8); }
   .ta-channel-btn svg { width: 20px; height: 20px; fill: #fff; }
+  .ta-divider { margin: 20px 0 16px; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,215,0,0.5), transparent); }
 
   /* ===== TEST MODAL (день 12) ===== */
   .test-modal-content { max-width: 520px; padding-top: 0; }
@@ -268,6 +270,28 @@
     line-height: 1.55; text-align: left; margin-bottom: 16px; }
   .test-tomorrow { color: #7a9bc0; font-size: 0.85rem; font-style: italic;
     margin-top: 16px; }
+
+  /* ===== DAY 13 MODAL ===== */
+  .day13-modal-content { max-width: 520px; padding-top: 0; }
+  .day13-top-pad { padding-top: 30px; }
+  .day13-block { background: rgba(10,26,47,0.6); border: 1px solid rgba(150,200,255,0.3);
+    border-radius: 12px; padding: 18px; margin: 14px 0; text-align: center; }
+  .day13-block h3 { font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 1.15rem; letter-spacing: 2px; color: #a0d8ff; margin-bottom: 10px; }
+  .day13-block.ticket { border-color: #ffd700; background: rgba(255,215,0,0.06); }
+  .day13-block.ticket h3 { color: #ffd700; }
+  .day13-block p { color: #c0e4ff; font-size: 0.92rem; line-height: 1.55; margin-bottom: 12px; }
+  .day13-block .btn-main { display: inline-flex; align-items: center; justify-content: center;
+    gap: 8px; width: 100%; padding: 14px; border-radius: 30px;
+    background: linear-gradient(135deg, #4a90d9, #2a5a8f); color: #fff;
+    text-decoration: none; font-weight: 700; font-size: 1rem; margin-top: 8px;
+    box-shadow: 0 0 20px rgba(100,200,255,0.5); transition: all 0.25s ease;
+    border: none; cursor: pointer; }
+  .day13-block .btn-main:hover { transform: scale(1.02); box-shadow: 0 0 30px rgba(100,200,255,0.8); }
+  .day13-block .btn-main svg { width: 20px; height: 20px; fill: #fff; }
+  .day13-block .btn-main.gold { background: linear-gradient(135deg, #ffd700, #daa520);
+    color: #1a3a5f; box-shadow: 0 0 20px rgba(255,215,0,0.5); }
+  .day13-block .btn-main.gold svg { fill: #1a3a5f; }
 
   .fallback-screen { position: fixed; inset: 0; z-index: 9000;
     background: radial-gradient(ellipse at top, #1a3a5f 0%, #0a1a2f 100%);
@@ -332,6 +356,19 @@
     font-size: 0.75rem; font-weight: 700; margin-right: 6px; }
   .admin-answer .ans-tag.truth { background: #4a90d9; color: #fff; }
   .admin-answer .ans-tag.action { background: #ffd700; color: #1a3a5f; }
+  .admin-ticket-winner { background: rgba(255,215,0,0.1); border: 2px solid #ffd700;
+    border-radius: 12px; padding: 18px; margin: 14px 0; color: #ffd700; text-align: center; }
+  .admin-ticket-winner h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem;
+    letter-spacing: 2px; margin-bottom: 8px; }
+  .admin-ticket-winner .winner-name { font-size: 1.15rem; color: #fff; margin: 10px 0; }
+  .admin-ticket-list { font-size: 0.85rem; color: #a0d8ff; line-height: 1.7;
+    max-height: 200px; overflow-y: auto; background: rgba(10,26,47,0.6);
+    border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+  .admin-ticket-list .p-item { padding: 2px 0; }
+  .admin-copy-area { width: 100%; min-height: 140px; padding: 12px 14px;
+    border-radius: 10px; border: 1px solid rgba(150,200,255,0.35);
+    background: rgba(10,26,47,0.85); color: #c0e4ff; font-size: 0.88rem;
+    font-family: inherit; line-height: 1.5; resize: vertical; margin: 10px 0; }
 
   body.blocked .site-header,
   body.blocked .char-slot,
@@ -458,6 +495,18 @@
     </div>
   </div>
 
+  <div class="modal" id="day13Modal">
+    <div class="modal-content day13-modal-content">
+      <img src="advent_day13.jpg" alt="" class="ta-atmosphere" onerror="this.style.display='none'">
+      <button class="modal-close" id="day13ModalClose" style="top: 6px; right: 12px;">×</button>
+      <div class="day13-top-pad">
+        <div class="modal-day">13 ДЕКАБРЯ</div>
+        <h2 class="modal-title">СТИКЕР-ПАК + БИЛЕТ №1</h2>
+        <div id="day13Content"></div>
+      </div>
+    </div>
+  </div>
+
 <script>
 /* =====================================================================
    КОНФИГ
@@ -466,10 +515,13 @@ const TEST_MODE      = true;
 const START_DATE     = new Date(2026, 11, 11);
 const BOT_USERNAME   = 'eLeansy_ny2026_bot';
 const CHANNEL_URL    = 'https://t.me/eLeansytg';
+const STICKER_PACK_URL = 'https://t.me/addstickers/ELeansyAdvent';
 const ADMIN_SECRET   = 'eleansy_admin_2026';
-const ANALYTICS_URL  = 'https://eleansy-advent-default-rtdb.europe-west1.firebasedatabase.app/events.json';
-const ANSWERS_URL    = 'https://eleansy-advent-default-rtdb.europe-west1.firebasedatabase.app/answers.json';
-const TEST_RESULTS_URL = 'https://eleansy-advent-default-rtdb.europe-west1.firebasedatabase.app/test_results.json';
+const FB_BASE        = 'https://eleansy-advent-default-rtdb.europe-west1.firebasedatabase.app';
+const ANALYTICS_URL  = FB_BASE + '/events.json';
+const ANSWERS_URL    = FB_BASE + '/answers.json';
+const TEST_RESULTS_URL = FB_BASE + '/test_results.json';
+const TICKETS_URL    = FB_BASE + '/tickets';
 
 /* =====================================================================
    TELEGRAM MINI APP
@@ -493,7 +545,9 @@ function sanitizeUid(raw) {
   const digits = textOnly.replace(/\D/g, '');
   return digits || null;
 }
-
+function normalizeUid(uid) {
+  return String(uid || '').replace(/^tg_/, '');
+}
 function escapeHtml(str) {
   return String(str == null ? '' : str)
     .replace(/&/g, '&amp;')
@@ -561,6 +615,105 @@ function logEvent(type, data = {}) {
 }
 
 /* =====================================================================
+   ГЛОБАЛЬНЫЕ ДАННЫЕ (используются и в админке, и в основной логике)
+   ===================================================================== */
+const CHARACTERS = {
+  amber:     { name: 'Эмбер',     emoji: '🔥', img: 'char_amber.png',
+    desc: 'Эмбер — это огонь и энергия. Ты всегда в движении, любишь приключения и не боишься рисковать. С тобой не соскучишься — но берегись, иногда ты слишком спешишь.',
+    code: ['A','A','A','B','A','A'] },
+  jean:      { name: 'Джин',      emoji: '⚔️', img: 'char_jean.png',
+    desc: 'Джин — это ответственность и надёжность. Ты всегда держишь слово, доводишь дела до конца и заботишься о других. Иногда забываешь про себя — но это и есть настоящая сила.',
+    code: ['A','B','B','A','G','B'] },
+  xiangling: { name: 'Сян Лин',   emoji: '🍲', img: 'char_xiangling.png',
+    desc: 'Сян Лин — это страсть и вкус. Ты обожаешь эксперименты, любишь вкусно поесть и делиться радостью с друзьями. Твой энтузиазм заразителен.',
+    code: ['V','A','A','B','V','A'] },
+  qiqi:      { name: 'Ци Ци',     emoji: '❄️', img: 'char_qiqi.png',
+    desc: 'Ци Ци — это тишина и покой. Ты ценишь уют, не любишь суету и находишь счастье в мелочах. Твоя доброта тихая, но настоящая.',
+    code: ['B','B','B','A','B','B'] },
+  xinyan:    { name: 'Синь Янь',  emoji: '🎸', img: 'char_xinyan.png',
+    desc: 'Синь Янь — это бунт и прямота. Ты не боишься быть собой, говоришь что думаешь и живёшь по своим правилам. С тобой честно и ярко.',
+    code: ['A','G','V','V','A','A'] },
+  yoimiya:   { name: 'Ёимия',     emoji: '🎆', img: 'char_yoimiya.png',
+    desc: 'Ёимия — это тепло и праздник. Ты умеешь радоваться мелочам, любишь людей и создаёшь атмосферу вокруг. С тобой всегда светло.',
+    code: ['V','A','V','B','A','A'] },
+  sayu:      { name: 'Саю',       emoji: '🍃', img: 'char_sayu.png',
+    desc: 'Саю — это хитрость и лень. Ты знаешь, как достичь цели минимальными усилиями, и не тратишь силы на лишнее. Умная лень — тоже талант.',
+    code: ['B','B','G','B','B','G'] },
+  dori:      { name: 'Дори',      emoji: '💰', img: 'char_dori.png',
+    desc: 'Дори — это хватка и обаяние. Ты знаешь цену всему и умеешь договариваться. Твоя предприимчивость — не жадность, а умение жить.',
+    code: ['G','V','G','V','G','V'] },
+  nilou:     { name: 'Нилу',      emoji: '💃', img: 'char_nilou.png',
+    desc: 'Нилу — это нежность и грация. Ты чувствуешь людей, любишь красоту и умеешь создать уют. Твоя доброта — как танец, лёгкая и настоящая.',
+    code: ['B','V','V','A','B','B'] },
+  kaveh:     { name: 'Кавех',     emoji: '🏛️', img: 'char_kaveh.png',
+    desc: 'Кавех — это идеалы и забота. Ты хочешь сделать мир красивее, помогаешь всем вокруг и забываешь про себя. Твоя щедрость — и сила, и слабость.',
+    code: ['G','V','B','A','G','B'] },
+  charlotte: { name: 'Шарлотта',  emoji: '📰', img: 'char_charlotte.png',
+    desc: 'Шарлотта — это любопытство и напор. Ты всегда ищешь правду, задаёшь неудобные вопросы и не боишься идти против течения. Твой энтузиазм — двигатель.',
+    code: ['A','G','A','B','A','G'] },
+  lyney:     { name: 'Лини',      emoji: '🎩', img: 'char_lyney.png',
+    desc: 'Лини — это иллюзия и обаяние. Ты умеешь быть загадочным, любишь внимание и знаешь, как произвести впечатление. С тобой всегда интересно.',
+    code: ['V','A','V','V','A','V'] },
+  ifa:       { name: 'Ифа',       emoji: '🐾', img: 'char_ifa.png',
+    desc: 'Ифа — это дружелюбие и простота. Ты легко находишь общий язык, любишь помогать и не любишь усложнять. С тобой спокойно и весело.',
+    code: ['V','B','A','A','A','G'] },
+  kachina:   { name: 'Качина',    emoji: '🌋', img: 'char_kachina.png',
+    desc: 'Качина — это упорство и доброта. Ты не сдаёшься, даже когда трудно, и всегда помогаешь близким. Твоя сила — в сердце, а не в мышцах.',
+    code: ['A','B','B','A','G','G'] },
+  yagoda:    { name: 'Ягода',     emoji: '🍬', img: 'char_yagoda.png',
+    desc: 'Ягода — это ум и аппетит. Ты любишь разбираться в сложном, не боишься задавать вопросы и обожаешь сладкое. Твоя уверенность скрывает сомнения — и это делает тебя настоящей.',
+    code: ['G','V','G','V','V','V'] },
+  mitya:     { name: 'Митя',      emoji: '🔬', img: 'char_mitya.png',
+    desc: 'Митя — это лёгкость и ум. Ты любишь жизнь, не зацикливаешься на проблемах и находишь радость в простом. С тобой легко и интересно.',
+    code: ['B','A','A','G','A','V'] }
+};
+
+const QUESTIONS = [
+  { text: 'Как ты обычно проводишь свободный вечер?',
+    options: [
+      { key: 'A', text: '🏃 Активно и шумно — бегаю, что-то делаю' },
+      { key: 'B', text: '🏠 Спокойно и уютно — дома, с чаем, в тишине' },
+      { key: 'V', text: '🎉 В компании друзей — болтаем, смеёмся, вкусно едим' },
+      { key: 'G', text: '📋 За полезным делом — доделываю то, что не успел(а)' }
+    ]},
+  { text: 'Что для тебя важнее всего в друге?',
+    options: [
+      { key: 'A', text: '🎢 Веселье и приключения — с ним не соскучишься' },
+      { key: 'B', text: '🛡️ Надёжность и поддержка — он всегда рядом' },
+      { key: 'V', text: '💚 Понимание и забота — он чувствует твоё настроение' },
+      { key: 'G', text: '🎯 Честность и прямота — говорит как есть, без масок' }
+    ]},
+  { text: 'Твой подход к работе или учёбе?',
+    options: [
+      { key: 'A', text: '🔥 Делаю с энтузиазмом — главное, чтобы нравилось' },
+      { key: 'B', text: '✏️ Делаю тщательно и ответственно — чтобы всё было идеально' },
+      { key: 'V', text: '🎨 Делаю, чтобы было интересно — ищу творческий подход' },
+      { key: 'G', text: '💰 Делаю, чтобы получить выгоду — время = деньги' }
+    ]},
+  { text: 'Как ты относишься к правилам?',
+    options: [
+      { key: 'A', text: '📏 Стараюсь следовать — так спокойнее' },
+      { key: 'B', text: '🎈 Иногда нарушаю, если это весело' },
+      { key: 'V', text: '🚀 Свои правила важнее — я сам(а) решаю' },
+      { key: 'G', text: '😎 Правила — это скучно — живу как хочу' }
+    ]},
+  { text: 'Что тебя больше всего радует?',
+    options: [
+      { key: 'A', text: '🌍 Новые впечатления — путешествия, события, движ' },
+      { key: 'B', text: '🛋️ Уют и покой — тишина, тепло, безопасность' },
+      { key: 'V', text: '🍰 Вкусная еда — особенно что-то необычное' },
+      { key: 'G', text: '🏆 Достижение цели — когда всё получается' }
+    ]},
+  { text: 'Твой стиль общения с людьми?',
+    options: [
+      { key: 'A', text: '📣 Громкий и энергичный — я заметный(ая)' },
+      { key: 'B', text: '🌸 Мягкий и вежливый — стараюсь не задеть' },
+      { key: 'V', text: '🎭 Загадочный и игривый — люблю интригу' },
+      { key: 'G', text: '💬 Прямой и простой — без лишних слов' }
+    ]}
+];
+
+/* =====================================================================
    РАЗВИЛКА
    ===================================================================== */
 if (isAdmin) {
@@ -584,7 +737,7 @@ function initAdvent() {
   const DAYS = [
     { dayNum: 11, date: '11 декабря', title: 'Правда или действие', placeholder: '' },
     { dayNum: 12, date: '12 декабря', title: 'Тест «С кем бы ты подружился в Тейвате»', placeholder: '' },
-    { dayNum: 13, date: '13 декабря', title: 'Стикер-пак + Билет №1', placeholder: 'Топовая награда + первый билет.' },
+    { dayNum: 13, date: '13 декабря', title: 'Стикер-пак + Билет №1', placeholder: '' },
     { dayNum: 14, date: '14 декабря', title: 'Рецепт от eLeansy', placeholder: 'Тёплое, уютное. (Карточка блюда.)' },
     { dayNum: 15, date: '15 декабря', title: 'Мем-машина Тейвата', placeholder: 'Фановый интерактив.' },
     { dayNum: 16, date: '16 декабря', title: 'Новогодние обои', placeholder: 'Забрал за пару секунд и в игру.' },
@@ -628,102 +781,6 @@ function initAdvent() {
     'Что ты хранишь в инвентаре и не открываешь, потому что жалко?',
     'Скинь скрин любимой локации в Тейвате — где ты любишь стоять и просто смотреть?',
     'Скинь скрин карты — где сейчас твой персонаж и что он там делает?'
-  ];
-
-  const CHARACTERS = {
-    amber:     { name: 'Эмбер',     emoji: '🔥', img: 'char_amber.png',
-      desc: 'Эмбер — это огонь и энергия. Ты всегда в движении, любишь приключения и не боишься рисковать. С тобой не соскучишься — но берегись, иногда ты слишком спешишь.',
-      code: ['A','A','A','B','A','A'] },
-    jean:      { name: 'Джин',      emoji: '⚔️', img: 'char_jean.png',
-      desc: 'Джин — это ответственность и надёжность. Ты всегда держишь слово, доводишь дела до конца и заботишься о других. Иногда забываешь про себя — но это и есть настоящая сила.',
-      code: ['A','B','B','A','G','B'] },
-    xiangling: { name: 'Сян Лин',   emoji: '🍲', img: 'char_xiangling.png',
-      desc: 'Сян Лин — это страсть и вкус. Ты обожаешь эксперименты, любишь вкусно поесть и делиться радостью с друзьями. Твой энтузиазм заразителен.',
-      code: ['V','A','A','B','V','A'] },
-    qiqi:      { name: 'Ци Ци',     emoji: '❄️', img: 'char_qiqi.png',
-      desc: 'Ци Ци — это тишина и покой. Ты ценишь уют, не любишь суету и находишь счастье в мелочах. Твоя доброта тихая, но настоящая.',
-      code: ['B','B','B','A','B','B'] },
-    xinyan:    { name: 'Синь Янь',  emoji: '🎸', img: 'char_xinyan.png',
-      desc: 'Синь Янь — это бунт и прямота. Ты не боишься быть собой, говоришь что думаешь и живёшь по своим правилам. С тобой честно и ярко.',
-      code: ['A','G','V','V','A','A'] },
-    yoimiya:   { name: 'Ёимия',     emoji: '🎆', img: 'char_yoimiya.png',
-      desc: 'Ёимия — это тепло и праздник. Ты умеешь радоваться мелочам, любишь людей и создаёшь атмосферу вокруг. С тобой всегда светло.',
-      code: ['V','A','V','B','A','A'] },
-    sayu:      { name: 'Саю',       emoji: '🍃', img: 'char_sayu.png',
-      desc: 'Саю — это хитрость и лень. Ты знаешь, как достичь цели минимальными усилиями, и не тратишь силы на лишнее. Умная лень — тоже талант.',
-      code: ['B','B','G','B','B','G'] },
-    dori:      { name: 'Дори',      emoji: '💰', img: 'char_dori.png',
-      desc: 'Дори — это хватка и обаяние. Ты знаешь цену всему и умеешь договариваться. Твоя предприимчивость — не жадность, а умение жить.',
-      code: ['G','V','G','V','G','V'] },
-    nilou:     { name: 'Нилу',      emoji: '💃', img: 'char_nilou.png',
-      desc: 'Нилу — это нежность и грация. Ты чувствуешь людей, любишь красоту и умеешь создать уют. Твоя доброта — как танец, лёгкая и настоящая.',
-      code: ['B','V','V','A','B','B'] },
-    kaveh:     { name: 'Кавех',     emoji: '🏛️', img: 'char_kaveh.png',
-      desc: 'Кавех — это идеалы и забота. Ты хочешь сделать мир красивее, помогаешь всем вокруг и забываешь про себя. Твоя щедрость — и сила, и слабость.',
-      code: ['G','V','B','A','G','B'] },
-    charlotte: { name: 'Шарлотта',  emoji: '📰', img: 'char_charlotte.png',
-      desc: 'Шарлотта — это любопытство и напор. Ты всегда ищешь правду, задаёшь неудобные вопросы и не боишься идти против течения. Твой энтузиазм — двигатель.',
-      code: ['A','G','A','B','A','G'] },
-    lyney:     { name: 'Лини',      emoji: '🎩', img: 'char_lyney.png',
-      desc: 'Лини — это иллюзия и обаяние. Ты умеешь быть загадочным, любишь внимание и знаешь, как произвести впечатление. С тобой всегда интересно.',
-      code: ['V','A','V','V','A','V'] },
-    ifa:       { name: 'Ифа',       emoji: '🐾', img: 'char_ifa.png',
-      desc: 'Ифа — это дружелюбие и простота. Ты легко находишь общий язык, любишь помогать и не любишь усложнять. С тобой спокойно и весело.',
-      code: ['V','B','A','A','A','G'] },
-    kachina:   { name: 'Качина',    emoji: '🌋', img: 'char_kachina.png',
-      desc: 'Качина — это упорство и доброта. Ты не сдаёшься, даже когда трудно, и всегда помогаешь близким. Твоя сила — в сердце, а не в мышцах.',
-      code: ['A','B','B','A','G','G'] },
-    yagoda:    { name: 'Ягода',     emoji: '🍬', img: 'char_yagoda.png',
-      desc: 'Ягода — это ум и аппетит. Ты любишь разбираться в сложном, не боишься задавать вопросы и обожаешь сладкое. Твоя уверенность скрывает сомнения — и это делает тебя настоящей.',
-      code: ['G','V','G','V','V','V'] },
-    mitya:     { name: 'Митя',      emoji: '🔬', img: 'char_mitya.png',
-      desc: 'Митя — это лёгкость и ум. Ты любишь жизнь, не зацикливаешься на проблемах и находишь радость в простом. С тобой легко и интересно.',
-      code: ['B','A','A','G','A','V'] }
-  };
-
-  const QUESTIONS = [
-    { text: 'Как ты обычно проводишь свободный вечер?',
-      options: [
-        { key: 'A', text: '🏃 Активно и шумно — бегаю, что-то делаю' },
-        { key: 'B', text: '🏠 Спокойно и уютно — дома, с чаем, в тишине' },
-        { key: 'V', text: '🎉 В компании друзей — болтаем, смеёмся, вкусно едим' },
-        { key: 'G', text: '📋 За полезным делом — доделываю то, что не успел(а)' }
-      ]},
-    { text: 'Что для тебя важнее всего в друге?',
-      options: [
-        { key: 'A', text: '🎢 Веселье и приключения — с ним не соскучишься' },
-        { key: 'B', text: '🛡️ Надёжность и поддержка — он всегда рядом' },
-        { key: 'V', text: '💚 Понимание и забота — он чувствует твоё настроение' },
-        { key: 'G', text: '🎯 Честность и прямота — говорит как есть, без масок' }
-      ]},
-    { text: 'Твой подход к работе или учёбе?',
-      options: [
-        { key: 'A', text: '🔥 Делаю с энтузиазмом — главное, чтобы нравилось' },
-        { key: 'B', text: '✏️ Делаю тщательно и ответственно — чтобы всё было идеально' },
-        { key: 'V', text: '🎨 Делаю, чтобы было интересно — ищу творческий подход' },
-        { key: 'G', text: '💰 Делаю, чтобы получить выгоду — время = деньги' }
-      ]},
-    { text: 'Как ты относишься к правилам?',
-      options: [
-        { key: 'A', text: '📏 Стараюсь следовать — так спокойнее' },
-        { key: 'B', text: '🎈 Иногда нарушаю, если это весело' },
-        { key: 'V', text: '🚀 Свои правила важнее — я сам(а) решаю' },
-        { key: 'G', text: '😎 Правила — это скучно — живу как хочу' }
-      ]},
-    { text: 'Что тебя больше всего радует?',
-      options: [
-        { key: 'A', text: '🌍 Новые впечатления — путешествия, события, движ' },
-        { key: 'B', text: '🛋️ Уют и покой — тишина, тепло, безопасность' },
-        { key: 'V', text: '🍰 Вкусная еда — особенно что-то необычное' },
-        { key: 'G', text: '🏆 Достижение цели — когда всё получается' }
-      ]},
-    { text: 'Твой стиль общения с людьми?',
-      options: [
-        { key: 'A', text: '📣 Громкий и энергичный — я заметный(ая)' },
-        { key: 'B', text: '🌸 Мягкий и вежливый — стараюсь не задеть' },
-        { key: 'V', text: '🎭 Загадочный и игривый — люблю интригу' },
-        { key: 'G', text: '💬 Прямой и простой — без лишних слов' }
-      ]}
   ];
 
   function getDayDate(index) {
@@ -844,34 +901,17 @@ function initAdvent() {
     if (state === 'locked') { showThoughtBubble(`Откроется ${day.date}`, cell); return; }
     if (state === 'missed') { showThoughtBubble('Этот день уже прошёл', cell); return; }
 
-    if (day.dayNum === 11) {
-      if (!isOpenedToday(day.dayNum)) {
-        saveUserOpened(day.dayNum);
-        logEvent('window_open', { day: day.dayNum });
-        renderWindow(cell, index);
-      }
-      openTAModal();
-      return;
-    }
-
-    if (day.dayNum === 12) {
-      if (!isOpenedToday(day.dayNum)) {
-        saveUserOpened(day.dayNum);
-        logEvent('window_open', { day: day.dayNum });
-        renderWindow(cell, index);
-      }
-      openTestModal();
-      return;
-    }
-
-    if (isOpenedToday(day.dayNum)) {
-      openModal(index);
-    } else {
+    if (!isOpenedToday(day.dayNum)) {
       saveUserOpened(day.dayNum);
       logEvent('window_open', { day: day.dayNum });
       renderWindow(cell, index);
-      openModal(index);
     }
+
+    if (day.dayNum === 11) { openTAModal(); return; }
+    if (day.dayNum === 12) { openTestModal(); return; }
+    if (day.dayNum === 13) { openDay13Modal(); return; }
+
+    openModal(index);
   }
 
   document.querySelectorAll('.window').forEach((cell, index) => renderWindow(cell, index));
@@ -889,7 +929,7 @@ function initAdvent() {
   document.getElementById('shareModalClose').addEventListener('click', () => closeModal('shareModal'));
   document.getElementById('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal('modal'); });
   document.getElementById('shareModal').addEventListener('click', (e) => { if (e.target.id === 'shareModal') closeModal('shareModal'); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); } });
 
   /* ===================================================================
      TRUTH / ACTION (день 11)
@@ -1167,7 +1207,6 @@ function initAdvent() {
       </div>
     `;
 
-    // Если картинка не загрузится — заменяем на эмодзи
     const resultImg = document.getElementById('testResultImg');
     if (resultImg) {
       resultImg.addEventListener('error', function() {
@@ -1191,6 +1230,38 @@ function initAdvent() {
 
   document.getElementById('testModalClose').addEventListener('click', () => closeModal('testModal'));
   document.getElementById('testModal').addEventListener('click', (e) => { if (e.target.id === 'testModal') closeModal('testModal'); });
+
+  /* ===================================================================
+     ДЕНЬ 13 — СТИКЕР-ПАК + БИЛЕТ №1
+     =================================================================== */
+  function openDay13Modal() {
+    const container = document.getElementById('day13Content');
+    container.innerHTML = `
+      <div class="day13-block">
+        <h3>🎨 Стикерпак eLeansy</h3>
+        <p>Новогодние стикеры для чатов. Добавь себе — и украшай переписку 💜</p>
+        <a href="${STICKER_PACK_URL}" target="_blank" rel="noopener" class="btn-main">
+          <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          📥 Добавить стикерпак
+        </a>
+      </div>
+
+      <div class="day13-block ticket">
+        <h3>🎫 Разыгрывается Билет №1!</h3>
+        <p>Один счастливчик среди всех, кто открыл это окошко сегодня, получит Билет №1. Что он даёт — узнаете завтра в канале. Следи! 👀</p>
+        <a href="${CHANNEL_URL}" target="_blank" rel="noopener" class="btn-main gold">
+          <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          📤 Открыть чат канала
+        </a>
+      </div>
+
+      <p class="test-tomorrow">Возвращайся завтра — откроется новое окошко 🎁</p>
+    `;
+    document.getElementById('day13Modal').classList.add('show');
+  }
+
+  document.getElementById('day13ModalClose').addEventListener('click', () => closeModal('day13Modal'));
+  document.getElementById('day13Modal').addEventListener('click', (e) => { if (e.target.id === 'day13Modal') closeModal('day13Modal'); });
 
   /* ===================================================================
      ПЕРСОНАЖИ
@@ -1299,6 +1370,11 @@ function renderAdmin() {
     </div>
 
     <div class="admin-section">
+      <h2>🎫 Розыгрыш Билета №1 (день 13)</h2>
+      <div id="ticket13Box"><p style="color:#7a9bc0;">Загрузка...</p></div>
+    </div>
+
+    <div class="admin-section">
       <h2>🌐 Все пользователи из Firebase</h2>
       <button class="admin-refresh-btn" onclick="window.__refreshAdmin()">🔄 Обновить данные</button>
       <button class="admin-danger-btn" onclick="window.__cleanupFirebase()">🧹 Очистить старые записи</button>
@@ -1337,9 +1413,13 @@ function renderAdmin() {
   window.__refreshAnswers = loadAnswers;
   window.__refreshTestResults = loadTestResults;
   window.__cleanupFirebase = cleanupFirebase;
+  window.__loadTicket13 = loadTicket13;
+  window.__drawTicket13 = drawTicket13;
+  window.__copyTicket13Post = copyTicket13Post;
 
   loadAnswers();
   loadTestResults();
+  loadTicket13();
   loadFirebaseUsers();
 }
 
@@ -1466,6 +1546,186 @@ async function loadTestResults() {
   }).join('');
 
   container.innerHTML = summary + cards;
+}
+
+/* =====================================================================
+   БИЛЕТ №1 (день 13) — РОЗЫГРЫШ
+   ===================================================================== */
+async function loadTicket13() {
+  const box = document.getElementById('ticket13Box');
+  if (!box) return;
+  box.innerHTML = '<p style="color:#7a9bc0;">Загрузка участников и результатов...</p>';
+
+  let participants = [];
+  try {
+    const res = await fetch(ANALYTICS_URL, { cache: 'no-store' });
+    const data = await res.json();
+    const dedup = {};
+    if (data) {
+      for (const ev of Object.values(data)) {
+        if (!ev || typeof ev !== 'object') continue;
+        if (ev.type !== 'window_open' || Number(ev.day) !== 13) continue;
+        if (!ev.uid) continue;
+        const key = normalizeUid(ev.uid);
+        if (!key) continue;
+        if (!dedup[key]) {
+          dedup[key] = {
+            uid: ev.uid, normUid: key,
+            username: ev.username || null,
+            name: ev.name || null,
+            openedAt: ev.ts || 0
+          };
+        } else {
+          if (ev.username && !dedup[key].username) dedup[key].username = ev.username;
+          if (ev.name && !dedup[key].name) dedup[key].name = ev.name;
+          if (ev.ts > dedup[key].openedAt) dedup[key].openedAt = ev.ts;
+        }
+      }
+    }
+    participants = Object.values(dedup).sort((a,b) => a.openedAt - b.openedAt);
+  } catch (e) {
+    box.innerHTML = `<p style="color:#ff8080;">⚠️ Не удалось загрузить участников: ${escapeHtml(e.message || e)}</p>`;
+    return;
+  }
+
+  let winner = null;
+  try {
+    const res = await fetch(`${TICKETS_URL}/day13.json`, { cache: 'no-store' });
+    if (res.ok) {
+      winner = await res.json();
+    }
+  } catch (e) { /* ничего */ }
+
+  const listHtml = participants.length
+    ? participants.map((p, i) => `<div class="p-item">${i+1}. ${p.username ? '@'+escapeHtml(p.username) : (p.name ? escapeHtml(p.name) : 'UID '+escapeHtml(p.normUid))}</div>`).join('')
+    : '<div style="color:#7a9bc0;">Пока никто не открыл окошко 13.</div>';
+
+  let winnerHtml = '';
+  if (winner && winner.winnerUid) {
+    const wName = winner.winnerUsername ? '@' + winner.winnerUsername : (winner.winnerName || 'UID ' + escapeHtml(winner.winnerUid));
+    const post = buildTicketPost(13, winner.participantsCount, winner.winnerUsername, winner.winnerName, winner.winnerUid);
+    winnerHtml = `
+      <div class="admin-ticket-winner">
+        <h3>🎉 ПОБЕДИТЕЛЬ БИЛЕТА №1</h3>
+        <div class="winner-name">${wName}</div>
+        <p style="color:#c0e4ff;font-size:0.85rem;">Разыграно: ${new Date(winner.rolledAt).toLocaleString('ru-RU')}<br>Участников: ${winner.participantsCount || '—'}</p>
+        <p style="color:#c0e4ff;font-size:0.9rem;margin-top:10px;">Текст для канала:</p>
+        <textarea class="admin-copy-area" id="ticketPostArea" readonly>${escapeHtml(post)}</textarea>
+        <button class="admin-refresh-btn" onclick="window.__copyTicket13Post()">📋 Скопировать текст поста</button>
+        <button class="admin-danger-btn" onclick="window.__drawTicket13(true)">🎲 Разыграть заново</button>
+      </div>
+    `;
+  } else {
+    winnerHtml = `
+      <button class="admin-refresh-btn" onclick="window.__drawTicket13(false)">🎲 Разыграть Билет №1</button>
+      <p style="color:#7a9bc0;font-size:0.85rem;margin-top:8px;">Розыгрыш случайный среди всех, кто открыл окошко 13. Результат сохранится в Firebase и не потеряется.</p>
+    `;
+  }
+
+  box.innerHTML = `
+    <p style="color:#c0e4ff;margin-bottom:10px;">
+      👥 Участников (открыли 13): <b style="color:#ffd700;">${participants.length}</b>
+    </p>
+    <div class="admin-ticket-list">${listHtml}</div>
+    ${winnerHtml}
+    <button class="admin-refresh-btn" onclick="window.__loadTicket13()" style="margin-top:10px;">🔄 Обновить</button>
+  `;
+}
+
+async function drawTicket13(forceRedraw) {
+  const box = document.getElementById('ticket13Box');
+  if (!box) return;
+
+  if (!forceRedraw) {
+    if (!confirm('Разыграть Билет №1 случайным образом? Если уже есть победитель — он будет заменён.')) return;
+  } else {
+    if (!confirm('Точно переиграть? Прошлый победитель будет заменён новым.')) return;
+  }
+
+  box.innerHTML = '<p style="color:#ffd700;">⏳ Загружаю участников и разыгрываю...</p>';
+
+  let participants = [];
+  try {
+    const res = await fetch(ANALYTICS_URL, { cache: 'no-store' });
+    const data = await res.json();
+    const dedup = {};
+    if (data) {
+      for (const ev of Object.values(data)) {
+        if (!ev || typeof ev !== 'object') continue;
+        if (ev.type !== 'window_open' || Number(ev.day) !== 13) continue;
+        if (!ev.uid) continue;
+        const key = normalizeUid(ev.uid);
+        if (!key) continue;
+        if (!dedup[key]) {
+          dedup[key] = { uid: ev.uid, normUid: key, username: ev.username || null, name: ev.name || null };
+        } else {
+          if (ev.username && !dedup[key].username) dedup[key].username = ev.username;
+          if (ev.name && !dedup[key].name) dedup[key].name = ev.name;
+        }
+      }
+    }
+    participants = Object.values(dedup);
+  } catch (e) {
+    box.innerHTML = `<p style="color:#ff8080;">⚠️ Не удалось загрузить участников: ${escapeHtml(e.message || e)}</p>`;
+    return;
+  }
+
+  if (!participants.length) {
+    box.innerHTML = '<p style="color:#ff8080;">Нет участников — никто не открыл окошко 13.</p>';
+    return;
+  }
+
+  const winner = participants[Math.floor(Math.random() * participants.length)];
+
+  const payload = {
+    day: 13,
+    winnerUid: winner.uid,
+    winnerNormUid: winner.normUid,
+    winnerUsername: winner.username,
+    winnerName: winner.name,
+    participantsCount: participants.length,
+    rolledAt: Date.now()
+  };
+
+  try {
+    await fetch(`${TICKETS_URL}/day13.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+  } catch (e) {
+    box.innerHTML = `<p style="color:#ff8080;">⚠️ Не удалось сохранить победителя в Firebase: ${escapeHtml(e.message || e)}</p>`;
+    return;
+  }
+
+  await loadTicket13();
+}
+
+function buildTicketPost(day, participantsCount, username, name, uid) {
+  const winner = username ? '@' + username : (name || 'UID ' + uid);
+  return `🎫 Билет №${day === 13 ? 1 : day === 20 ? 2 : 3} нашёл своего героя!
+
+Сегодня, ${day} декабря, окошко открыли ${participantsCount} человек. По воле случая Билет №${day === 13 ? 1 : day === 20 ? 2 : 3} отправляется к ${winner}! 🎉
+
+Что даёт билет и что это за история — расскажем в финальном видео ✨
+
+Впереди ещё два билета: 20 и 30 декабря. Удачи! 🎁`;
+}
+
+function copyTicket13Post() {
+  const area = document.getElementById('ticketPostArea');
+  if (!area) return;
+  area.select();
+  area.setSelectionRange(0, 99999);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch {}
+  if (!ok && navigator.clipboard) {
+    navigator.clipboard.writeText(area.value).then(() => {
+      alert('Текст поста скопирован!');
+    }).catch(() => alert('Не удалось скопировать — выдели вручную.'));
+  } else if (ok) {
+    alert('Текст поста скопирован!');
+  }
 }
 
 async function loadFirebaseUsers() {
@@ -1618,6 +1878,7 @@ console.log('USER UID:', userUid || '(не определён)');
 console.log('Firebase events:', ANALYTICS_URL || '(не настроен)');
 console.log('Firebase answers:', ANSWERS_URL || '(не настроен)');
 console.log('Firebase test:', TEST_RESULTS_URL || '(не настроен)');
+console.log('Firebase tickets:', TICKETS_URL || '(не настроен)');
 console.log('Админка: добавь ?admin=' + ADMIN_SECRET + ' к URL');
 </script>
 </body>
