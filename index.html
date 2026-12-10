@@ -1403,6 +1403,18 @@
       </div>
     </div>
   </div>
+
+   <div class="modal" id="day26Modal">
+    <div class="modal-content matryoshka-modal-content">
+      <img src="advent_day26.jpg" alt="" class="ta-atmosphere" onerror="this.style.display='none'">
+      <button class="modal-close" id="day26ModalClose" style="top: 6px; right: 12px;">×</button>
+      <div class="matryoshka-top-pad">
+        <div class="modal-day">26 ДЕКАБРЯ</div>
+        <h2 class="modal-title">МАТРЁШКА №2</h2>
+        <div id="day26Content"></div>
+      </div>
+    </div>
+  </div>
  
 <script>
 /* =====================================================================
@@ -1720,6 +1732,7 @@ function initAdvent() {
     localStorage.removeItem('eleansy_day17_' + userUid);
     localStorage.removeItem('eleansy_day21_' + userUid);
     localStorage.removeItem('eleansy_day25_' + userUid);
+    localStorage.removeItem('eleansy_day26_' + userUid);
     location.reload();
   };
 
@@ -1835,6 +1848,7 @@ function initAdvent() {
     if (day.dayNum === 23) { openDay23Modal(); return; }
     if (day.dayNum === 24) { openDay24Modal(); return; }
     if (day.dayNum === 25) { openDay25Modal(); return; }
+    if (day.dayNum === 26) { openDay26Modal(); return; }
 
     openModal(index);
   }
@@ -1854,7 +1868,7 @@ function initAdvent() {
   document.getElementById('shareModalClose').addEventListener('click', () => closeModal('shareModal'));
   document.getElementById('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal('modal'); });
   document.getElementById('shareModal').addEventListener('click', (e) => { if (e.target.id === 'shareModal') closeModal('shareModal'); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); closeModal('memeModal'); closeModal('wallpaperModal'); closeModal('matryoshkaModal'); closeModal('paimonComplimentModal'); closeModal('giftAdviceModal'); closeModal('day20Modal'); closeModal('day21Modal'); closeModal('day22Modal'); closeModal('day23Modal'); closeModal('day24Modal'); closeModal('day25Modal'); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); closeModal('memeModal'); closeModal('wallpaperModal'); closeModal('matryoshkaModal'); closeModal('paimonComplimentModal'); closeModal('giftAdviceModal'); closeModal('day20Modal'); closeModal('day21Modal'); closeModal('day22Modal'); closeModal('day23Modal'); closeModal('day24Modal'); closeModal('day25Modal'); closeModal('day26Modal'); } });
 
   /* ===================================================================
      TRUTH / ACTION (день 11)
@@ -2685,6 +2699,14 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMod
     if (dayNum === 14) { openRecipeModal(); return; }
     if (dayNum === 15) { openMemeModal(); return; }
     if (dayNum === 16) { openWallpaperModal(); return; }
+    if (dayNum === 18) { openPaimonComplimentModal(); return; }
+    if (dayNum === 19) { openGiftAdviceModal(); return; }
+    if (dayNum === 20) { openDay20Modal(); return; }
+    if (dayNum === 21) { openDay21Modal(); return; }
+    if (dayNum === 22) { openDay22Modal(); return; }
+    if (dayNum === 23) { openDay23Modal(); return; }
+    if (dayNum === 24) { openDay24Modal(); return; }
+    if (dayNum === 25) { openDay25Modal(); return; }
   }
 
   const MATRYOSHKA_JOKES = [
@@ -3648,16 +3670,16 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMod
   ];
 
   const TOAST_ENDINGS = [
-    'И пусть всё обязательно получится!',
-    'А удача всегда будет рядом.',
-    'Ведь ты этого заслуживаешь!',
-    'И тогда всё получится!',
-    'А счастье не заставит себя ждать.',
-    'Ведь мечты должны сбываться!',
-    'А удача не отвернётся от тебя.',
-    'Ведь ты — лучше всех!',
-    'И тогда новый год станет лучшим!',
-    'И пусть всё задуманное сбудется!'
+    'и пусть всё обязательно получится!',
+    'а удача всегда будет рядом.',
+    'ведь ты этого заслуживаешь!',
+    'и тогда всё получится!',
+    'а счастье не заставит себя ждать.',
+    'ведь мечты должны сбываться!',
+    'а удача не отвернётся от тебя.',
+    'ведь ты — лучше всех!',
+    'и тогда новый год станет лучшим!',
+    'и пусть всё задуманное сбудется!'
   ];
 
   const TOAST_BACKGROUNDS = [
@@ -4021,6 +4043,157 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMod
 
   document.getElementById('day25ModalClose').addEventListener('click', () => closeModal('day25Modal'));
   document.getElementById('day25Modal').addEventListener('click', (e) => { if (e.target.id === 'day25Modal') closeModal('day25Modal'); });
+
+  /* ===================================================================
+     ДЕНЬ 26 — МАТРЁШКА №2 (второй шанс)
+     =================================================================== */
+  function getDay26Used() {
+    try { return JSON.parse(localStorage.getItem('eleansy_day26_' + userUid) || 'null'); }
+    catch { return null; }
+  }
+  function saveDay26Used(dayNum) {
+    localStorage.setItem('eleansy_day26_' + userUid, JSON.stringify({ restoredDay: dayNum, ts: Date.now() }));
+  }
+
+  const MATRYOSHKA2_JOKES = [
+    '🎎 И снова матрёшка! Внутри что-то есть...',
+    '🎎 И ещё одна! Ты правда думал(а), что так просто?',
+    '🎁 Ладно, вот твой второй шанс:'
+  ];
+
+  function openDay26Modal() {
+    const container = document.getElementById('day26Content');
+    const used = getDay26Used();
+
+    if (used && used.restoredDay) {
+      container.innerHTML = `
+        <div class="matryoshka-reward">
+          <div class="matryoshka-reward-label">✅ Ты уже восстановил(а) день ${used.restoredDay}</div>
+          <p class="matryoshka-reward-text">Вторая матрёшка тоже одноразовая. Но ты молодец, что не сдаёшься 💜</p>
+        </div>
+        <a href="${CHANNEL_URL}" target="_blank" rel="noopener" class="ta-channel-btn">
+          <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          📤 Открыть чат канала
+        </a>
+        <p class="test-tomorrow">Возвращайся завтра — откроется новое окошко 🎁</p>
+      `;
+      document.getElementById('day26Modal').classList.add('show');
+      return;
+    }
+
+    let step = 0;
+    container.innerHTML = `
+      <p class="matryoshka-intro">Вторая матрёшка — второй шанс!<br>Кликни три раза и выбери пропущенный день.</p>
+      <div class="matryoshka-stage" id="matryoshka2Stage">
+        <div class="matryoshka-item" id="matryoshka2Item">
+          <span class="matryoshka-emoji matryoshka-size-1" id="matryoshka2Emoji">🎎</span>
+        </div>
+        <div class="matryoshka-joke" id="matryoshka2Joke">Кликни 👆</div>
+      </div>
+    `;
+
+    const item = document.getElementById('matryoshka2Item');
+    const emoji = document.getElementById('matryoshka2Emoji');
+    const joke = document.getElementById('matryoshka2Joke');
+
+    item.addEventListener('click', () => {
+      if (step >= 3) return;
+      step++;
+      if (step === 1) {
+        emoji.className = 'matryoshka-emoji matryoshka-size-2';
+        joke.textContent = MATRYOSHKA2_JOKES[0];
+      } else if (step === 2) {
+        emoji.className = 'matryoshka-emoji matryoshka-size-3';
+        joke.textContent = MATRYOSHKA2_JOKES[1];
+      } else if (step === 3) {
+        emoji.style.opacity = '0';
+        emoji.style.transform = 'scale(0)';
+        joke.textContent = MATRYOSHKA2_JOKES[2];
+        setTimeout(() => {
+          showMatryoshka2Reward(container);
+        }, 500);
+      }
+    });
+
+    document.getElementById('day26Modal').classList.add('show');
+  }
+
+  function showMatryoshka2Reward(container) {
+    const dayTitles = {
+      11: 'Правда или действие',
+      12: 'Тест «С кем бы ты подружился»',
+      13: 'Стикер-пак + Билет №1',
+      14: 'Рецепт «Драники»',
+      15: 'Мем-машина Тейвата',
+      16: 'Новогодние обои',
+      18: 'Комплимент от Паймон',
+      19: 'Совет подарка',
+      20: 'Стол для Паймон + Билет №2',
+      21: 'Влияние на контент',
+      22: 'Рецепт «Зимний бамбл»',
+      23: 'Хвасталка',
+      24: 'Новогодняя открытка',
+      25: 'Две половинки тоста'
+    };
+
+    const available = [];
+    for (const dayNum of Object.keys(dayTitles).map(Number)) {
+      if (!isOpenedToday(dayNum)) {
+        available.push({ dayNum, title: dayTitles[dayNum] });
+      }
+    }
+    available.sort((a, b) => a.dayNum - b.dayNum);
+
+    if (!available.length) {
+      container.innerHTML = `
+        <div class="matryoshka-reward">
+          <div class="matryoshka-reward-label">🎉 Ты уже всё открыл(а)!</div>
+          <p class="matryoshka-reward-text">Матрёшка пуста — нечего восстанавливать. Но ты молодец, что не пропустил(а) ни дня 💜</p>
+        </div>
+        <a href="${CHANNEL_URL}" target="_blank" rel="noopener" class="ta-channel-btn">
+          <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          📤 Открыть чат канала
+        </a>
+        <p class="test-tomorrow">Возвращайся завтра — откроется новое окошко 🎁</p>
+      `;
+      return;
+    }
+
+    const buttonsHtml = available.map(a => `
+      <button class="matryoshka-day-btn" data-day="${a.dayNum}">
+        <span class="matryoshka-day-num">${a.dayNum}</span>
+        <span class="matryoshka-day-title">${escapeHtml(a.title)}</span>
+      </button>
+    `).join('');
+
+    container.innerHTML = `
+      <div class="matryoshka-reward">
+        <div class="matryoshka-reward-label">🎁 Выбери день для восстановления</div>
+        <p class="matryoshka-reward-text">Одна попытка. Выбирай с умом 💜</p>
+        <div class="matryoshka-days">${buttonsHtml}</div>
+      </div>
+    `;
+
+    container.querySelectorAll('.matryoshka-day-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const dayNum = parseInt(btn.dataset.day, 10);
+        if (!dayNum) return;
+        container.querySelectorAll('.matryoshka-day-btn').forEach(b => b.disabled = true);
+        saveUserOpened(dayNum);
+        saveRestored(dayNum);
+        saveDay26Used(dayNum);
+        logEvent('matryoshka2_restore', { day: dayNum, fromDay: 26 });
+        closeModal('day26Modal');
+        document.querySelectorAll('.window').forEach((c, i) => renderWindow(c, i));
+        setTimeout(() => {
+          openDayByNumber(dayNum);
+        }, 400);
+      });
+    });
+  }
+
+  document.getElementById('day26ModalClose').addEventListener('click', () => closeModal('day26Modal'));
+  document.getElementById('day26Modal').addEventListener('click', (e) => { if (e.target.id === 'day26Modal') closeModal('day26Modal'); });
 
  
   /* ===================================================================
