@@ -159,7 +159,7 @@
   @keyframes popIn { from { transform: scale(0.75); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   .modal-close { position: absolute; top: 6px; right: 12px; font-size: 2rem;
     color: #daa520; background: none; border: none; cursor: pointer; line-height: 1;
-    transition: transform 0.2s, color 0.2s; z-index: 1; }
+    transition: transform 0.2s, color 0.2s; z-index: 2; }
   .modal-close:hover { transform: scale(1.2); color: #ffd700; }
   .modal-day { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 0.95rem;
     color: #a0d8ff; letter-spacing: 3px; margin-bottom: 6px; }
@@ -183,16 +183,17 @@
   .copy-btn.copied { background: linear-gradient(135deg, #4dff88, #2a8f4a); color: #0a1a2f; }
 
   /* ===== TRUTH/ACTION MODAL ===== */
-  .ta-modal-content { max-width: 520px; }
-   .ta-atmosphere {
+  .ta-modal-content { max-width: 520px; padding-top: 0; }
+  .ta-atmosphere {
     display: block;
     width: calc(100% + 48px);
-    margin: -30px -24px 16px -24px;
+    margin: 0 -24px 16px -24px;
     max-height: 220px;
     object-fit: cover;
     border-radius: 14px 14px 0 0;
     border-bottom: 2px solid #d4af37;
   }
+  .ta-top-pad { padding-top: 30px; }
   .ta-intro { color: #c0e4ff; font-size: 0.95rem; line-height: 1.55; margin-bottom: 18px; text-align: center; }
   .ta-buttons { display: flex; gap: 14px; margin: 20px 0 10px; }
   .ta-btn { flex: 1; padding: 16px 12px; border-radius: 12px; border: 2px solid;
@@ -205,7 +206,7 @@
     border-radius: 12px; padding: 16px 18px; margin: 16px 0; color: #e0f0ff;
     font-size: 1rem; line-height: 1.55; text-align: left; }
   .ta-category-label { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 0.85rem;
-    letter-spacing: 3px; color: #a0d8ff; margin-bottom: 6px; }
+    letter-spacing: 3px; color: #a0d8ff; margin-bottom: 6px; text-align: left; }
   .ta-category-label.action-label { color: #ffd700; }
   .ta-textarea { width: 100%; min-height: 90px; padding: 12px 14px; border-radius: 10px;
     border: 1px solid rgba(150,200,255,0.35); background: rgba(10,26,47,0.75);
@@ -221,7 +222,7 @@
   .ta-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
   .ta-success { background: rgba(77,255,136,0.12); border: 1px solid rgba(77,255,136,0.5);
     border-radius: 12px; padding: 16px; margin: 14px 0; color: #4dff88;
-    font-size: 0.95rem; line-height: 1.5; text-align: center; }
+    font-size: 0.95rem; line-height: 1.5; text-align: center; word-break: break-word; }
   .ta-channel-btn { display: inline-flex; align-items: center; justify-content: center;
     gap: 8px; width: 100%; padding: 14px; border-radius: 30px;
     background: linear-gradient(135deg, #4a90d9, #2a5a8f); color: #fff;
@@ -315,6 +316,7 @@
     .thought-bubble { font-size: 0.95rem; padding: 10px 16px; max-width: 200px; }
     .window .num { -webkit-text-stroke: 1px #0a1a2f; }
     .ta-btn { padding: 14px 8px; font-size: 0.95rem; }
+    .ta-atmosphere { max-height: 160px; }
   }
 </style>
 </head>
@@ -396,11 +398,13 @@
 
   <div class="modal" id="taModal">
     <div class="modal-content ta-modal-content">
-      <button class="modal-close" id="taModalClose">×</button>
-      <div class="modal-day">11 ДЕКАБРЯ</div>
-      <h2 class="modal-title">ПРАВДА ИЛИ ДЕЙСТВИЕ</h2>
       <img src="advent_day11.jpg" alt="" class="ta-atmosphere" onerror="this.style.display='none'">
-      <div id="taContent"></div>
+      <button class="modal-close" id="taModalClose" style="top: 6px; right: 12px;">×</button>
+      <div class="ta-top-pad">
+        <div class="modal-day">11 ДЕКАБРЯ</div>
+        <h2 class="modal-title">ПРАВДА ИЛИ ДЕЙСТВИЕ</h2>
+        <div id="taContent"></div>
+      </div>
     </div>
   </div>
 
@@ -549,7 +553,7 @@ function initAdvent() {
     { dayNum: 30, date: '30 декабря', title: 'Закрытое видео + письмо-благодарность + Билет №3', placeholder: 'Финал.' },
   ];
 
-   const TRUTHS = [
+  const TRUTHS = [
     'Твой самый нелепый способ умереть в Тейвате — упал(-а) с обрыва? Утонул(-а)? Сгорел(-а) от собственного костра?',
     'Признайся: ты бы хотел(а), чтобы Паймон стала играбельной? Какой элемент ей бы дал(а) и почему?',
     'Какой персонаж тебя бесит, но ты всё равно его качаешь?',
@@ -562,7 +566,7 @@ function initAdvent() {
     'Самая странная вещь, которую ты делал(а) в игре просто так, без цели? (Например: «час стоял(а) на скале и смотрел(а) на закат».)'
   ];
 
-   const ACTIONS = [
+  const ACTIONS = [
     'Победи любого босса самым слабым отрядом (мин. уровень, без еды) — скинь скрин победы.',
     'Купи у любого НПС самую странную вещь — скинь скрин покупки.',
     'Скинь скрин своего самого прокачанного персонажа — вместе с билдом, если не стыдно.',
@@ -605,6 +609,7 @@ function initAdvent() {
   function isOpenedToday(dayNum) { return getUserOpened().includes(dayNum); }
   window.resetAdvent = () => {
     localStorage.removeItem('eleansy_opened_' + userUid);
+    localStorage.removeItem('eleansy_day11_' + userUid);
     location.reload();
   };
 
@@ -666,7 +671,7 @@ function initAdvent() {
     if (opened) {
       img.onerror = function() {
         this.onerror = null;
-        console.warn('⚠️ window_open.png не найден — показываю закрытую');
+        console.warn('⚠️ window_open.png не найден');
         this.src = 'window_closed.png';
       };
       img.src = 'window_open.png';
@@ -742,8 +747,50 @@ function initAdvent() {
     return { idx, text: arr[idx] };
   }
 
+  function getDay11Participation() {
+    try {
+      const raw = localStorage.getItem('eleansy_day11_' + userUid);
+      return raw ? JSON.parse(raw) : null;
+    } catch { return null; }
+  }
+  function saveDay11Participation(category, answer, question) {
+    try {
+      localStorage.setItem('eleansy_day11_' + userUid, JSON.stringify({
+        category, answer: answer || null, question, ts: Date.now()
+      }));
+    } catch {}
+  }
+
   function openTAModal() {
     const container = document.getElementById('taContent');
+    const participated = getDay11Participation();
+
+    if (participated) {
+      const isTruth = participated.category === 'truth';
+      let resultHtml = '';
+      if (isTruth && participated.answer) {
+        resultHtml = `<div class="ta-success">✅ Твой ответ: ${escapeHtml(participated.answer)}</div>`;
+      } else {
+        resultHtml = `<div class="ta-success">✅ Ты уже выполнил(а) задание!</div>`;
+      }
+      container.innerHTML = `
+        <div class="ta-category-label ${isTruth ? '' : 'action-label'}">
+          ${isTruth ? '🤔 ПРАВДА' : '😈 ДЕЙСТВИЕ'}
+        </div>
+        <div class="ta-question">${escapeHtml(participated.question || '')}</div>
+        ${resultHtml}
+        <p style="color:#c0e4ff;font-size:0.9rem;line-height:1.55;margin:14px 0 10px;text-align:center;">
+          Загляни в чат канала — там результаты других участников, можно обсудить 👇
+        </p>
+        <a href="${CHANNEL_URL}" target="_blank" rel="noopener" class="ta-channel-btn">
+          <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          Открыть чат канала
+        </a>
+      `;
+      document.getElementById('taModal').classList.add('show');
+      return;
+    }
+
     container.innerHTML = `
       <p class="ta-intro">Выбери свою судьбу. Правда — признайся. Действие — докажи.</p>
       <div class="ta-buttons">
@@ -763,49 +810,63 @@ function initAdvent() {
       ? (() => { const p = pickRandom(TRUTHS, taLastTruthIdx); taLastTruthIdx = p.idx; return p; })()
       : (() => { const p = pickRandom(ACTIONS, taLastActionIdx); taLastActionIdx = p.idx; return p; })();
 
-    container.innerHTML = `
-      <div class="ta-category-label ${isTruth ? '' : 'action-label'}">
-        ${isTruth ? '🤔 ПРАВДА' : '😈 ДЕЙСТВИЕ'}
-      </div>
-      <div class="ta-question">${escapeHtml(picked.text)}</div>
-      <textarea class="ta-textarea" id="taAnswer" placeholder="${isTruth ? 'Твой ответ...' : 'Опиши, что сделал(а), или прикрепи ссылку на скрин в чате канала...'}"></textarea>
-      <button class="ta-send-btn" id="taSendBtn" disabled>ОТПРАВИТЬ</button>
-      <p class="modal-hint" style="text-align:center;">Самые смешные ответы и скрины попадут в альбом воспоминаний eLeansy.</p>
-    `;
+    if (isTruth) {
+      container.innerHTML = `
+        <div class="ta-category-label">🤔 ПРАВДА</div>
+        <div class="ta-question">${escapeHtml(picked.text)}</div>
+        <textarea class="ta-textarea" id="taAnswer" placeholder="Твой ответ..."></textarea>
+        <button class="ta-send-btn" id="taSendBtn" disabled>ОТПРАВИТЬ</button>
+        <p class="modal-hint" style="text-align:center;">Самые смешные ответы попадут в альбом воспоминаний eLeansy.</p>
+      `;
 
-    const textarea = document.getElementById('taAnswer');
-    const sendBtn = document.getElementById('taSendBtn');
+      const textarea = document.getElementById('taAnswer');
+      const sendBtn = document.getElementById('taSendBtn');
 
-    textarea.addEventListener('input', () => {
-      sendBtn.disabled = textarea.value.trim().length === 0;
-    });
-
-    sendBtn.addEventListener('click', async () => {
-      const answer = textarea.value.trim();
-      if (!answer) return;
-      sendBtn.disabled = true;
-      sendBtn.textContent = '⏳ Отправка...';
-
-      await saveAnswer({
-        day: 11,
-        category,
-        question: picked.text,
-        answer
+      textarea.addEventListener('input', () => {
+        sendBtn.disabled = textarea.value.trim().length === 0;
       });
 
+      sendBtn.addEventListener('click', async () => {
+        const answer = textarea.value.trim();
+        if (!answer) return;
+        sendBtn.disabled = true;
+        sendBtn.textContent = '⏳ Отправка...';
+
+        await saveAnswer({ day: 11, category: 'truth', question: picked.text, answer });
+        saveDay11Participation('truth', answer, picked.text);
+
+        container.innerHTML = `
+          <div class="ta-category-label">🤔 ПРАВДА</div>
+          <div class="ta-question">${escapeHtml(picked.text)}</div>
+          <div class="ta-success">✅ Ответ сохранён! Спасибо 💜</div>
+          <p style="color:#c0e4ff;font-size:0.9rem;line-height:1.55;margin:14px 0 10px;text-align:center;">
+            Теперь скинь свой ответ в чат канала — самые смешные попадут в альбом воспоминаний! Там же можно обсудить ответы других 👇
+          </p>
+          <a href="${CHANNEL_URL}" target="_blank" rel="noopener" class="ta-channel-btn">
+            <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            Открыть чат канала
+          </a>
+        `;
+      });
+
+    } else {
       container.innerHTML = `
-        <div class="ta-category-label ${isTruth ? '' : 'action-label'}">
-          ${isTruth ? '🤔 ПРАВДА' : '😈 ДЕЙСТВИЕ'}
-        </div>
+        <div class="ta-category-label action-label">😈 ДЕЙСТВИЕ</div>
         <div class="ta-question">${escapeHtml(picked.text)}</div>
-        <div class="ta-success">✅ Ответ сохранён! Спасибо 💜</div>
-        <p style="color:#c0e4ff;font-size:0.9rem;line-height:1.5;margin-bottom:6px;text-align:center;">Теперь скинь свой ответ (и скрин, если было действие) в чат канала — самые смешные попадут в альбом воспоминаний!</p>
-        <a href="${CHANNEL_URL}" target="_blank" rel="noopener" class="ta-channel-btn">
+        <p style="color:#c0e4ff;font-size:0.92rem;line-height:1.55;margin:14px 0 12px;text-align:center;">
+          Выполни задание и скинь скрин в чат канала. Там же посмотри, что сделали другие участники, и обсуди 💜
+        </p>
+        <a href="${CHANNEL_URL}" target="_blank" rel="noopener" class="ta-channel-btn" id="taActionChannelBtn">
           <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-          Открыть чат канала
+          📤 Поделиться в канале
         </a>
       `;
-    });
+
+      document.getElementById('taActionChannelBtn').addEventListener('click', () => {
+        saveDay11Participation('action', null, picked.text);
+        logEvent('answer_action', { day: 11 });
+      });
+    }
   }
 
   document.getElementById('taModalClose').addEventListener('click', () => closeModal('taModal'));
@@ -1064,7 +1125,6 @@ async function loadFirebaseUsers() {
   } catch (e) {
     container.innerHTML = `
       <p style="color:#ff8080;">⚠️ Не удалось загрузить из Firebase: ${escapeHtml(e.message || e)}</p>
-      <p style="color:#7a9bc0;font-size:0.85rem;margin-top:8px;">Проверь, что база в тестовом режиме и URL правильный.</p>
     `;
     return;
   }
