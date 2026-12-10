@@ -446,6 +446,149 @@
   .wallpaper-download-btn svg { width: 15px; height: 15px; fill: #1a3a5f; }
   .wallpaper-empty { color: #7a9bc0; text-align: center; padding: 30px 16px;
     font-style: italic; font-size: 0.92rem; line-height: 1.6; }
+
+   /* ===== MATRYOSHKA MODAL (день 17) ===== */
+  .matryoshka-modal-content { max-width: 520px; padding-top: 0; }
+  .matryoshka-top-pad { padding-top: 30px; }
+  .matryoshka-intro { color: #c0e4ff; font-size: 0.92rem; line-height: 1.55;
+    margin-bottom: 20px; text-align: center; }
+  .matryoshka-stage {
+    text-align: center;
+    padding: 30px 20px;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .matryoshka-item {
+    display: inline-block;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    filter: drop-shadow(0 6px 20px rgba(255,215,0,0.3));
+    animation: matryoshkaWobble 2s ease-in-out infinite;
+  }
+  .matryoshka-item:hover {
+    filter: drop-shadow(0 6px 30px rgba(255,215,0,0.6));
+  }
+  .matryoshka-item:active { transform: scale(0.95); }
+  .matryoshka-item img {
+    display: block;
+    margin: 0 auto;
+    pointer-events: none;
+  }
+  .matryoshka-emoji { font-size: 7rem; line-height: 1; display: block; }
+  .matryoshka-size-1 { font-size: 7rem; }
+  .matryoshka-size-2 { font-size: 5rem; }
+  .matryoshka-size-3 { font-size: 3.5rem; }
+  @keyframes matryoshkaWobble {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+  }
+  .matryoshka-joke {
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #ffd700;
+    margin-top: 18px;
+    padding: 12px 18px;
+    background: rgba(255,215,0,0.1);
+    border: 1px dashed rgba(255,215,0,0.4);
+    border-radius: 12px;
+    line-height: 1.4;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.4s ease;
+  }
+  .matryoshka-reward {
+    text-align: center;
+    padding: 10px 0;
+  }
+  .matryoshka-reward-label {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    color: #ffd700;
+    margin-bottom: 8px;
+  }
+  .matryoshka-reward-text {
+    color: #c0e4ff;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin-bottom: 16px;
+  }
+  .matryoshka-days {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 16px 0;
+  }
+  .matryoshka-day-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(150,200,255,0.3);
+    background: rgba(10,26,47,0.7);
+    color: #e0f0ff;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    font-family: inherit;
+  }
+  .matryoshka-day-btn:hover {
+    background: rgba(74,144,217,0.3);
+    border-color: #6ab0ff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(100,200,255,0.3);
+  }
+  .matryoshka-day-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: rgba(10,26,47,0.4);
+  }
+  .matryoshka-day-btn:disabled:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: rgba(150,200,255,0.3);
+  }
+  .matryoshka-day-num {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 1.3rem;
+    color: #ffd700;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+  }
+  .matryoshka-day-title {
+    flex: 1;
+    text-align: left;
+    font-size: 0.88rem;
+    color: #c0e4ff;
+    line-height: 1.3;
+  }
+  .matryoshka-day-tag {
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-weight: 700;
+    background: rgba(77,255,136,0.15);
+    color: #4dff88;
+    flex-shrink: 0;
+  }
+  .matryoshka-empty {
+    color: #a0d8ff;
+    text-align: center;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    padding: 20px;
+  }
  
   .fallback-screen { position: fixed; inset: 0; z-index: 9000;
     background: radial-gradient(ellipse at top, #1a3a5f 0%, #0a1a2f 100%);
@@ -694,6 +837,18 @@
         <div class="modal-day">16 ДЕКАБРЯ</div>
         <h2 class="modal-title">НОВОГОДНИЕ ОБОИ</h2>
         <div id="wallpaperContent"></div>
+      </div>
+    </div>
+  </div>
+
+   <div class="modal" id="matryoshkaModal">
+    <div class="modal-content matryoshka-modal-content">
+      <img src="advent_day17.jpg" alt="" class="ta-atmosphere" onerror="this.style.display='none'">
+      <button class="modal-close" id="matryoshkaModalClose" style="top: 6px; right: 12px;">×</button>
+      <div class="matryoshka-top-pad">
+        <div class="modal-day">17 ДЕКАБРЯ</div>
+        <h2 class="modal-title">МАТРЁШКА</h2>
+        <div id="matryoshkaContent"></div>
       </div>
     </div>
   </div>
@@ -1006,6 +1161,8 @@ function initAdvent() {
     localStorage.removeItem('eleansy_opened_' + userUid);
     localStorage.removeItem('eleansy_day11_' + userUid);
     localStorage.removeItem('eleansy_day12_' + userUid);
+    localStorage.removeItem('eleansy_restored_' + userUid);
+    localStorage.removeItem('eleansy_day17_' + userUid);
     location.reload();
   };
 
@@ -1060,7 +1217,8 @@ function initAdvent() {
   function renderWindow(cell, index) {
     const day = DAYS[index];
     const state = getDayState(index);
-    const opened = (state === 'available') && isOpenedToday(day.dayNum);
+    const restored = isRestored(day.dayNum);
+    const opened = (state === 'available' && isOpenedToday(day.dayNum)) || restored;
     const img = cell.querySelector('img');
     const num = cell.querySelector('.num');
     cell.classList.remove('opened','locked','missed','available');
@@ -1080,7 +1238,11 @@ function initAdvent() {
       };
       img.src = 'window_closed.png';
       num.style.display = '';
-      if (state === 'locked') cell.classList.add('locked');
+      if (restored) {
+        cell.classList.add('opened');
+        // уже добавлен 'opened' выше через condition — здесь просто не даём пометить как missed
+        if (img) { img.src = 'window_open.png'; num.style.display = 'none'; }
+      } else if (state === 'locked') cell.classList.add('locked');
       else if (state === 'missed') cell.classList.add('missed');
       else cell.classList.add('available');
     }
@@ -1090,7 +1252,10 @@ function initAdvent() {
     const day = DAYS[index];
     const state = getDayState(index);
     if (state === 'locked') { showThoughtBubble(`Откроется ${day.date}`, cell); return; }
-    if (state === 'missed') { showThoughtBubble('Этот день уже прошёл', cell); return; }
+    if (state === 'missed' && !isRestored(day.dayNum)) {
+      showThoughtBubble('Этот день уже прошёл', cell);
+      return;
+    }
 
     if (!isOpenedToday(day.dayNum)) {
       saveUserOpened(day.dayNum);
@@ -1104,6 +1269,7 @@ function initAdvent() {
     if (day.dayNum === 14) { openRecipeModal(); return; }
     if (day.dayNum === 15) { openMemeModal(); return; }
     if (day.dayNum === 16) { openWallpaperModal(); return; }
+    if (day.dayNum === 17) { openMatryoshkaModal(); return; }
 
     openModal(index);
   }
@@ -1123,7 +1289,7 @@ function initAdvent() {
   document.getElementById('shareModalClose').addEventListener('click', () => closeModal('shareModal'));
   document.getElementById('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal('modal'); });
   document.getElementById('shareModal').addEventListener('click', (e) => { if (e.target.id === 'shareModal') closeModal('shareModal'); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); closeModal('memeModal'); closeModal('wallpaperModal'); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); closeModal('memeModal'); closeModal('wallpaperModal'); closeModal('matryoshkaModal'); } });
 
   /* ===================================================================
      TRUTH / ACTION (день 11)
@@ -1923,6 +2089,185 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMod
 
   document.getElementById('wallpaperModalClose').addEventListener('click', () => closeModal('wallpaperModal'));
   document.getElementById('wallpaperModal').addEventListener('click', (e) => { if (e.target.id === 'wallpaperModal') closeModal('wallpaperModal'); });
+
+  /* ===================================================================
+     ДЕНЬ 17 — МАТРЁШКА (восстановление пропущенного дня)
+     =================================================================== */
+  function getRestored() {
+    try { return JSON.parse(localStorage.getItem('eleansy_restored_' + userUid) || '[]'); }
+    catch { return []; }
+  }
+  function isRestored(dayNum) { return getRestored().includes(dayNum); }
+  function saveRestored(dayNum) {
+    const arr = getRestored();
+    if (!arr.includes(dayNum)) {
+      arr.push(dayNum);
+      localStorage.setItem('eleansy_restored_' + userUid, JSON.stringify(arr));
+    }
+  }
+  function getDay17Used() {
+    try { return JSON.parse(localStorage.getItem('eleansy_day17_' + userUid) || 'null'); }
+    catch { return null; }
+  }
+  function saveDay17Used(dayNum) {
+    localStorage.setItem('eleansy_day17_' + userUid, JSON.stringify({ restoredDay: dayNum, ts: Date.now() }));
+  }
+
+  function openDayByNumber(dayNum) {
+    if (dayNum === 11) { openTAModal(); return; }
+    if (dayNum === 12) { openTestModal(); return; }
+    if (dayNum === 13) { openDay13Modal(); return; }
+    if (dayNum === 14) { openRecipeModal(); return; }
+    if (dayNum === 15) { openMemeModal(); return; }
+    if (dayNum === 16) { openWallpaperModal(); return; }
+  }
+
+  const MATRYOSHKA_JOKES = [
+    '🎎 Ой! Внутри ещё одна матрёшка...',
+    '🎎 И эта не пустая! Настойчивый(-ая)...',
+    '🎁 Ладно, сдаюсь. Вот твой подарок:'
+  ];
+
+  function openMatryoshkaModal() {
+    const container = document.getElementById('matryoshkaContent');
+    const used = getDay17Used();
+
+    // Уже использовал матрёшку — показываем результат
+    if (used && used.restoredDay) {
+      container.innerHTML = `
+        <div class="matryoshka-reward">
+          <div class="matryoshka-reward-label">✅ Ты уже восстановил(а) день ${used.restoredDay}</div>
+          <p class="matryoshka-reward-text">Матрёшка одноразовая — но ты можешь открыть любое другое окошко в свой день 😉</p>
+        </div>
+        <a href="${CHANNEL_URL}" target="_blank" rel="noopener" class="ta-channel-btn">
+          <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          📤 Открыть чат канала
+        </a>
+        <p class="test-tomorrow">Возвращайся завтра — откроется новое окошко 🎁</p>
+      `;
+      document.getElementById('matryoshkaModal').classList.add('show');
+      return;
+    }
+
+    // Первый раз — 3 клика
+    let step = 0;
+    container.innerHTML = `
+      <p class="matryoshka-intro">Кликни по матрёшке — что-то внутри 👀</p>
+      <div class="matryoshka-stage" id="matryoshkaStage">
+        <div class="matryoshka-item" id="matryoshkaItem">
+          <span class="matryoshka-emoji matryoshka-size-1" id="matryoshkaEmoji">🎎</span>
+        </div>
+        <div class="matryoshka-joke" id="matryoshkaJoke">Кликни 👆</div>
+      </div>
+    `;
+
+    const stage = document.getElementById('matryoshkaStage');
+    const item = document.getElementById('matryoshkaItem');
+    const emoji = document.getElementById('matryoshkaEmoji');
+    const joke = document.getElementById('matryoshkaJoke');
+
+    item.addEventListener('click', () => {
+      if (step >= 3) return;
+
+      step++;
+      if (step === 1) {
+        emoji.className = 'matryoshka-emoji matryoshka-size-2';
+        joke.textContent = MATRYOSHKA_JOKES[0];
+      } else if (step === 2) {
+        emoji.className = 'matryoshka-emoji matryoshka-size-3';
+        joke.textContent = MATRYOSHKA_JOKES[1];
+      } else if (step === 3) {
+        emoji.style.opacity = '0';
+        emoji.style.transform = 'scale(0)';
+        joke.textContent = MATRYOSHKA_JOKES[2];
+        setTimeout(() => {
+          showMatryoshkaReward(container);
+        }, 500);
+      }
+    });
+
+    document.getElementById('matryoshkaModal').classList.add('show');
+  }
+
+  function showMatryoshkaReward(container) {
+    // Собираем дни 11-16, которые ещё не открыты
+    const pastDays = [11, 12, 13, 14, 15, 16];
+    const available = [];
+
+    for (const dayNum of pastDays) {
+      if (!isOpenedToday(dayNum)) {
+        const dayInfo = {
+          11: 'Правда или действие',
+          12: 'Тест «С кем бы ты подружился»',
+          13: 'Стикер-пак + Билет №1',
+          14: 'Рецепт «Драники»',
+          15: 'Мем-машина Тейвата',
+          16: 'Новогодние обои'
+        }[dayNum];
+        available.push({ dayNum, title: dayInfo });
+      }
+    }
+
+    if (!available.length) {
+      container.innerHTML = `
+        <div class="matryoshka-reward">
+          <div class="matryoshka-reward-label">🎉 Ты уже всё открыл(а)!</div>
+          <p class="matryoshka-reward-text">Матрёшка пуста — нечего восстанавливать. Но ты молодец, что не пропустил(а) ни дня 💜</p>
+        </div>
+        <a href="${CHANNEL_URL}" target="_blank" rel="noopener" class="ta-channel-btn">
+          <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          📤 Открыть чат канала
+        </a>
+        <p class="test-tomorrow">Возвращайся завтра — откроется новое окошко 🎁</p>
+      `;
+      return;
+    }
+
+    const buttonsHtml = available.map(a => `
+      <button class="matryoshka-day-btn" data-day="${a.dayNum}">
+        <span class="matryoshka-day-num">${a.dayNum}</span>
+        <span class="matryoshka-day-title">${escapeHtml(a.title)}</span>
+      </button>
+    `).join('');
+
+    container.innerHTML = `
+      <div class="matryoshka-reward">
+        <div class="matryoshka-reward-label">🎁 Выбери день для восстановления</div>
+        <p class="matryoshka-reward-text">Один раз. Выбирай с умом 💜</p>
+        <div class="matryoshka-days">
+          ${buttonsHtml}
+        </div>
+      </div>
+    `;
+
+    container.querySelectorAll('.matryoshka-day-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const dayNum = parseInt(btn.dataset.day, 10);
+        if (!dayNum) return;
+
+        // Блокируем все кнопки на всякий случай
+        container.querySelectorAll('.matryoshka-day-btn').forEach(b => b.disabled = true);
+
+        saveUserOpened(dayNum);
+        saveRestored(dayNum);
+        saveDay17Used(dayNum);
+        logEvent('matryoshka_restore', { day: dayNum, fromDay: 17 });
+
+        closeModal('matryoshkaModal');
+        // Перерисовываем все окна — восстановленное станет "открытым"
+        document.querySelectorAll('.window').forEach((c, i) => renderWindow(c, i));
+
+        // Даём модалке закрыться и открываем нужную
+        setTimeout(() => {
+          openDayByNumber(dayNum);
+        }, 400);
+      });
+    });
+  }
+
+  document.getElementById('matryoshkaModalClose').addEventListener('click', () => closeModal('matryoshkaModal'));
+  document.getElementById('matryoshkaModal').addEventListener('click', (e) => { if (e.target.id === 'matryoshkaModal') closeModal('matryoshkaModal'); });
+
  
   /* ===================================================================
      ПЕРСОНАЖИ
