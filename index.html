@@ -974,6 +974,68 @@
     border-color: #6ab0ff;
     transform: scale(1.02);
   }
+
+   /* ===== DAY 25 MODAL ===== */
+  .day25-modal-content { max-width: 540px; padding-top: 0; }
+  .day25-top-pad { padding-top: 30px; }
+  .day25-intro { color: #c0e4ff; font-size: 0.92rem; line-height: 1.55; margin-bottom: 16px; text-align: center; }
+  .day25-choice-btns { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
+  .day25-choice-btn {
+    padding: 18px 20px;
+    border-radius: 14px;
+    border: 2px solid;
+    cursor: pointer;
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 1.5px;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .day25-choice-btn.beg {
+    background: linear-gradient(135deg, #4a90d9, #2a5a8f);
+    border-color: #6ab0ff;
+    color: #fff;
+    box-shadow: 0 0 20px rgba(100,200,255,0.35);
+  }
+  .day25-choice-btn.end {
+    background: linear-gradient(135deg, #ffd700, #daa520);
+    border-color: #ffd700;
+    color: #1a3a5f;
+    box-shadow: 0 0 20px rgba(255,215,0,0.35);
+  }
+  .day25-choice-btn:hover { transform: scale(1.03); }
+  .day25-char-counter { text-align: right; color: #7a9bc0; font-size: 0.78rem; margin-top: -8px; margin-bottom: 12px; }
+  .day25-preview {
+    margin: 16px 0;
+    text-align: center;
+    background: rgba(10,26,47,0.5);
+    border: 1px solid rgba(150,200,255,0.2);
+    border-radius: 12px;
+    padding: 10px;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .day25-preview canvas {
+    display: block;
+    max-width: 100%;
+    max-height: 50vh;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+  }
+  .day25-legend {
+    text-align: center;
+    color: #a0d8ff;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin: 10px 0 14px;
+  }
+  .day25-legend .you { color: #d4551a; font-weight: 700; }
+  .day25-legend .partner { color: #a0d8ff; font-weight: 700; }
+  .day25-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .day25-actions .ta-channel-btn { margin-top: 0; }
  
   @media (max-width: 768px) {
     .day20-table { padding: 8px; gap: 5px; }
@@ -1329,6 +1391,18 @@
       </div>
     </div>
   </div>
+
+  <div class="modal" id="day25Modal">
+    <div class="modal-content day25-modal-content">
+      <img src="advent_day25.jpg" alt="" class="ta-atmosphere" onerror="this.style.display='none'">
+      <button class="modal-close" id="day25ModalClose" style="top: 6px; right: 12px;">×</button>
+      <div class="day25-top-pad">
+        <div class="modal-day">25 ДЕКАБРЯ</div>
+        <h2 class="modal-title">ДВЕ ПОЛОВИНКИ ТОСТА</h2>
+        <div id="day25Content"></div>
+      </div>
+    </div>
+  </div>
  
 <script>
 /* =====================================================================
@@ -1347,6 +1421,8 @@ const ANSWERS_URL    = FB_BASE + '/answers.json';
 const TEST_RESULTS_URL = FB_BASE + '/test_results.json';
 const TICKETS_URL    = FB_BASE + '/tickets';
 const IDEAS_URL      = FB_BASE + '/ideas.json';
+const TOAST_BEG_URL  = FB_BASE + '/toast_beginnings.json';
+const TOAST_END_URL  = FB_BASE + '/toast_endings.json';
 
 /* =====================================================================
    TELEGRAM MINI APP
@@ -1642,6 +1718,8 @@ function initAdvent() {
     localStorage.removeItem('eleansy_day12_' + userUid);
     localStorage.removeItem('eleansy_restored_' + userUid);
     localStorage.removeItem('eleansy_day17_' + userUid);
+    localStorage.removeItem('eleansy_day21_' + userUid);
+    localStorage.removeItem('eleansy_day25_' + userUid);
     location.reload();
   };
 
@@ -1756,6 +1834,7 @@ function initAdvent() {
     if (day.dayNum === 22) { openDay22Modal(); return; }
     if (day.dayNum === 23) { openDay23Modal(); return; }
     if (day.dayNum === 24) { openDay24Modal(); return; }
+    if (day.dayNum === 25) { openDay25Modal(); return; }
 
     openModal(index);
   }
@@ -1775,7 +1854,7 @@ function initAdvent() {
   document.getElementById('shareModalClose').addEventListener('click', () => closeModal('shareModal'));
   document.getElementById('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal('modal'); });
   document.getElementById('shareModal').addEventListener('click', (e) => { if (e.target.id === 'shareModal') closeModal('shareModal'); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); closeModal('memeModal'); closeModal('wallpaperModal'); closeModal('matryoshkaModal'); closeModal('paimonComplimentModal'); closeModal('giftAdviceModal'); closeModal('day20Modal'); closeModal('day21Modal'); closeModal('day22Modal'); closeModal('day23Modal'); closeModal('day24Modal'); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); closeModal('memeModal'); closeModal('wallpaperModal'); closeModal('matryoshkaModal'); closeModal('paimonComplimentModal'); closeModal('giftAdviceModal'); closeModal('day20Modal'); closeModal('day21Modal'); closeModal('day22Modal'); closeModal('day23Modal'); closeModal('day24Modal'); closeModal('day25Modal'); } });
 
   /* ===================================================================
      TRUTH / ACTION (день 11)
@@ -3552,6 +3631,397 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMod
   document.getElementById('day24ModalClose').addEventListener('click', () => closeModal('day24Modal'));
   document.getElementById('day24Modal').addEventListener('click', (e) => { if (e.target.id === 'day24Modal') closeModal('day24Modal'); });
 
+   /* ===================================================================
+     ДЕНЬ 25 — ДВЕ ПОЛОВИНКИ ТОСТА
+     =================================================================== */
+  const TOAST_BEGINNINGS = [
+    'Пусть в новом году исполнятся все твои желания.',
+    'Желаю тебе, чтобы каждый день был наполнен теплом.',
+    'Хочу пожелать тебе много радости и смеха.',
+    'От всей души желаю тебе счастья и любви.',
+    'Пусть у тебя будет больше поводов для улыбок.',
+    'Мечтаю, чтобы сбылись твои самые смелые мечты.',
+    'Желаю тебе, чтобы близкие всегда были рядом.',
+    'Пусть в новом году твои крутки будут золотыми.',
+    'Хочу пожелать тебе много сил и вдохновения.',
+    'Пусть каждый день нового года приносит что-то хорошее.'
+  ];
+
+  const TOAST_ENDINGS = [
+    'И пусть всё обязательно получится!',
+    'А удача всегда будет рядом.',
+    'Ведь ты этого заслуживаешь!',
+    'И тогда всё получится!',
+    'А счастье не заставит себя ждать.',
+    'Ведь мечты должны сбываться!',
+    'А удача не отвернётся от тебя.',
+    'Ведь ты — лучше всех!',
+    'И тогда новый год станет лучшим!',
+    'И пусть всё задуманное сбудется!'
+  ];
+
+  const TOAST_BACKGROUNDS = [
+    { file: 'toast_1.jpg', zone: { x: 54.8, y: 38.1, w: 28.5, h: 24.4 } },
+    { file: 'toast_2.jpg', zone: { x: 11.9, y: 49.7, w: 39.3, h: 30.9 } },
+    { file: 'toast_3.jpg', zone: { x: 11.9, y: 34.3, w: 41.8, h: 35.6 } }
+  ];
+
+  const TOAST_MAX_CHARS = 100;
+  const TOAST_MIN_CHARS = 10;
+
+  let day25State = null;
+
+  function getDay25Result() {
+    try {
+      const raw = localStorage.getItem('eleansy_day25_' + userUid);
+      return raw ? JSON.parse(raw) : null;
+    } catch { return null; }
+  }
+  function saveDay25Result(result) {
+    try {
+      localStorage.setItem('eleansy_day25_' + userUid, JSON.stringify(result));
+    } catch {}
+  }
+
+  async function openDay25Modal() {
+    const container = document.getElementById('day25Content');
+    document.getElementById('day25Modal').classList.add('show');
+
+    const existing = getDay25Result();
+    if (existing && existing.playerText && existing.preparedText) {
+      await showDay25Toast(existing);
+      return;
+    }
+
+    container.innerHTML = '<p style="color:#a0d8ff;text-align:center;padding:30px;">⏳ Загружаю...</p>';
+
+    try { await document.fonts.load('20px "Marck Script"'); } catch(e) {}
+
+    const loadedBgs = [];
+    for (const bg of TOAST_BACKGROUNDS) {
+      try {
+        const img = await new Promise((resolve, reject) => {
+          const i = new Image();
+          i.crossOrigin = 'anonymous';
+          i.onload = () => resolve(i);
+          i.onerror = () => reject(new Error('fail'));
+          i.src = bg.file;
+        });
+        loadedBgs.push({ ...bg, img });
+      } catch (e) {
+        console.warn('⚠️ Фон тоста недоступен:', bg.file);
+      }
+    }
+
+    if (!loadedBgs.length) {
+      container.innerHTML = `
+        <p style="color:#ff8080;text-align:center;padding:30px;line-height:1.6;">
+          🖼️ Фоны тостов пока не загружены.<br>
+          <small style="color:#7a9bc0;">Файлы toast_1.jpg … toast_3.jpg должны лежать в корне сайта.</small>
+        </p>
+      `;
+      return;
+    }
+
+    day25State = { loadedBgs };
+    showDay25Editor(container);
+  }
+
+  function showDay25Editor(container) {
+    container.innerHTML = `
+      <p class="day25-intro">Выбери — напишешь ты <b>начало</b> тоста или <b>конец</b>.<br>Система соединит твою половину со случайной половиной другого игрока 💜</p>
+      <div class="day25-choice-btns">
+        <button class="day25-choice-btn beg" data-type="beginning">✍️ Написать НАЧАЛО тоста</button>
+        <button class="day25-choice-btn end" data-type="ending">✍️ Написать КОНЕЦ тоста</button>
+      </div>
+    `;
+
+    container.querySelectorAll('.day25-choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => showDay25Input(container, btn.dataset.type));
+    });
+  }
+
+  function showDay25Input(container, type) {
+    const isBeginning = type === 'beginning';
+    const label = isBeginning ? 'начало' : 'конец';
+    container.innerHTML = `
+      <p class="day25-intro">Напиши ${label} тоста. Система соединит с чужой половиной.</p>
+      <textarea class="ta-textarea" id="day25Text" maxlength="${TOAST_MAX_CHARS}" placeholder="${isBeginning ? 'Например: Пусть в новом году сбудутся все мечты.' : 'Например: И пусть всё обязательно получится!'}"></textarea>
+      <div class="day25-char-counter"><span id="day25Count">0</span>/${TOAST_MAX_CHARS}</div>
+      <button class="ta-send-btn" id="day25SendBtn" disabled>💜 Соединить тост</button>
+      <p class="modal-hint" style="text-align:center;">Одна попытка на игрока — выбирай с умом</p>
+    `;
+
+    const ta = document.getElementById('day25Text');
+    const btn = document.getElementById('day25SendBtn');
+    const count = document.getElementById('day25Count');
+
+    ta.addEventListener('input', () => {
+      count.textContent = ta.value.length;
+      btn.disabled = ta.value.trim().length < TOAST_MIN_CHARS;
+    });
+
+    btn.addEventListener('click', () => {
+      const text = ta.value.trim();
+      if (text.length < TOAST_MIN_CHARS) return;
+      submitDay25(type, text);
+    });
+  }
+
+  async function submitDay25(type, playerText) {
+    const container = document.getElementById('day25Content');
+    container.innerHTML = '<p style="color:#a0d8ff;text-align:center;padding:30px;">⏳ Соединяю твой тост с чужой половиной...</p>';
+
+    const isBeginning = type === 'beginning';
+    const myUrl = isBeginning ? TOAST_BEG_URL : TOAST_END_URL;
+    const otherUrl = isBeginning ? TOAST_END_URL : TOAST_BEG_URL;
+    const templates = isBeginning ? TOAST_ENDINGS : TOAST_BEGINNINGS;
+
+    try {
+      await fetch(myUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ts: Date.now(), uid: userUid, text: playerText }),
+        keepalive: true
+      });
+    } catch (e) { console.warn('Не удалось сохранить половину:', e); }
+
+    let otherPool = [];
+    try {
+      const res = await fetch(otherUrl, { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        if (data) {
+          otherPool = Object.values(data).filter(t => t && t.text && String(t.uid) !== String(userUid));
+        }
+      }
+    } catch (e) { console.warn('Не удалось загрузить пул:', e); }
+
+    let preparedText;
+    if (otherPool.length > 0) {
+      preparedText = otherPool[Math.floor(Math.random() * otherPool.length)].text;
+    } else {
+      preparedText = templates[Math.floor(Math.random() * templates.length)];
+    }
+
+    const bgIndex = Math.floor(Math.random() * day25State.loadedBgs.length);
+
+    const result = {
+      type,
+      playerText,
+      preparedText,
+      bgIndex,
+      ts: Date.now()
+    };
+    saveDay25Result(result);
+    logEvent('day25_toast', { day: 25, type });
+
+    await showDay25Toast(result);
+  }
+
+  function wrapToastWords(ctx, words, maxWidth) {
+    const lines = [];
+    let currentLine = [];
+    let currentWidth = 0;
+    const spaceW = ctx.measureText(' ').width;
+
+    for (const word of words) {
+      const wordW = ctx.measureText(word.text).width;
+      const needed = currentLine.length > 0 ? currentWidth + spaceW + wordW : wordW;
+      if (needed > maxWidth && currentLine.length > 0) {
+        lines.push(currentLine);
+        currentLine = [word];
+        currentWidth = wordW;
+      } else {
+        currentLine.push(word);
+        currentWidth = needed;
+      }
+    }
+    if (currentLine.length > 0) lines.push(currentLine);
+    return lines;
+  }
+
+  function renderToastCanvas(bgImg, zone, preparedText, playerText, playerFirst) {
+    let cw = bgImg.naturalWidth || bgImg.width;
+    let ch = bgImg.naturalHeight || bgImg.height;
+    const MAX = 1400;
+    if (cw > MAX || ch > MAX) {
+      const ratio = Math.min(MAX / cw, MAX / ch);
+      cw = Math.round(cw * ratio);
+      ch = Math.round(ch * ratio);
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = cw;
+    canvas.height = ch;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(bgImg, 0, 0, cw, ch);
+
+    const zX = cw * zone.x / 100;
+    const zY = ch * zone.y / 100;
+    const zW = cw * zone.w / 100;
+    const zH = ch * zone.h / 100;
+    const cx = zX + zW / 2;
+    const cy = zY + zH / 2;
+
+    const prepWords = preparedText.split(/\s+/).filter(Boolean).map(w => ({ text: w, owner: 'prepared' }));
+    const playWords = playerText.split(/\s+/).filter(Boolean).map(w => ({ text: w, owner: 'player' }));
+    const allWords = playerFirst ? [...playWords, ...prepWords] : [...prepWords, ...playWords];
+
+    const setFont = (size) => {
+      ctx.font = `${size}px "Marck Script", "Caveat", cursive`;
+    };
+
+    let fontSize = Math.min(zH * 0.28, zW * 0.12);
+    fontSize = Math.max(fontSize, 14);
+    let lines;
+    let lineHeight;
+
+    while (fontSize >= 10) {
+      setFont(fontSize);
+      lines = wrapToastWords(ctx, allWords, zW);
+      lineHeight = fontSize * 1.2;
+      if (lines.length * lineHeight <= zH) break;
+      fontSize -= 1;
+    }
+
+    setFont(fontSize);
+    lines = wrapToastWords(ctx, allWords, zW);
+    lineHeight = fontSize * 1.2;
+
+    const PLAYER_COLOR = '#a0421a';
+    const PREPARED_COLOR = '#1a2a4a';
+    const spaceW = ctx.measureText(' ').width;
+
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    ctx.shadowColor = 'rgba(255,255,255,0.6)';
+    ctx.shadowBlur = Math.max(2, fontSize * 0.12);
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 1;
+
+    const totalHeight = lines.length * lineHeight;
+    const startY = cy - totalHeight / 2 + lineHeight / 2;
+
+    lines.forEach((line, lineIdx) => {
+      let totalW = 0;
+      line.forEach((word, i) => {
+        totalW += ctx.measureText(word.text).width;
+        if (i < line.length - 1) totalW += spaceW;
+      });
+
+      let x = cx - totalW / 2;
+      const y = startY + lineIdx * lineHeight;
+
+      line.forEach((word) => {
+        ctx.fillStyle = word.owner === 'player' ? PLAYER_COLOR : PREPARED_COLOR;
+        ctx.fillText(word.text, x, y);
+        x += ctx.measureText(word.text).width + spaceW;
+      });
+    });
+
+    return canvas;
+  }
+
+  async function showDay25Toast(result) {
+    const container = document.getElementById('day25Content');
+    container.innerHTML = '<p style="color:#a0d8ff;text-align:center;padding:30px;">⏳ Отрисовываю тост...</p>';
+
+    try { await document.fonts.load('20px "Marck Script"'); } catch(e) {}
+
+    if (!day25State || !day25State.loadedBgs || !day25State.loadedBgs.length) {
+      // Перезагружаем фоны, если state потерян (например, при reopen)
+      const loadedBgs = [];
+      for (const bg of TOAST_BACKGROUNDS) {
+        try {
+          const img = await new Promise((resolve, reject) => {
+            const i = new Image();
+            i.crossOrigin = 'anonymous';
+            i.onload = () => resolve(i);
+            i.onerror = () => reject(new Error('fail'));
+            i.src = bg.file;
+          });
+          loadedBgs.push({ ...bg, img });
+        } catch (e) {}
+      }
+      if (!loadedBgs.length) {
+        container.innerHTML = '<p style="color:#ff8080;text-align:center;padding:30px;">⚠️ Фоны тостов не загружены.</p>';
+        return;
+      }
+      day25State = { loadedBgs };
+    }
+
+    const bgIndex = (typeof result.bgIndex === 'number' && result.bgIndex < day25State.loadedBgs.length) ? result.bgIndex : 0;
+    const bgInfo = day25State.loadedBgs[bgIndex];
+
+    const playerFirst = result.type === 'beginning';
+    const canvas = renderToastCanvas(bgInfo.img, bgInfo.zone, result.preparedText, result.playerText, playerFirst);
+
+    container.innerHTML = '';
+
+    const preview = document.createElement('div');
+    preview.className = 'day25-preview';
+    preview.appendChild(canvas);
+    container.appendChild(preview);
+
+    const legend = document.createElement('p');
+    legend.className = 'day25-legend';
+    legend.innerHTML = `<span class="you">💜 Твой текст</span> &nbsp;·&nbsp; <span class="partner">🥂 От партнёра</span>`;
+    container.appendChild(legend);
+
+    const actions = document.createElement('div');
+    actions.className = 'day25-actions';
+    actions.innerHTML = `
+      <button class="recipe-pdf-btn" id="day25Download">
+        <svg viewBox="0 0 24 24"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 4h14v-2H5v2z"/></svg>
+        📥 Скачать тост
+      </button>
+      <button class="day24-secondary-btn" id="day25Share">📤 Поделиться</button>
+      <button class="day24-secondary-btn" id="day25AnotherBg">🎲 Другой фон</button>
+    `;
+    container.appendChild(actions);
+
+    document.getElementById('day25Download').addEventListener('click', () => {
+      downloadCanvasAs(canvas, 'eleansy_toast_' + Date.now() + '.png');
+      logEvent('day25_download', { day: 25 });
+    });
+
+    document.getElementById('day25Share').addEventListener('click', async () => {
+      logEvent('day25_share', { day: 25 });
+      await shareCanvasAs(canvas, 'eleansy_toast.png');
+    });
+
+    if (day25State.loadedBgs.length < 2) {
+      document.getElementById('day25AnotherBg').style.display = 'none';
+    } else {
+      document.getElementById('day25AnotherBg').addEventListener('click', async () => {
+        let newIdx;
+        do {
+          newIdx = Math.floor(Math.random() * day25State.loadedBgs.length);
+        } while (newIdx === bgIndex);
+        result.bgIndex = newIdx;
+        saveDay25Result(result);
+        await showDay25Toast(result);
+      });
+    }
+
+    const channelBtn = document.createElement('a');
+    channelBtn.href = CHANNEL_URL;
+    channelBtn.target = '_blank';
+    channelBtn.rel = 'noopener';
+    channelBtn.className = 'ta-channel-btn';
+    channelBtn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg> 📤 Ищи пару в чате канала`;
+    container.appendChild(channelBtn);
+
+    const tomorrow = document.createElement('p');
+    tomorrow.className = 'test-tomorrow';
+    tomorrow.textContent = 'Возвращайся завтра — откроется новое окошко 🎁';
+    container.appendChild(tomorrow);
+  }
+
+  document.getElementById('day25ModalClose').addEventListener('click', () => closeModal('day25Modal'));
+  document.getElementById('day25Modal').addEventListener('click', (e) => { if (e.target.id === 'day25Modal') closeModal('day25Modal'); });
+
  
   /* ===================================================================
      ПЕРСОНАЖИ
@@ -3676,6 +4146,12 @@ function renderAdmin() {
     </div>
 
     <div class="admin-section">
+      <h2>🥂 Тосты (день 25)</h2>
+      <button class="admin-refresh-btn" onclick="window.__refreshToasts()">🔄 Обновить тосты</button>
+      <div id="toastsList"><p style="color:#7a9bc0;">Загрузка...</p></div>
+    </div>
+
+    <div class="admin-section">
       <h2>🌐 Все пользователи из Firebase</h2>
       <button class="admin-refresh-btn" onclick="window.__refreshAdmin()">🔄 Обновить данные</button>
       <button class="admin-danger-btn" onclick="window.__cleanupFirebase()">🧹 Очистить старые записи</button>
@@ -3718,12 +4194,14 @@ function renderAdmin() {
   window.__drawTicket = (d, f) => drawTicketForDay(d, f);
   window.__copyTicketPost = (d) => copyTicketPost(d);
   window.__refreshIdeas = loadIdeas;
+  window.__refreshToasts = loadToasts;
 
   loadAnswers();
   loadTestResults();
   loadTicketForDay(13);
   loadTicketForDay(20);
   loadIdeas();
+  loadToasts();
   loadFirebaseUsers();
 }
 
@@ -3903,6 +4381,60 @@ async function loadIdeas() {
 
   container.innerHTML = summary + cards;
 }
+
+ async function loadToasts() {
+  const container = document.getElementById('toastsList');
+  if (!container) return;
+  container.innerHTML = '<p style="color:#7a9bc0;">Загрузка тостов...</p>';
+
+  async function fetchPool(url) {
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) return [];
+      const data = await res.json();
+      if (!data) return [];
+      return Object.values(data).filter(t => t && t.text);
+    } catch { return []; }
+  }
+
+  const [beginnings, endings] = await Promise.all([
+    fetchPool(TOAST_BEG_URL),
+    fetchPool(TOAST_END_URL)
+  ]);
+
+  const total = beginnings.length + endings.length;
+  if (!total) {
+    container.innerHTML = '<p style="color:#7a9bc0;">Пока никто не написал тост.</p>';
+    return;
+  }
+
+  const renderList = (items, title, color) => {
+    if (!items.length) return `<p style="color:#7a9bc0;font-size:0.88rem;">${title}: пусто</p>`;
+    const sorted = items.slice().sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    const lis = sorted.map(t => {
+      const ts = t.ts ? new Date(t.ts).toLocaleString('ru-RU') : '—';
+      return `<div class="ans-a" style="border-left: 3px solid ${color}; padding: 6px 10px; margin-bottom: 6px; background: rgba(10,26,47,0.5); border-radius: 4px;">
+        <div style="font-size: 0.75rem; color: #7a9bc0; margin-bottom: 4px;">UID: ${escapeHtml(String(t.uid || '?'))} · ${escapeHtml(ts)}</div>
+        ${escapeHtml(t.text)}
+      </div>`;
+    }).join('');
+    return `<p style="color:${color};font-weight:700;margin:14px 0 8px;">${title} (${items.length}):</p>${lis}`;
+  };
+
+  const summary = `
+    <p style="color:#c0e4ff;margin-bottom:14px;line-height:1.7;">
+      🥂 Всего половин: <b style="color:#ffd700;">${total}</b> &nbsp;·&nbsp;
+      Начал: <b style="color:#4a90d9;">${beginnings.length}</b> &nbsp;·&nbsp;
+      Концов: <b style="color:#ffd700;">${endings.length}</b>
+    </p>
+    <p style="color:#7a9bc0;font-size:0.82rem;margin-bottom:14px;line-height:1.5;">
+      ⚠️ Если увидишь неуместные тосты — удали через Firebase Console → Realtime Database → toast_beginnings / toast_endings.
+    </p>
+  `;
+
+  container.innerHTML = summary + renderList(beginnings, '✍️ Начала', '#4a90d9') + renderList(endings, '✍️ Концы', '#ffd700');
+}
+
  
 /* =====================================================================
    БИЛЕТ №1 (день 13) — РОЗЫГРЫШ
