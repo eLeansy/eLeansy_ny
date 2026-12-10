@@ -1096,6 +1096,91 @@
     text-align: left;
   }
   .day27-wish-preview .cat { color: #ffd700; font-weight: 700; display: block; margin-bottom: 4px; font-size: 0.85rem; }
+
+ 
+  /* ===== DAY 28 MODAL ===== */
+  .day28-modal-content { max-width: 540px; padding-top: 0; }
+  .day28-top-pad { padding-top: 30px; }
+  .day28-intro { color: #c0e4ff; font-size: 0.92rem; line-height: 1.55; margin-bottom: 14px; text-align: center; }
+  .day28-choice-btns { display: flex; gap: 10px; margin: 14px 0; }
+  .day28-choice-btn {
+    flex: 1;
+    padding: 14px 10px;
+    border-radius: 12px;
+    border: 2px solid rgba(150,200,255,0.3);
+    background: rgba(10,26,47,0.7);
+    color: #c0e4ff;
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .day28-choice-btn:hover { background: rgba(74,144,217,0.3); border-color: #6ab0ff; }
+  .day28-choice-btn.active {
+    background: linear-gradient(135deg, #4a90d9, #2a5a8f);
+    border-color: #6ab0ff;
+    color: #fff;
+    box-shadow: 0 0 15px rgba(100,200,255,0.4);
+  }
+  .day28-choice-emoji { font-size: 1.5rem; display: block; margin-bottom: 4px; }
+  .day28-char-counter { text-align: right; color: #7a9bc0; font-size: 0.78rem; margin-top: -8px; margin-bottom: 12px; }
+  .day28-preview {
+    margin: 16px 0;
+    text-align: center;
+    background: rgba(10,26,47,0.5);
+    border: 1px solid rgba(150,200,255,0.2);
+    border-radius: 12px;
+    padding: 10px;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .day28-preview canvas {
+    display: block;
+    max-width: 100%;
+    max-height: 55vh;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+  }
+  .day28-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .day28-secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 13px;
+    border-radius: 30px;
+    background: rgba(74,144,217,0.25);
+    border: 1px solid rgba(150,200,255,0.4);
+    color: #c0e4ff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: inherit;
+  }
+  .day28-secondary-btn:hover {
+    background: rgba(74,144,217,0.45);
+    border-color: #6ab0ff;
+    transform: scale(1.02);
+  }
+  .day28-success {
+    background: rgba(77,255,136,0.12);
+    border: 1px solid rgba(77,255,136,0.5);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 14px 0;
+    color: #4dff88;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: center;
+  }
  
   @media (max-width: 768px) {
     .day20-table { padding: 8px; gap: 5px; }
@@ -1487,6 +1572,18 @@
       </div>
     </div>
   </div>
+
+  <div class="modal" id="day28Modal">
+    <div class="modal-content day28-modal-content">
+      <img src="advent_day28.jpg" alt="" class="ta-atmosphere" onerror="this.style.display='none'">
+      <button class="modal-close" id="day28ModalClose" style="top: 6px; right: 12px;">×</button>
+      <div class="day28-top-pad">
+        <div class="modal-day">28 ДЕКАБРЯ</div>
+        <h2 class="modal-title">ПИСЬМО СЕБЕ В 2027</h2>
+        <div id="day28Content"></div>
+      </div>
+    </div>
+  </div>
  
 <script>
 /* =====================================================================
@@ -1508,6 +1605,7 @@ const IDEAS_URL      = FB_BASE + '/ideas.json';
 const TOAST_BEG_URL  = FB_BASE + '/toast_beginnings.json';
 const TOAST_END_URL  = FB_BASE + '/toast_endings.json';
 const SANTA_WISHES_URL = FB_BASE + '/santa_wishes.json';
+const LETTERS_URL    = FB_BASE + '/letters_2027.json';
 
 /* =====================================================================
    TELEGRAM MINI APP
@@ -1816,6 +1914,7 @@ function initAdvent() {
     localStorage.removeItem('eleansy_day25_' + userUid);
     localStorage.removeItem('eleansy_day26_' + userUid);
     localStorage.removeItem('eleansy_day27_' + userUid);
+    localStorage.removeItem('eleansy_day28_' + userUid);
     location.reload();
   };
 
@@ -1933,6 +2032,7 @@ function initAdvent() {
     if (day.dayNum === 25) { openDay25Modal(); return; }
     if (day.dayNum === 26) { openDay26Modal(); return; }
     if (day.dayNum === 27) { openDay27Modal(); return; }
+    if (day.dayNum === 28) { openDay28Modal(); return; }
 
     openModal(index);
   }
@@ -1952,7 +2052,7 @@ function initAdvent() {
   document.getElementById('shareModalClose').addEventListener('click', () => closeModal('shareModal'));
   document.getElementById('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal('modal'); });
   document.getElementById('shareModal').addEventListener('click', (e) => { if (e.target.id === 'shareModal') closeModal('shareModal'); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); closeModal('memeModal'); closeModal('wallpaperModal'); closeModal('matryoshkaModal'); closeModal('paimonComplimentModal'); closeModal('giftAdviceModal'); closeModal('day20Modal'); closeModal('day21Modal'); closeModal('day22Modal'); closeModal('day23Modal'); closeModal('day24Modal'); closeModal('day25Modal'); closeModal('day26Modal'); closeModal('day27Modal'); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal('modal'); closeModal('shareModal'); closeModal('taModal'); closeModal('testModal'); closeModal('day13Modal'); closeModal('recipeModal'); closeModal('memeModal'); closeModal('wallpaperModal'); closeModal('matryoshkaModal'); closeModal('paimonComplimentModal'); closeModal('giftAdviceModal'); closeModal('day20Modal'); closeModal('day21Modal'); closeModal('day22Modal'); closeModal('day23Modal'); closeModal('day24Modal'); closeModal('day25Modal'); closeModal('day26Modal'); closeModal('day27Modal'); closeModal('day28Modal'); } });
 
   /* ===================================================================
      TRUTH / ACTION (день 11)
@@ -4429,6 +4529,356 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMod
   document.getElementById('day27ModalClose').addEventListener('click', () => closeModal('day27Modal'));
   document.getElementById('day27Modal').addEventListener('click', (e) => { if (e.target.id === 'day27Modal') closeModal('day27Modal'); });
 
+  /* ===================================================================
+     ДЕНЬ 28 — ПИСЬМО СЕБЕ В 2027
+     =================================================================== */
+  const DAY28_LETTERS = [
+    { id: 'short', file: 'letter_short.jpg', zone: { x: 19.6, y: 25.1, w: 60.6, h: 48.6 }, justify: false },
+    { id: 'long',  file: 'letter_long.jpg',  zone: { x: 14.8, y: 13.7, w: 69.1, h: 76.4 }, justify: true }
+  ];
+  const DAY28_MIN_CHARS = 10;
+  const DAY28_MAX_CHARS = 1000;
+
+  let day28State = null;
+
+  function getDay28Result() {
+    try {
+      const raw = localStorage.getItem('eleansy_day28_' + userUid);
+      return raw ? JSON.parse(raw) : null;
+    } catch { return null; }
+  }
+  function saveDay28Result(result) {
+    try {
+      localStorage.setItem('eleansy_day28_' + userUid, JSON.stringify(result));
+    } catch {}
+  }
+
+  function wrapLetterWords(ctx, text, maxWidth) {
+    const paragraphs = String(text).split(/\n/);
+    const allLines = [];
+    for (const para of paragraphs) {
+      const words = para.split(/\s+/).filter(Boolean);
+      if (!words.length) { allLines.push([]); continue; }
+      let currentLine = [];
+      let currentWidth = 0;
+      const spaceW = ctx.measureText(' ').width;
+      for (const word of words) {
+        const wordW = ctx.measureText(word).width;
+        const needed = currentLine.length > 0 ? currentWidth + spaceW + wordW : wordW;
+        if (needed > maxWidth && currentLine.length > 0) {
+          allLines.push(currentLine);
+          currentLine = [word];
+          currentWidth = wordW;
+        } else {
+          currentLine.push(word);
+          currentWidth = needed;
+        }
+      }
+      if (currentLine.length > 0) allLines.push(currentLine);
+    }
+    return allLines;
+  }
+
+  function drawJustifiedLine(ctx, words, x, y, maxWidth, isLast) {
+    if (words.length === 0) return;
+    if (isLast || words.length === 1) {
+      const totalW = words.reduce((s, w) => s + ctx.measureText(w).width, 0) +
+        (words.length - 1) * ctx.measureText(' ').width;
+      ctx.fillText(words.join(' '), x + (maxWidth - totalW) / 2, y);
+      return;
+    }
+    const wordsW = words.reduce((s, w) => s + ctx.measureText(w).width, 0);
+    const totalSpaces = words.length - 1;
+    const spaceW = (maxWidth - wordsW) / totalSpaces;
+    let cx = x;
+    for (let i = 0; i < words.length; i++) {
+      ctx.fillText(words[i], cx, y);
+      cx += ctx.measureText(words[i]).width;
+      if (i < words.length - 1) cx += spaceW;
+    }
+  }
+
+  function renderLetterCanvas(bgImg, zone, text, justify) {
+    let cw = bgImg.naturalWidth || bgImg.width;
+    let ch = bgImg.naturalHeight || bgImg.height;
+    const MAX = 1400;
+    if (cw > MAX || ch > MAX) {
+      const ratio = Math.min(MAX / cw, MAX / ch);
+      cw = Math.round(cw * ratio);
+      ch = Math.round(ch * ratio);
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = cw;
+    canvas.height = ch;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(bgImg, 0, 0, cw, ch);
+
+    const zX = cw * zone.x / 100;
+    const zY = ch * zone.y / 100;
+    const zW = cw * zone.w / 100;
+    const zH = ch * zone.h / 100;
+
+    const setFont = (size) => {
+      ctx.font = `${size}px "Marck Script", "Caveat", cursive`;
+    };
+
+    let fontSize = justify ? Math.min(zW * 0.06, zH * 0.05) : Math.min(zW * 0.1, zH * 0.13);
+    fontSize = Math.max(fontSize, 12);
+    const lineSpacing = justify ? 1.35 : 1.25;
+    let lines;
+    let lineHeight;
+
+    let iterations = 0;
+    while (fontSize >= 7 && iterations < 60) {
+      iterations++;
+      setFont(fontSize);
+      lines = wrapLetterWords(ctx, text, zW);
+      lineHeight = fontSize * lineSpacing;
+      const totalH = lines.length * lineHeight;
+      if (totalH <= zH) break;
+      fontSize -= 1;
+    }
+
+    setFont(fontSize);
+    lines = wrapLetterWords(ctx, text, zW);
+    lineHeight = fontSize * lineSpacing;
+
+    ctx.fillStyle = '#1a2a4a';
+    ctx.shadowColor = 'rgba(255,255,255,0.4)';
+    ctx.shadowBlur = Math.max(1, fontSize * 0.08);
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 1;
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+
+    const totalH = lines.length * lineHeight;
+    const startY = zY + (zH - totalH) / 2 + lineHeight / 2;
+
+    for (let i = 0; i < lines.length; i++) {
+      const y = startY + i * lineHeight;
+      if (justify) {
+        const isLastInParagraph = (i === lines.length - 1) || (lines[i + 1] && lines[i + 1].length === 0);
+        if (lines[i].length === 0) continue;
+        drawJustifiedLine(ctx, lines[i], zX, y, zW, isLastInParagraph);
+      } else {
+        if (lines[i].length === 0) continue;
+        const lineW = lines[i].reduce((s, w) => s + ctx.measureText(w).width, 0) +
+          (lines[i].length - 1) * ctx.measureText(' ').width;
+        ctx.fillText(lines[i].join(' '), zX + (zW - lineW) / 2, y);
+      }
+    }
+
+    return canvas;
+  }
+
+  async function openDay28Modal() {
+    const container = document.getElementById('day28Content');
+    const existing = getDay28Result();
+    document.getElementById('day28Modal').classList.add('show');
+
+    if (existing && existing.text && existing.type) {
+      await showDay28Result(existing);
+      return;
+    }
+
+    container.innerHTML = '<p style="color:#a0d8ff;text-align:center;padding:30px;">⏳ Загружаю письмо...</p>';
+
+    try { await document.fonts.load('20px "Marck Script"'); } catch(e) {}
+
+    const loaded = [];
+    for (const letter of DAY28_LETTERS) {
+      try {
+        const img = await new Promise((resolve, reject) => {
+          const i = new Image();
+          i.crossOrigin = 'anonymous';
+          i.onload = () => resolve(i);
+          i.onerror = () => reject(new Error('fail'));
+          i.src = letter.file;
+        });
+        loaded.push({ ...letter, img });
+      } catch (e) {
+        console.warn('⚠️ Письмо недоступно:', letter.file);
+      }
+    }
+
+    if (!loaded.length) {
+      container.innerHTML = `
+        <p style="color:#ff8080;text-align:center;padding:30px;line-height:1.6;">
+          🖼️ Фоны писем пока не загружены.<br>
+          <small style="color:#7a9bc0;">Файлы letter_short.jpg и letter_long.jpg должны лежать в корне сайта.</small>
+        </p>
+      `;
+      return;
+    }
+
+    day28State = { loaded };
+    showDay28Editor(container);
+  }
+
+  function showDay28Editor(container) {
+    const state = { selectedType: null };
+
+    container.innerHTML = `
+      <p class="day28-intro">Напиши письмо себе в 2027 год.<br>Цели, желания, добрые слова — всё, что захочешь. Оно сохранится до следующего года 💜</p>
+
+      <p style="color:#a0d8ff;font-size:0.85rem;text-align:left;margin-bottom:8px;font-weight:600;">1. Выбери формат:</p>
+      <div class="day28-choice-btns" id="day28Choices"></div>
+
+      <p style="color:#a0d8ff;font-size:0.85rem;text-align:left;margin:14px 0 8px;font-weight:600;">2. Напиши письмо:</p>
+      <textarea class="ta-textarea" id="day28Text" maxlength="${DAY28_MAX_CHARS}" placeholder="Дорогой я в 2027 году..." style="min-height:140px;"></textarea>
+      <div class="day28-char-counter"><span id="day28Count">0</span>/${DAY28_MAX_CHARS}</div>
+      <button class="ta-send-btn" id="day28SendBtn" disabled>💌 Запечатать письмо</button>
+      <p class="modal-hint" style="text-align:center;">Одна попытка на игрока. Письмо увидят только ты и eLeansy.</p>
+    `;
+
+    const choicesBox = document.getElementById('day28Choices');
+    day28State.loaded.forEach(letter => {
+      const btn = document.createElement('button');
+      btn.className = 'day28-choice-btn';
+      btn.dataset.type = letter.id;
+      btn.innerHTML = `<span class="day28-choice-emoji">${letter.id === 'short' ? '✉️' : '📜'}</span>${letter.id === 'short' ? 'Короткое' : 'Длинное'}`;
+      btn.addEventListener('click', () => {
+        choicesBox.querySelectorAll('.day28-choice-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.selectedType = letter.id;
+        updateSendBtn();
+      });
+      choicesBox.appendChild(btn);
+    });
+
+    const ta = document.getElementById('day28Text');
+    const sendBtn = document.getElementById('day28SendBtn');
+    const count = document.getElementById('day28Count');
+
+    function updateSendBtn() {
+      const okText = ta.value.trim().length >= DAY28_MIN_CHARS;
+      const okType = !!state.selectedType;
+      sendBtn.disabled = !(okText && okType);
+    }
+
+    ta.addEventListener('input', () => {
+      count.textContent = ta.value.length;
+      updateSendBtn();
+    });
+
+    sendBtn.addEventListener('click', async () => {
+      const text = ta.value.trim();
+      if (text.length < DAY28_MIN_CHARS || !state.selectedType) return;
+      sendBtn.disabled = true;
+      sendBtn.textContent = '⏳ Запечатываю...';
+      await submitDay28(state.selectedType, text);
+    });
+  }
+
+  async function submitDay28(type, text) {
+    const container = document.getElementById('day28Content');
+
+    const payload = {
+      ts: Date.now(),
+      uid: userUid,
+      username: userUsername,
+      name: userName,
+      type,
+      text
+    };
+
+    try {
+      await fetch(LETTERS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        keepalive: true
+      });
+    } catch (e) { console.warn('Не удалось сохранить письмо:', e); }
+
+    const result = { type, text, ts: Date.now() };
+    saveDay28Result(result);
+    logEvent('day28_letter', { day: 28, type });
+
+    await showDay28Result(result);
+  }
+
+  async function showDay28Result(result) {
+    const container = document.getElementById('day28Content');
+    container.innerHTML = '<p style="color:#a0d8ff;text-align:center;padding:30px;">⏳ Отрисовываю письмо...</p>';
+
+    try { await document.fonts.load('20px "Marck Script"'); } catch(e) {}
+
+    if (!day28State || !day28State.loaded || !day28State.loaded.length) {
+      const loaded = [];
+      for (const letter of DAY28_LETTERS) {
+        try {
+          const img = await new Promise((resolve, reject) => {
+            const i = new Image();
+            i.crossOrigin = 'anonymous';
+            i.onload = () => resolve(i);
+            i.onerror = () => reject(new Error('fail'));
+            i.src = letter.file;
+          });
+          loaded.push({ ...letter, img });
+        } catch (e) {}
+      }
+      if (!loaded.length) {
+        container.innerHTML = '<p style="color:#ff8080;text-align:center;padding:30px;">⚠️ Фоны писем не загружены.</p>';
+        return;
+      }
+      day28State = { loaded };
+    }
+
+    const letterInfo = day28State.loaded.find(l => l.id === result.type) || day28State.loaded[0];
+    const canvas = renderLetterCanvas(letterInfo.img, letterInfo.zone, result.text, letterInfo.justify);
+
+    container.innerHTML = '';
+
+    const success = document.createElement('div');
+    success.className = 'day28-success';
+    success.innerHTML = `✅ Письмо сохранено!<br><small style="color:#a0d8ff;font-size:0.85rem;">eLeansy отправит его тебе в 2027 году (если ты всё ещё будешь с нами 💜)</small>`;
+    container.appendChild(success);
+
+    const preview = document.createElement('div');
+    preview.className = 'day28-preview';
+    preview.appendChild(canvas);
+    container.appendChild(preview);
+
+    const actions = document.createElement('div');
+    actions.className = 'day28-actions';
+    actions.innerHTML = `
+      <button class="recipe-pdf-btn" id="day28Download">
+        <svg viewBox="0 0 24 24"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 4h14v-2H5v2z"/></svg>
+        📥 Скачать письмо
+      </button>
+      <button class="day28-secondary-btn" id="day28Share">📤 Поделиться</button>
+    `;
+    container.appendChild(actions);
+
+    document.getElementById('day28Download').addEventListener('click', () => {
+      downloadCanvasAs(canvas, 'eleansy_letter_2027_' + Date.now() + '.png');
+      logEvent('day28_download', { day: 28 });
+    });
+
+    document.getElementById('day28Share').addEventListener('click', async () => {
+      logEvent('day28_share', { day: 28 });
+      await shareCanvasAs(canvas, 'eleansy_letter_2027.png');
+    });
+
+    const channelBtn = document.createElement('a');
+    channelBtn.href = CHANNEL_URL;
+    channelBtn.target = '_blank';
+    channelBtn.rel = 'noopener';
+    channelBtn.className = 'ta-channel-btn';
+    channelBtn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg> 📤 Открыть чат канала`;
+    container.appendChild(channelBtn);
+
+    const tomorrow = document.createElement('p');
+    tomorrow.className = 'test-tomorrow';
+    tomorrow.textContent = 'Возвращайся завтра — откроется новое окошко 🎁';
+    container.appendChild(tomorrow);
+  }
+
+  document.getElementById('day28ModalClose').addEventListener('click', () => closeModal('day28Modal'));
+  document.getElementById('day28Modal').addEventListener('click', (e) => { if (e.target.id === 'day28Modal') closeModal('day28Modal'); });
+
  
   /* ===================================================================
      ПЕРСОНАЖИ
@@ -4564,6 +5014,13 @@ function renderAdmin() {
       <button class="admin-refresh-btn" onclick="window.__copySantaPost()">📋 Скопировать пост для канала</button>
       <div id="santaList"><p style="color:#7a9bc0;">Загрузка...</p></div>
     </div>
+    
+    <div class="admin-section">
+      <h2>💌 Письма в 2027 (день 28)</h2>
+      <button class="admin-refresh-btn" onclick="window.__refreshLetters()">🔄 Обновить письма</button>
+      <button class="admin-refresh-btn" onclick="window.__copyLettersAll()">📋 Скопировать все письма</button>
+      <div id="lettersList"><p style="color:#7a9bc0;">Загрузка...</p></div>
+    </div>
 
     <div class="admin-section">
       <h2>🌐 Все пользователи из Firebase</h2>
@@ -4612,6 +5069,8 @@ function renderAdmin() {
   window.__refreshSanta = loadSantaWishes;
   window.__copySantaPost = copySantaPost;
   window.__deleteSantaWish = deleteSantaWish;
+  window.__refreshLetters = loadLetters;
+  window.__copyLettersAll = copyLettersAll;
 
   loadAnswers();
   loadTestResults();
@@ -4620,6 +5079,7 @@ function renderAdmin() {
   loadIdeas();
   loadToasts();
   loadSantaWishes();
+  loadLetters();
   loadFirebaseUsers();
 }
 
@@ -4981,6 +5441,69 @@ function fallbackCopySanta(text) {
   document.body.removeChild(ta);
 }
 
+
+let lettersCache = [];
+
+async function loadLetters() {
+  const container = document.getElementById('lettersList');
+  if (!container) return;
+  container.innerHTML = '<p style="color:#7a9bc0;">Загрузка писем...</p>';
+
+  let raw = [];
+  try {
+    const res = await fetch(LETTERS_URL, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (data) {
+      for (const [key, val] of Object.entries(data)) {
+        if (val && typeof val === 'object') raw.push({ _key: key, ...val });
+      }
+    }
+  } catch (e) {
+    container.innerHTML = `<p style="color:#ff8080;">⚠️ Не удалось загрузить письма: ${escapeHtml(e.message || e)}</p>`;
+    return;
+  }
+
+  lettersCache = raw;
+  raw.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+
+  if (!raw.length) {
+    container.innerHTML = '<p style="color:#7a9bc0;">Пока никто не написал письмо.</p>';
+    return;
+  }
+
+  const summary = `
+    <p style="color:#c0e4ff;margin-bottom:14px;line-height:1.7;">
+      💌 Всего писем: <b style="color:#ffd700;">${raw.length}</b>
+    </p>
+  `;
+
+  const cards = raw.map(w => {
+    const who = w.username ? '@' + escapeHtml(w.username) : (w.name ? escapeHtml(w.name) : 'UID ' + escapeHtml(String(w.uid || '?')));
+    const ts = w.ts ? new Date(w.ts).toLocaleString('ru-RU') : '—';
+    const typeLabel = w.type === 'long' ? '📜 Длинное' : '✉️ Короткое';
+    return `<div class="admin-answer">
+      <div class="ans-meta">${typeLabel} · ${who} · <small>${escapeHtml(ts)}</small></div>
+      <div class="ans-a" style="white-space:pre-wrap;">${escapeHtml(w.text || '')}</div>
+    </div>`;
+  }).join('');
+
+  container.innerHTML = summary + cards;
+}
+
+function copyLettersAll() {
+  if (!lettersCache.length) { alert('Пока нет писем.'); return; }
+  const text = lettersCache.map((w, i) => {
+    const who = w.username ? '@' + w.username : (w.name || 'UID ' + (w.uid || '?'));
+    const ts = w.ts ? new Date(w.ts).toLocaleString('ru-RU') : '—';
+    return `${i + 1}. ${who} (${ts})\n${w.text || ''}\n`;
+  }).join('\n---\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => alert('Все письма скопированы!')).catch(() => fallbackCopySanta(text));
+  } else {
+    fallbackCopySanta(text);
+  }
+}
  
 /* =====================================================================
    БИЛЕТ №1 (день 13) — РОЗЫГРЫШ
