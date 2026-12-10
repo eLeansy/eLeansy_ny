@@ -47,7 +47,7 @@
     0% { transform: scale(1) rotate(0deg); opacity: 1; }
     100% { transform: scale(3) rotate(180deg); opacity: 0; } }
 
-  /* ===== ШАПКА — фикс мобилки сохранён ===== */
+  /* ===== ШАПКА ===== */
   .site-header {
     position: relative; z-index: 100;
     flex-shrink: 0; text-align: center; padding: 2.5vh 20px 1vh;
@@ -85,7 +85,7 @@
   @keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.02); } }
   @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
-  /* ===== СЕТКА — как было ===== */
+  /* ===== СЕТКА ===== */
   .windows-grid {
     margin: auto;
     width: min(760px, 72vw, 75vh);
@@ -116,7 +116,7 @@
   .window.missed img { opacity: 0.35; filter: grayscale(0.7) drop-shadow(0 4px 8px rgba(0,0,0,0.35)); }
   .window.missed .num { color: #8a9ab8; -webkit-text-stroke: 1.2px #0a1a2f; opacity: 0.7; }
 
-  /* ===== НИЗ — как было ===== */
+  /* ===== НИЗ ===== */
   .bottom-bar { flex-shrink: 0; align-self: center; margin: 1vh 0 1.5vh;
     display: flex; gap: 14px; align-items: center; z-index: 50;
     padding: 8px 14px; background: rgba(10,26,47,0.55);
@@ -151,7 +151,7 @@
   .thought-bubble::before { bottom: -8px; margin-left: -8px; width: 14px; height: 14px; }
   .thought-bubble::after { bottom: -20px; margin-left: -11px; width: 7px; height: 7px; }
 
-  /* ===== МОДАЛКИ — как было ===== */
+  /* ===== МОДАЛКИ ===== */
   .modal { position: fixed; inset: 0; background: rgba(5,15,30,0.88);
     backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
     z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px; }
@@ -233,8 +233,11 @@
   .admin-note button { background: #d4af37; color: #0a1a2f; border: none;
     padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: 700;
     margin-top: 8px; margin-right: 8px; }
+  .admin-refresh-btn { background: linear-gradient(135deg,#4a90d9,#2a5a8f); color:#fff;
+    border:none; padding:8px 18px; border-radius:20px; cursor:pointer; font-weight:700;
+    font-size:0.88rem; margin-bottom:12px; }
+  .admin-refresh-btn:hover { filter: brightness(1.1); }
 
-  /* Прячем элементы когда не пускаем */
   body.blocked .site-header,
   body.blocked .char-slot,
   body.blocked .windows-grid,
@@ -284,7 +287,7 @@
     <div class="admin-inner" id="adminInner"></div>
   </div>
 
-  <!-- ОСНОВНОЙ КОНТЕНТ (без обёртки! прямые flex-дети body) -->
+  <!-- ОСНОВНОЙ КОНТЕНТ -->
   <header class="site-header">
     <h1>НОВОГОДНИЙ АДВЕНТ <span class="accent">ТЕЙВАТА</span></h1>
     <p class="subtitle">с любовью для моих зрителей от eLeansy</p>
@@ -342,11 +345,11 @@
 /* =====================================================================
    КОНФИГ
    ===================================================================== */
-const TEST_MODE      = true;                        // ⚠️ ПЕРЕД ЗАПУСКОМ 11 ДЕКАБРЯ → false
+const TEST_MODE      = true;
 const START_DATE     = new Date(2025, 11, 11);
 const BOT_USERNAME   = 'eLeansy_ny2026_bot';
-const ADMIN_SECRET   = 'eleansy_admin_2026';        // 👈 поменяй на свой
-const ANALYTICS_URL  = 'https://eleansy-advent-default-rtdb.europe-west1.firebasedatabase.app/events.json';                          // Firebase / Apps Script (см. ниже)
+const ADMIN_SECRET   = 'eleansy_admin_2026';
+const ANALYTICS_URL  = 'https://eleansy-advent-default-rtdb.europe-west1.firebasedatabase.app/events.json';
 
 /* =====================================================================
    TELEGRAM MINI APP
@@ -354,8 +357,7 @@ const ANALYTICS_URL  = 'https://eleansy-advent-default-rtdb.europe-west1.firebas
 const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
 if (tg) {
   try {
-    tg.ready();
-    tg.expand();
+    tg.ready(); tg.expand();
     tg.setHeaderColor && tg.setHeaderColor('#0a1a2f');
     tg.setBackgroundColor && tg.setBackgroundColor('#0a1a2f');
   } catch(e) { console.warn('TG init:', e); }
@@ -363,8 +365,17 @@ if (tg) {
 const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
 
 /* =====================================================================
+   ОЧИСТКА UID — на случай, если PuzzleBot пришлёт <a href> вместо числа
+   ===================================================================== */
+function sanitizeUid(raw) {
+  if (!raw) return null;
+  const textOnly = String(raw).replace(/<[^>]*>/g, '');
+  const digits = textOnly.replace(/\D/g, '');
+  return digits || null;
+}
+
+/* =====================================================================
    ОПРЕДЕЛЕНИЕ ПОЛЬЗОВАТЕЛЯ
-   Приоритет: Telegram Mini App → ?uid= в URL → localStorage
    ===================================================================== */
 const urlParams = new URLSearchParams(window.location.search);
 let userUid = null, userUsername = null, userName = null, userSource = null;
@@ -375,7 +386,7 @@ if (tgUser) {
   userName     = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') || null;
   userSource   = 'telegram';
 } else if (urlParams.get('uid')) {
-  userUid      = urlParams.get('uid');
+  userUid      = sanitizeUid(urlParams.get('uid'));
   userUsername = urlParams.get('username') || null;
   userName     = urlParams.get('name') || null;
   userSource   = 'link';
@@ -395,7 +406,6 @@ if (userUid) {
   if (userName)     localStorage.setItem('eleansy_name', userName);
 }
 
-// Админ?
 const isAdmin = urlParams.get('admin') === ADMIN_SECRET;
 
 /* =====================================================================
@@ -422,7 +432,7 @@ function logEvent(type, data = {}) {
 }
 
 /* =====================================================================
-   РАЗВИЛКА: admin / fallback / основной адвент
+   РАЗВИЛКА
    ===================================================================== */
 if (isAdmin) {
   document.body.classList.add('blocked');
@@ -629,7 +639,6 @@ function initAdvent() {
     bubbleTimer = setTimeout(() => thoughtBubble.classList.remove('show'), 2200);
   }
 
-  // ===== ПОДЕЛИТЬСЯ — как было, но БЕЗ uid в ссылке =====
   const SHARE_URL = window.location.origin + window.location.pathname;
   const shareBtn = document.getElementById('shareBtn');
   const shareModal = document.getElementById('shareModal');
@@ -672,10 +681,10 @@ function renderAdmin() {
 
   document.getElementById('adminInner').innerHTML = `
     <h1>АДМИН-ПАНЕЛЬ</h1>
-    <p class="admin-sub">Показывает данные этого браузера. Для статистики по ВСЕМ пользователям нужно подключить Firebase или Apps Script (см. ниже).</p>
+    <p class="admin-sub">Данные внизу — из Firebase (все пользователи). Секции «Текущий пользователь» и «События» — из этого браузера (localStorage).</p>
 
     <div class="admin-section">
-      <h2>👤 Текущий пользователь</h2>
+      <h2>👤 Текущий пользователь (этот браузер)</h2>
       <ul>
         <li><b>UID:</b> ${userUid || '—'}</li>
         <li><b>Username:</b> ${userUsername ? '@' + userUsername : '—'}</li>
@@ -686,12 +695,18 @@ function renderAdmin() {
     </div>
 
     <div class="admin-section">
-      <h2>🎁 Открытые окошки (${opened.length} из 20)</h2>
+      <h2>🎁 Открытые окошки этого браузера (${opened.length} из 20)</h2>
       <p>${opened.length ? opened.join(', ') : 'Пока ничего не открыто'}</p>
     </div>
 
     <div class="admin-section">
-      <h2>📋 События (${events.length})</h2>
+      <h2>🌐 Все пользователи из Firebase</h2>
+      <button class="admin-refresh-btn" onclick="window.__refreshAdmin()">🔄 Обновить данные</button>
+      <div id="firebaseUsersList"><p style="color:#7a9bc0;">Загрузка...</p></div>
+    </div>
+
+    <div class="admin-section">
+      <h2>📋 События этого браузера (${events.length})</h2>
       <ol>
         ${events.slice().reverse().slice(0, 100).map(e => `
           <li><small>${new Date(e.ts).toLocaleString('ru-RU')}</small>
@@ -701,20 +716,17 @@ function renderAdmin() {
     </div>
 
     <div class="admin-section admin-note">
-      <h2>💾 Экспорт / сброс</h2>
-      <p>Скопируй JSON всех данных этого браузера:</p>
+      <h2>💾 Экспорт / сброс (этот браузер)</h2>
       <button onclick="window.__exportAdmin()">📋 Скопировать JSON</button>
       <button onclick="localStorage.removeItem('eleansy_events_${uid}'); location.reload()">🗑 Очистить события</button>
     </div>
 
     <div class="admin-section admin-note">
-      <h2>🔥 Firebase — сбор статистики со ВСЕХ пользователей</h2>
+      <h2>📌 Как смотреть статистику</h2>
       <ol>
-        <li>Открой <code>console.firebase.google.com</code> → создай проект.</li>
-        <li>Realtime Database → создать → правила «тест» (потом закроешь).</li>
-        <li>Скопируй <code>databaseURL</code> (вида <code>https://xxx.firebaseio.com</code>).</li>
-        <li>В коде замени: <code>const ANALYTICS_URL = 'https://xxx.firebaseio.com/events.json';</code></li>
-        <li>Всё — события будут лететь в Firebase. Смотри их в консоли → Realtime Database → events.</li>
+        <li>Кнопка <b>«🔄 Обновить данные»</b> выше — подтягивает свежие события из Firebase.</li>
+        <li>Или открой <code>console.firebase.google.com</code> → Realtime Database → Data → <code>events</code>.</li>
+        <li>Каждое событие = запись: <code>uid</code>, <code>username</code>, <code>type</code>, <code>day</code>, <code>ts</code>.</li>
       </ol>
     </div>
   `;
@@ -729,12 +741,108 @@ function renderAdmin() {
       .then(() => alert('JSON скопирован в буфер'))
       .catch(() => console.log(data));
   };
+
+  window.__refreshAdmin = loadFirebaseUsers;
+
+  loadFirebaseUsers();
+}
+
+async function loadFirebaseUsers() {
+  const container = document.getElementById('firebaseUsersList');
+  if (!container) return;
+  container.innerHTML = '<p style="color:#7a9bc0;">Загрузка из Firebase...</p>';
+
+  if (!ANALYTICS_URL) {
+    container.innerHTML = '<p style="color:#ff8080;">⚠️ ANALYTICS_URL не настроен в коде.</p>';
+    return;
+  }
+
+  let events;
+  try {
+    const res = await fetch(ANALYTICS_URL, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (!data) { events = []; }
+    else { events = Object.values(data); }
+  } catch (e) {
+    container.innerHTML = `
+      <p style="color:#ff8080;">⚠️ Не удалось загрузить из Firebase: ${e.message || e}</p>
+      <p style="color:#7a9bc0;font-size:0.85rem;margin-top:8px;">Проверь, что база в тестовом режиме и URL правильный.</p>
+    `;
+    return;
+  }
+
+  if (!events.length) {
+    container.innerHTML = '<p style="color:#7a9bc0;">Пока ни одного события в Firebase. Открой окошко — и оно появится.</p>';
+    return;
+  }
+
+  const usersMap = {};
+  for (const e of events) {
+    if (!e.uid) continue;
+    if (!usersMap[e.uid]) {
+      usersMap[e.uid] = {
+        uid: e.uid, username: e.username || null, name: e.name || null,
+        source: e.source || null,
+        firstSeen: e.ts || 0, lastSeen: e.ts || 0,
+        totalEvents: 0, openedDays: new Set()
+      };
+    }
+    const u = usersMap[e.uid];
+    u.totalEvents++;
+    if (e.ts) {
+      if (e.ts < u.firstSeen) u.firstSeen = e.ts;
+      if (e.ts > u.lastSeen)  u.lastSeen  = e.ts;
+    }
+    if (e.type === 'window_open' && e.day) u.openedDays.add(e.day);
+    if (e.username) u.username = e.username;
+    if (e.name)     u.name     = e.name;
+  }
+
+  const users = Object.values(usersMap).sort((a,b) => b.lastSeen - a.lastSeen);
+
+  const todayStart = new Date(); todayStart.setHours(0,0,0,0);
+  const todayTs = todayStart.getTime();
+  const activeToday = users.filter(u => u.lastSeen >= todayTs).length;
+
+  const summary = `
+    <p style="color:#c0e4ff;margin-bottom:14px;line-height:1.7;">
+      👥 Всего пользователей: <b style="color:#ffd700;">${users.length}</b> &nbsp;·&nbsp;
+      🎁 Событий: <b style="color:#ffd700;">${events.length}</b> &nbsp;·&nbsp;
+      🟢 Активны сегодня: <b style="color:#ffd700;">${activeToday}</b>
+    </p>
+  `;
+
+  const cards = users.map(u => {
+    const openedList = Array.from(u.openedDays).sort((a,b)=>a-b).join(', ') || '—';
+    const lastSeen = u.lastSeen ? new Date(u.lastSeen).toLocaleString('ru-RU') : '—';
+    const initials = (u.name || u.username || u.uid).slice(0,2).toUpperCase();
+    return `
+      <div style="background:rgba(10,26,47,0.6);border:1px solid rgba(150,200,255,0.15);border-radius:10px;padding:12px 16px;margin-bottom:10px;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#4a90d9,#2a5a8f);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex-shrink:0;font-size:0.9rem;">${initials}</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:600;color:#ffd700;">${u.name || '—'} ${u.username ? '<span style="color:#a0d8ff;">@' + u.username + '</span>' : ''}</div>
+            <div style="font-size:0.85rem;color:#7a9bc0;">UID: <code style="color:#c0e4ff;">${u.uid}</code> · источник: ${u.source || '—'}</div>
+          </div>
+        </div>
+        <div style="font-size:0.88rem;color:#c0e4ff;line-height:1.6;">
+          🎁 Открыто окон: <b>${u.openedDays.size}/20</b> &nbsp;·&nbsp; событий: ${u.totalEvents}<br>
+          📅 Дни: ${openedList}<br>
+          🕐 Последняя активность: ${lastSeen}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  container.innerHTML = summary + cards;
 }
 
 console.log('%c=== ДИАГНОСТИКА ===', 'color:#ffd700;font-weight:bold;');
 console.log('TEST_MODE:', TEST_MODE);
 console.log('Telegram Mini App:', !!(tg && tg.initData));
 console.log('USER UID:', userUid || '(не определён)');
+console.log('Firebase:', ANALYTICS_URL || '(не настроен)');
 console.log('Сброс прогресса: window.resetAdvent()');
 console.log('Админка: добавь ?admin=' + ADMIN_SECRET + ' к URL');
 </script>
