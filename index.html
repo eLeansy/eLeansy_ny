@@ -32,7 +32,6 @@
 
   body { display: flex; flex-direction: column; }
 
-  /* ===== СНЕЖИНКИ ===== */
   .snow-container { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
   .snowflake { position: absolute; top: -50px; color: #fff; animation: fall linear infinite;
     text-shadow: 0 0 8px rgba(200,230,255,0.9); user-select: none; pointer-events: auto;
@@ -47,7 +46,6 @@
     0% { transform: scale(1) rotate(0deg); opacity: 1; }
     100% { transform: scale(3) rotate(180deg); opacity: 0; } }
 
-  /* ===== ШАПКА ===== */
   .site-header {
     position: relative; z-index: 100;
     flex-shrink: 0; text-align: center; padding: 2.5vh 20px 1vh;
@@ -71,7 +69,6 @@
     .site-header .subtitle { font-size: clamp(1rem, 4vw, 1.35rem); white-space: normal; }
   }
 
-  /* ===== ПЕРСОНАЖИ ===== */
   .char-slot { position: fixed; bottom: 0; z-index: 7; transform: translateX(-50%); pointer-events: none; }
   .char-slot.left { left: 16.67%; } .char-slot.right { left: 83.33%; bottom: 16vh; }
   .character { cursor: pointer; transition: filter 0.3s ease; pointer-events: auto; }
@@ -85,7 +82,6 @@
   @keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.02); } }
   @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
-  /* ===== СЕТКА ===== */
   .windows-grid {
     margin: auto;
     width: min(760px, 72vw, 75vh);
@@ -116,7 +112,6 @@
   .window.missed img { opacity: 0.35; filter: grayscale(0.7) drop-shadow(0 4px 8px rgba(0,0,0,0.35)); }
   .window.missed .num { color: #8a9ab8; -webkit-text-stroke: 1.2px #0a1a2f; opacity: 0.7; }
 
-  /* ===== НИЗ ===== */
   .bottom-bar { flex-shrink: 0; align-self: center; margin: 1vh 0 1.5vh;
     display: flex; gap: 14px; align-items: center; z-index: 50;
     padding: 8px 14px; background: rgba(10,26,47,0.55);
@@ -136,7 +131,6 @@
   .socials a svg { width: 20px; height: 20px; fill: #a0d8ff; transition: fill 0.3s ease; }
   .socials a:hover svg { fill: #fff; }
 
-  /* ===== ОБЛАЧКО ===== */
   .thought-bubble { position: fixed; background: rgba(255,255,255,0.97);
     color: #2a4a6f; font-family: 'Caveat', cursive; font-weight: 700;
     font-size: clamp(1rem, 1.4vw, 1.3rem); padding: 14px 22px; border-radius: 30px;
@@ -151,7 +145,6 @@
   .thought-bubble::before { bottom: -8px; margin-left: -8px; width: 14px; height: 14px; }
   .thought-bubble::after { bottom: -20px; margin-left: -11px; width: 7px; height: 7px; }
 
-  /* ===== МОДАЛКИ ===== */
   .modal { position: fixed; inset: 0; background: rgba(5,15,30,0.88);
     backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
     z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px; }
@@ -189,7 +182,6 @@
   .copy-btn:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(255,215,0,0.8); }
   .copy-btn.copied { background: linear-gradient(135deg, #4dff88, #2a8f4a); color: #0a1a2f; }
 
-  /* ===== ЭКРАН-ЗАГЛУШКА ===== */
   .fallback-screen { position: fixed; inset: 0; z-index: 9000;
     background: radial-gradient(ellipse at top, #1a3a5f 0%, #0a1a2f 100%);
     display: none; align-items: center; justify-content: center; padding: 24px; }
@@ -213,7 +205,6 @@
   .fallback-hint { font-size: 0.85rem !important; color: #7a9bc0 !important;
     margin-top: 18px !important; margin-bottom: 0 !important; font-style: italic; }
 
-  /* ===== АДМИНКА ===== */
   .admin-screen { position: fixed; inset: 0; z-index: 9500; overflow-y: auto;
     background: #0a1a2f; padding: 24px; display: none; }
   .admin-screen.show { display: block; }
@@ -222,21 +213,29 @@
     font-size: 2rem; letter-spacing: 3px; margin-bottom: 4px; }
   .admin-sub { color: #7a9bc0; margin-bottom: 22px; font-size: 0.9rem; line-height: 1.6; }
   .admin-section { background: rgba(21,43,80,0.6); border: 1px solid rgba(150,200,255,0.2);
-    border-radius: 12px; padding: 16px 20px; margin-bottom: 16px; }
+    border-radius: 12px; padding: 16px 20px; margin-bottom: 16px;
+    overflow-wrap: anywhere; }
   .admin-section h2 { font-family: 'Bebas Neue', sans-serif; color: #a0d8ff;
     font-size: 1.1rem; letter-spacing: 1.5px; margin-bottom: 10px; }
   .admin-section ul, .admin-section ol { padding-left: 20px; line-height: 1.8; }
   .admin-section li small { color: #7a9bc0; }
   .admin-section code { background: rgba(0,0,0,0.35); padding: 2px 6px;
-    border-radius: 4px; color: #ffd700; font-size: 0.85em; }
+    border-radius: 4px; color: #ffd700; font-size: 0.85em;
+    word-break: break-all; overflow-wrap: anywhere; }
   .admin-note { border-color: #d4af37; }
   .admin-note button { background: #d4af37; color: #0a1a2f; border: none;
     padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: 700;
     margin-top: 8px; margin-right: 8px; }
   .admin-refresh-btn { background: linear-gradient(135deg,#4a90d9,#2a5a8f); color:#fff;
     border:none; padding:8px 18px; border-radius:20px; cursor:pointer; font-weight:700;
-    font-size:0.88rem; margin-bottom:12px; }
+    font-size:0.88rem; margin-bottom:12px; margin-right:8px; }
   .admin-refresh-btn:hover { filter: brightness(1.1); }
+  .admin-danger-btn { background: linear-gradient(135deg,#b91c1c,#7f1d1d); color:#fff;
+    border:none; padding:8px 18px; border-radius:20px; cursor:pointer; font-weight:700;
+    font-size:0.88rem; margin-bottom:12px; }
+  .admin-warning { background: rgba(255,180,0,0.12); border: 1px solid rgba(255,180,0,0.4);
+    border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; color: #ffd700;
+    font-size: 0.88rem; line-height: 1.5; }
 
   body.blocked .site-header,
   body.blocked .char-slot,
@@ -244,7 +243,6 @@
   body.blocked .bottom-bar,
   body.blocked .thought-bubble { display: none !important; }
 
-  /* ===== МОБИЛКА ===== */
   @media (max-width: 768px) {
     html, body { height: auto; overflow: visible; overflow-x: hidden; }
     body { display: block; }
@@ -268,7 +266,6 @@
   <div class="bg bg-mobile"></div>
   <div class="snow-container" id="snowContainer"></div>
 
-  <!-- ЗАГЛУШКА ДЛЯ ТЕХ, КТО НЕ ИЗ БОТА -->
   <div class="fallback-screen" id="fallbackScreen">
     <div class="fallback-card">
       <div class="fallback-icon">🎄</div>
@@ -282,12 +279,10 @@
     </div>
   </div>
 
-  <!-- АДМИН-ПАНЕЛЬ -->
   <div class="admin-screen" id="adminScreen">
     <div class="admin-inner" id="adminInner"></div>
   </div>
 
-  <!-- ОСНОВНОЙ КОНТЕНТ -->
   <header class="site-header">
     <h1>НОВОГОДНИЙ АДВЕНТ <span class="accent">ТЕЙВАТА</span></h1>
     <p class="subtitle">с любовью для моих зрителей от eLeansy</p>
@@ -365,13 +360,22 @@ if (tg) {
 const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
 
 /* =====================================================================
-   ОЧИСТКА UID — на случай, если PuzzleBot пришлёт <a href> вместо числа
+   ХЕЛПЕРЫ
    ===================================================================== */
 function sanitizeUid(raw) {
   if (!raw) return null;
   const textOnly = String(raw).replace(/<[^>]*>/g, '');
   const digits = textOnly.replace(/\D/g, '');
   return digits || null;
+}
+
+function escapeHtml(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 /* =====================================================================
@@ -393,7 +397,7 @@ if (tgUser) {
 } else {
   const saved = localStorage.getItem('eleansy_uid');
   if (saved) {
-    userUid      = saved;
+    userUid      = sanitizeUid(saved);
     userUsername = localStorage.getItem('eleansy_username');
     userName     = localStorage.getItem('eleansy_name');
     userSource   = 'saved';
@@ -564,10 +568,19 @@ function initAdvent() {
     const num = cell.querySelector('.num');
     cell.classList.remove('opened','locked','missed','available');
     if (opened) {
+      img.onerror = function() {
+        this.onerror = null;
+        console.warn('⚠️ window_open.png не найден — показываю закрытую');
+        this.src = 'window_closed.png';
+      };
       img.src = 'window_open.png';
       num.style.display = 'none';
       cell.classList.add('opened');
     } else {
+      img.onerror = function() {
+        this.onerror = null;
+        console.warn('⚠️ window_closed.png не найден');
+      };
       img.src = 'window_closed.png';
       num.style.display = '';
       if (state === 'locked') cell.classList.add('locked');
@@ -686,22 +699,23 @@ function renderAdmin() {
     <div class="admin-section">
       <h2>👤 Текущий пользователь (этот браузер)</h2>
       <ul>
-        <li><b>UID:</b> ${userUid || '—'}</li>
-        <li><b>Username:</b> ${userUsername ? '@' + userUsername : '—'}</li>
-        <li><b>Имя:</b> ${userName || '—'}</li>
-        <li><b>Источник:</b> ${userSource || '—'} (telegram / link / saved)</li>
+        <li><b>UID:</b> ${escapeHtml(userUid) || '—'}</li>
+        <li><b>Username:</b> ${userUsername ? '@' + escapeHtml(userUsername) : '—'}</li>
+        <li><b>Имя:</b> ${escapeHtml(userName) || '—'}</li>
+        <li><b>Источник:</b> ${escapeHtml(userSource) || '—'} (telegram / link / saved)</li>
         <li><b>Из Telegram Mini App:</b> ${tg && tg.initData ? 'да' : 'нет'}</li>
       </ul>
     </div>
 
     <div class="admin-section">
       <h2>🎁 Открытые окошки этого браузера (${opened.length} из 20)</h2>
-      <p>${opened.length ? opened.join(', ') : 'Пока ничего не открыто'}</p>
+      <p>${opened.length ? escapeHtml(opened.join(', ')) : 'Пока ничего не открыто'}</p>
     </div>
 
     <div class="admin-section">
       <h2>🌐 Все пользователи из Firebase</h2>
       <button class="admin-refresh-btn" onclick="window.__refreshAdmin()">🔄 Обновить данные</button>
+      <button class="admin-danger-btn" onclick="window.__cleanupFirebase()">🧹 Очистить старые записи</button>
       <div id="firebaseUsersList"><p style="color:#7a9bc0;">Загрузка...</p></div>
     </div>
 
@@ -710,7 +724,7 @@ function renderAdmin() {
       <ol>
         ${events.slice().reverse().slice(0, 100).map(e => `
           <li><small>${new Date(e.ts).toLocaleString('ru-RU')}</small>
-            — <b>${e.type}</b>${e.day ? ' (день ' + e.day + ')' : ''}</li>
+            — <b>${escapeHtml(e.type)}</b>${e.day ? ' (день ' + escapeHtml(e.day) + ')' : ''}</li>
         `).join('') || '<li>Пусто</li>'}
       </ol>
     </div>
@@ -718,16 +732,12 @@ function renderAdmin() {
     <div class="admin-section admin-note">
       <h2>💾 Экспорт / сброс (этот браузер)</h2>
       <button onclick="window.__exportAdmin()">📋 Скопировать JSON</button>
-      <button onclick="localStorage.removeItem('eleansy_events_${uid}'); location.reload()">🗑 Очистить события</button>
+      <button onclick="localStorage.removeItem('eleansy_events_${escapeHtml(uid)}'); location.reload()">🗑 Очистить события</button>
     </div>
 
     <div class="admin-section admin-note">
-      <h2>📌 Как смотреть статистику</h2>
-      <ol>
-        <li>Кнопка <b>«🔄 Обновить данные»</b> выше — подтягивает свежие события из Firebase.</li>
-        <li>Или открой <code>console.firebase.google.com</code> → Realtime Database → Data → <code>events</code>.</li>
-        <li>Каждое событие = запись: <code>uid</code>, <code>username</code>, <code>type</code>, <code>day</code>, <code>ts</code>.</li>
-      </ol>
+      <h2>📌 Что делает «🧹 Очистить старые записи»</h2>
+      <p>Удаляет из Firebase события, у которых UID — не чистые цифры (например, старые записи с <code>{tg_id}</code>, <code>{username}</code> или HTML-ссылкой <code>&lt;a href=...&gt;</code>). Чистые события не трогает. Действие необратимо.</p>
     </div>
   `;
 
@@ -743,6 +753,7 @@ function renderAdmin() {
   };
 
   window.__refreshAdmin = loadFirebaseUsers;
+  window.__cleanupFirebase = cleanupFirebase;
 
   loadFirebaseUsers();
 }
@@ -757,58 +768,79 @@ async function loadFirebaseUsers() {
     return;
   }
 
-  let events;
+  let rawEntries = [];
   try {
     const res = await fetch(ANALYTICS_URL, { cache: 'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
-    if (!data) { events = []; }
-    else { events = Object.values(data); }
+    if (data) {
+      for (const [key, event] of Object.entries(data)) {
+        if (event && typeof event === 'object') {
+          rawEntries.push({ _key: key, ...event });
+        }
+      }
+    }
   } catch (e) {
     container.innerHTML = `
-      <p style="color:#ff8080;">⚠️ Не удалось загрузить из Firebase: ${e.message || e}</p>
+      <p style="color:#ff8080;">⚠️ Не удалось загрузить из Firebase: ${escapeHtml(e.message || e)}</p>
       <p style="color:#7a9bc0;font-size:0.85rem;margin-top:8px;">Проверь, что база в тестовом режиме и URL правильный.</p>
     `;
     return;
   }
 
-  if (!events.length) {
+  if (!rawEntries.length) {
     container.innerHTML = '<p style="color:#7a9bc0;">Пока ни одного события в Firebase. Открой окошко — и оно появится.</p>';
     return;
   }
 
+  let dirtyCount = 0;
   const usersMap = {};
-  for (const e of events) {
-    if (!e.uid) continue;
-    if (!usersMap[e.uid]) {
-      usersMap[e.uid] = {
-        uid: e.uid, username: e.username || null, name: e.name || null,
-        source: e.source || null,
+  for (const e of rawEntries) {
+    if (!e.uid) { dirtyCount++; continue; }
+    const cleanUid = sanitizeUid(e.uid);
+    if (!cleanUid) { dirtyCount++; continue; }
+    if (String(e.uid) !== cleanUid) dirtyCount++;
+
+    if (!usersMap[cleanUid]) {
+      usersMap[cleanUid] = {
+        uid: cleanUid,
+        username: null, name: null, source: null,
         firstSeen: e.ts || 0, lastSeen: e.ts || 0,
-        totalEvents: 0, openedDays: new Set()
+        totalEvents: 0, openedDays: new Set(),
+        hadDirtyUid: false
       };
     }
-    const u = usersMap[e.uid];
+    const u = usersMap[cleanUid];
     u.totalEvents++;
+    if (String(e.uid) !== cleanUid) u.hadDirtyUid = true;
     if (e.ts) {
       if (e.ts < u.firstSeen) u.firstSeen = e.ts;
       if (e.ts > u.lastSeen)  u.lastSeen  = e.ts;
     }
     if (e.type === 'window_open' && e.day) u.openedDays.add(e.day);
-    if (e.username) u.username = e.username;
-    if (e.name)     u.name     = e.name;
+    // Берём username/name только если чистые (без {})
+    if (e.username && !String(e.username).includes('{')) u.username = e.username;
+    if (e.name && !String(e.name).includes('{')) u.name = e.name;
+    if (e.source) u.source = e.source;
   }
 
   const users = Object.values(usersMap).sort((a,b) => b.lastSeen - a.lastSeen);
-
   const todayStart = new Date(); todayStart.setHours(0,0,0,0);
   const todayTs = todayStart.getTime();
   const activeToday = users.filter(u => u.lastSeen >= todayTs).length;
 
+  let warningHtml = '';
+  if (dirtyCount > 0) {
+    warningHtml = `<div class="admin-warning">
+      ⚠️ Найдено <b>${dirtyCount}</b> старых/битых записей в Firebase (UID не чистые цифры).
+      Они объединены с чистыми по цифрам, но лучше нажать <b>«🧹 Очистить старые записи»</b>.
+    </div>`;
+  }
+
   const summary = `
     <p style="color:#c0e4ff;margin-bottom:14px;line-height:1.7;">
       👥 Всего пользователей: <b style="color:#ffd700;">${users.length}</b> &nbsp;·&nbsp;
-      🎁 Событий: <b style="color:#ffd700;">${events.length}</b> &nbsp;·&nbsp;
+      🎁 Событий: <b style="color:#ffd700;">${rawEntries.length}</b> &nbsp;·&nbsp;
       🟢 Активны сегодня: <b style="color:#ffd700;">${activeToday}</b>
     </p>
   `;
@@ -816,26 +848,63 @@ async function loadFirebaseUsers() {
   const cards = users.map(u => {
     const openedList = Array.from(u.openedDays).sort((a,b)=>a-b).join(', ') || '—';
     const lastSeen = u.lastSeen ? new Date(u.lastSeen).toLocaleString('ru-RU') : '—';
-    const initials = (u.name || u.username || u.uid).slice(0,2).toUpperCase();
+    const initialSource = String(u.name || u.username || u.uid || '?').slice(0,2).toUpperCase();
+    const initials = escapeHtml(initialSource);
+    const dirtyBadge = u.hadDirtyUid
+      ? ' <span style="background:#d4af37;color:#0a1a2f;padding:1px 6px;border-radius:6px;font-size:0.75rem;font-weight:700;">был битый uid</span>'
+      : '';
     return `
       <div style="background:rgba(10,26,47,0.6);border:1px solid rgba(150,200,255,0.15);border-radius:10px;padding:12px 16px;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
           <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#4a90d9,#2a5a8f);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex-shrink:0;font-size:0.9rem;">${initials}</div>
           <div style="flex:1;min-width:0;">
-            <div style="font-weight:600;color:#ffd700;">${u.name || '—'} ${u.username ? '<span style="color:#a0d8ff;">@' + u.username + '</span>' : ''}</div>
-            <div style="font-size:0.85rem;color:#7a9bc0;">UID: <code style="color:#c0e4ff;">${u.uid}</code> · источник: ${u.source || '—'}</div>
+            <div style="font-weight:600;color:#ffd700;">${u.name ? escapeHtml(u.name) : '—'} ${u.username ? '<span style="color:#a0d8ff;">@' + escapeHtml(u.username) + '</span>' : ''}${dirtyBadge}</div>
+            <div style="font-size:0.85rem;color:#7a9bc0;word-break:break-all;">UID: <code style="color:#c0e4ff;">${escapeHtml(u.uid)}</code> · источник: ${escapeHtml(u.source) || '—'}</div>
           </div>
         </div>
         <div style="font-size:0.88rem;color:#c0e4ff;line-height:1.6;">
           🎁 Открыто окон: <b>${u.openedDays.size}/20</b> &nbsp;·&nbsp; событий: ${u.totalEvents}<br>
-          📅 Дни: ${openedList}<br>
-          🕐 Последняя активность: ${lastSeen}
+          📅 Дни: ${escapeHtml(openedList)}<br>
+          🕐 Последняя активность: ${escapeHtml(lastSeen)}
         </div>
       </div>
     `;
   }).join('');
 
-  container.innerHTML = summary + cards;
+  container.innerHTML = warningHtml + summary + cards;
+}
+
+async function cleanupFirebase() {
+  if (!confirm('Удалить из Firebase все записи с битыми UID (старые {tg_id}, {username}, HTML-ссылки)? Чистые записи не тронем. Действие необратимо.')) return;
+
+  const container = document.getElementById('firebaseUsersList');
+  if (container) container.innerHTML = '<p style="color:#ffd700;">⏳ Чищу Firebase...</p>';
+
+  try {
+    const res = await fetch(ANALYTICS_URL, { cache: 'no-store' });
+    const data = await res.json();
+    const baseUrl = ANALYTICS_URL.replace(/\.json$/, '');
+
+    let deleted = 0, kept = 0;
+    for (const [key, event] of Object.entries(data || {})) {
+      if (!event || typeof event !== 'object') continue;
+      const rawUid = event.uid ? String(event.uid) : '';
+      const cleanUid = sanitizeUid(rawUid);
+      const isDirty = !cleanUid || rawUid !== cleanUid || !/^\d+$/.test(rawUid);
+      if (isDirty) {
+        try {
+          await fetch(`${baseUrl}/${key}.json`, { method: 'DELETE' });
+          deleted++;
+        } catch {}
+      } else {
+        kept++;
+      }
+    }
+    alert(`Готово!\nУдалено битых записей: ${deleted}\nОставлено чистых: ${kept}`);
+  } catch (e) {
+    alert('Ошибка: ' + e.message);
+  }
+  loadFirebaseUsers();
 }
 
 console.log('%c=== ДИАГНОСТИКА ===', 'color:#ffd700;font-weight:bold;');
