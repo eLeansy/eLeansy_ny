@@ -482,6 +482,18 @@
   .matryoshka-size-1 { font-size: 7rem; }
   .matryoshka-size-2 { font-size: 5rem; }
   .matryoshka-size-3 { font-size: 3.5rem; }
+   .matryoshka-img {
+    display: block;
+    margin: 0 auto;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 20px rgba(255,215,0,0.4));
+    transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    max-width: 100%;
+    height: auto;
+  }
+  .matryoshka-img.matryoshka-size-1 { width: 200px; }
+  .matryoshka-img.matryoshka-size-2 { width: 150px; }
+  .matryoshka-img.matryoshka-size-3 { width: 100px; }
   @keyframes matryoshkaWobble {
     0%, 100% { transform: rotate(-2deg); }
     50% { transform: rotate(2deg); }
@@ -772,6 +784,20 @@
   }
   .day20-dish-emoji { font-size: 1.5rem; flex-shrink: 0; }
   .day20-dish-name { color: #c0e4ff; font-size: 0.8rem; line-height: 1.2; }
+   .day20-dish-img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+  }
+  .day20-slot-img {
+    width: 90%;
+    height: 60%;
+    object-fit: contain;
+    margin-bottom: 2px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+  }
   .day20-dish[title]:hover::after {
     content: attr(title);
     position: absolute;
@@ -853,6 +879,19 @@
   }
   .day20-diploma-text { color: #c0e4ff; font-size: 0.85rem; margin-bottom: 10px; font-style: italic; }
   .day20-diploma-icon { font-size: 2.5rem; margin-top: 6px; }
+   .day20-diploma-img-wrapper {
+    margin: 16px auto;
+    max-width: 400px;
+    text-align: center;
+  }
+  .day20-diploma-img {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(255,215,0,0.4);
+  }
 
   /* ===== DAY 21 MODAL ===== */
   .day21-modal-content { max-width: 520px; padding-top: 0; }
@@ -3218,7 +3257,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMod
       <p class="matryoshka-intro">Кликни по матрёшке — что-то внутри 👀</p>
       <div class="matryoshka-stage" id="matryoshkaStage">
         <div class="matryoshka-item" id="matryoshkaItem">
-          <span class="matryoshka-emoji matryoshka-size-1" id="matryoshkaEmoji">🎎</span>
+        <img src="matryoshka.png" class="matryoshka-img matryoshka-size-1" id="matryoshkaEmoji" alt="Матрёшка">
         </div>
         <div class="matryoshka-joke" id="matryoshkaJoke">Кликни 👆</div>
       </div>
@@ -3234,10 +3273,10 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMod
 
       step++;
       if (step === 1) {
-        emoji.className = 'matryoshka-emoji matryoshka-size-2';
+        emoji.className = 'matryoshka-img matryoshka-size-2';
         joke.textContent = MATRYOSHKA_JOKES[0];
       } else if (step === 2) {
-        emoji.className = 'matryoshka-emoji matryoshka-size-3';
+        emoji.className = 'matryoshka-img matryoshka-size-3';
         joke.textContent = MATRYOSHKA_JOKES[1];
       } else if (step === 3) {
         emoji.style.opacity = '0';
@@ -3467,16 +3506,16 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMod
      ДЕНЬ 20 — СТОЛ ДЛЯ ПАЙМОН + БИЛЕТ №2
      =================================================================== */
   const DAY20_DISHES = [
-    { name: 'Цыплёнок в тандыре', emoji: '🍗', good: true, tip: 'Сочный цыплёнок, запечённый в тандыре до золотистой корочки с ароматными специями.' },
-    { name: 'Суши с тунцом', emoji: '🍣', good: true, tip: 'Свежие суши с нежным тунцом и рисом.' },
-    { name: 'Солянка', emoji: '🍲', good: true, tip: 'Наваристый суп с мясом, солёностями и лёгкой кислинкой.' },
-    { name: 'Медовик', emoji: '🍰', good: true, tip: 'Нежный медовый торт со сметанным кремом.' },
-    { name: 'Лазанья', emoji: '🍝', good: true, tip: 'Слоёная паста с мясом, томатами и расплавленным сыром.' },
-    { name: 'Угольная лепёшка аджиленах', emoji: '🫓', good: false, tip: 'Лепёшка, обугленная дочерна — хрустит, но не от корочки.' },
-    { name: 'Копчёный в чайных листьях голубь', emoji: '🐦', good: false, tip: 'Голубь, закопчённый в чайных листьях. Пахнет дымом и чаем.' },
-    { name: 'Камни на пару', emoji: '🪨', good: false, tip: 'Буквально камни, приготовленные на пару.' },
-    { name: 'Бодрящее кошачье лакомство', emoji: '🐱', good: false, tip: 'Лакомство для кошек с бодрящим эффектом.' },
-    { name: 'Блевотина', emoji: '🤢', good: false, tip: 'Название говорит само за себя.' }
+    { name: 'Цыплёнок в тандыре', emoji: '🍗', img: 'dish_1.png', good: true, tip: 'Сочный цыплёнок, запечённый в тандыре до золотистой корочки с ароматными специями.' },
+    { name: 'Суши с тунцом', emoji: '🍣', img: 'dish_2.png', good: true, tip: 'Свежие суши с нежным тунцом и рисом.' },
+    { name: 'Солянка', emoji: '🍲', img: 'dish_3.png', good: true, tip: 'Наваристый суп с мясом, солёностями и лёгкой кислинкой.' },
+    { name: 'Медовик', emoji: '🍰', img: 'dish_4.png', good: true, tip: 'Нежный медовый торт со сметанным кремом.' },
+    { name: 'Лазанья', emoji: '🍝', img: 'dish_5.png', good: true, tip: 'Слоёная паста с мясом, томатами и расплавленным сыром.' },
+    { name: 'Угольная лепёшка аджиленах', emoji: '🫓', img: 'dish_6.png', good: false, tip: 'Лепёшка, обугленная дочерна — хрустит, но не от корочки.' },
+    { name: 'Копчёный в чайных листьях голубь', emoji: '🐦', img: 'dish_7.png', good: false, tip: 'Голубь, закопчённый в чайных листьях. Пахнет дымом и чаем.' },
+    { name: 'Камни на пару', emoji: '🪨', img: 'dish_8.png', good: false, tip: 'Буквально камни, приготовленные на пару.' },
+    { name: 'Бодрящее кошачье лакомство', emoji: '🐱', img: 'dish_9.png', good: false, tip: 'Лакомство для кошек с бодрящим эффектом.' },
+    { name: 'Блевотина', emoji: '🤢', img: 'dish_10.png', good: false, tip: 'Название говорит само за себя.' }
   ];
   const DAY20_REQUIRED = 5;
 
@@ -3499,7 +3538,8 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMod
       for (let i = 0; i < DAY20_REQUIRED; i++) {
         if (selected[i] !== undefined) {
           const d = shuffled[selected[i]];
-          tableSlots.push(`<div class="day20-slot filled" data-slot="${i}"><span class="day20-slot-emoji">${d.emoji}</span><span class="day20-slot-name">${escapeHtml(d.name)}</span></div>`);
+          const imgHtml = d.img ? `<img src="${d.img}" class="day20-slot-img" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='';"><span class="day20-slot-emoji" style="display:none;">${d.emoji}</span>` : `<span class="day20-slot-emoji">${d.emoji}</span>`;
+          tableSlots.push(`<div class="day20-slot filled" data-slot="${i}">${imgHtml}<span class="day20-slot-name">${escapeHtml(d.name)}</span></div>`);
         } else {
           tableSlots.push(`<div class="day20-slot"><span class="day20-slot-plus">+</span></div>`);
         }
@@ -3507,8 +3547,11 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMod
 
       const dishes = shuffled.map((d, i) => {
         const isSelected = selected.includes(i);
+        const imgHtml = d.img
+          ? `<img src="${d.img}" class="day20-dish-img" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='';"><span class="day20-dish-emoji" style="display:none;">${d.emoji}</span>`
+          : `<span class="day20-dish-emoji">${d.emoji}</span>`;
         return `<button class="day20-dish${isSelected ? ' selected' : ''}" data-idx="${i}" ${isSelected ? 'disabled' : ''} title="${escapeHtml(d.tip)}">
-          <span class="day20-dish-emoji">${d.emoji}</span>
+          ${imgHtml}
           <span class="day20-dish-name">${escapeHtml(d.name)}</span>
         </button>`;
       }).join('');
@@ -3580,13 +3623,8 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMod
     logEvent('day20_result', { day: 20, goodCount, badCount });
 
     const diplomaHtml = (goodCount >= 4) ? `
-      <div class="day20-diploma">
-        <div class="day20-diploma-stars">⭐ ⭐ ⭐</div>
-        <div class="day20-diploma-title">ДИПЛОМ</div>
-        <div class="day20-diploma-subtitle">ПАЙМОН ОДОБРЯЕТ</div>
-        <div class="day20-diploma-name">${escapeHtml(userName || (userUsername ? '@' + userUsername : 'Достойный повар'))}</div>
-        <div class="day20-diploma-text">Лучший новогодний повар Тейвата 2026</div>
-        <div class="day20-diploma-icon">🏆</div>
+      <div class="day20-diploma-img-wrapper">
+        <img src="diploma_paimon.png" class="day20-diploma-img" alt="Диплом от Паймон">
       </div>
     ` : '';
 
@@ -4562,7 +4600,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMod
       <p class="matryoshka-intro">Вторая матрёшка — второй шанс!<br>Кликни три раза и выбери пропущенный день.</p>
       <div class="matryoshka-stage" id="matryoshka2Stage">
         <div class="matryoshka-item" id="matryoshka2Item">
-          <span class="matryoshka-emoji matryoshka-size-1" id="matryoshka2Emoji">🎎</span>
+        <img src="matryoshka.png" class="matryoshka-img matryoshka-size-1" id="matryoshka2Emoji" alt="Матрёшка">
         </div>
         <div class="matryoshka-joke" id="matryoshka2Joke">Кликни 👆</div>
       </div>
@@ -4576,10 +4614,10 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMod
       if (step >= 3) return;
       step++;
       if (step === 1) {
-        emoji.className = 'matryoshka-emoji matryoshka-size-2';
+        emoji.className = 'matryoshka-img matryoshka-size-2';
         joke.textContent = MATRYOSHKA2_JOKES[0];
       } else if (step === 2) {
-        emoji.className = 'matryoshka-emoji matryoshka-size-3';
+        emoji.className = 'matryoshka-img matryoshka-size-3';
         joke.textContent = MATRYOSHKA2_JOKES[1];
       } else if (step === 3) {
         emoji.style.opacity = '0';
